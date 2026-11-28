@@ -211,19 +211,29 @@ cd my-local-dev-containers/CICD/Local
 # 3. Install uv (if not already installed)
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# 4. Set up each FastAPI service (each has its own isolated environment)
+# 4. Set up and run each FastAPI service (each has its own isolated environment)
 cd ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/API-Services/Auth-Service
-uv sync
-
-cd ../Customer-Service
-uv sync
-
-cd ../Workflows-Service
-uv sync
+cp .env.example .env        # Edit .env to switch DB_TYPE to postgres if needed
+uv sync                     # Install dependencies
+bash run_db_mgmt.sh         # Run DB migrations then start the service
 
 # 5. Install Ollama and pull a base model
 ollama pull llama3.1:8b
 ```
+
+---
+
+## Default Credentials (Local Dev)
+
+| Service | Username | Password |
+|---------|----------|----------|
+| **Auth-Service** | `admin` | `admin123` |
+| **Auth-Service** | `testuser` | `test123` |
+| **PostgreSQL** | `postgres` | `postgres` |
+| **Redis** | — | No password |
+| **Airflow** | `admin` | `admin` |
+
+Each FastAPI service defaults to **SQLite** for local development. To use PostgreSQL instead, set `DB_TYPE=postgres` in the service's `.env` file.
 
 ---
 
