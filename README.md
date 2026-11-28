@@ -141,11 +141,12 @@ This project uses shared Docker containers from the companion repo:
 | **Redis** | Caching, session management, rate limiting | Auth-Service, API-Services |
 | **Jaeger** | Distributed tracing across microservices | All API-Services |
 | **Prometheus** | Metrics collection and monitoring | All services |
+| **Apache Airflow** | DAG orchestration for data pipelines and LLM training jobs | DAGS |
 
 Start all shared containers:
 ```bash
-cd ../my-local-dev-containers/CICD/Local
-./docker-all-up.sh
+cd ../my-local-dev-containers
+npm run local:containers:all:start
 ```
 
 ---

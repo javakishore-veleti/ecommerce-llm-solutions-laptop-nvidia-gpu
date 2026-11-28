@@ -27,9 +27,11 @@ This is a monorepo for an eCommerce AI platform that runs entirely on a local NV
 
 ## Commands
 
-- Start shared containers: `cd ../my-local-dev-containers/CICD/Local && ./docker-all-up.sh`
-- Stop shared containers: `cd ../my-local-dev-containers/CICD/Local && ./docker-all-down.sh`
-- Container status: `cd ../my-local-dev-containers/CICD/Local && ./docker-all-status.sh`
+- Start all shared containers: `cd ../my-local-dev-containers && npm run local:containers:all:start`
+- Stop all shared containers: `cd ../my-local-dev-containers && npm run local:containers:all:stop`
+- Container status: `cd ../my-local-dev-containers && npm run local:containers:all:status`
+- Start only DBs: `cd ../my-local-dev-containers && npm run local:containers:dbs:start`
+- Start only Airflow: `cd ../my-local-dev-containers && npm run local:containers:airflow:start`
 
 ## Important Notes
 
