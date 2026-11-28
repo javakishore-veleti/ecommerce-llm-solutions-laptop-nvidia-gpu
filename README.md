@@ -31,6 +31,7 @@ ecommerce-llm-solutions-laptop-nvidia-gpu/
 |   |-- API-Services/
 |   |   |-- Auth-Service/             # FastAPI - Authentication & authorization
 |   |   |-- Customer-Service/         # FastAPI - Customer profiles, segments, subscriptions
+|   |   |-- MasterData-Service/       # FastAPI - Products, subscriptions, country mappings
 |   |   |-- Workflows-Service/        # FastAPI - Orchestrates Airflow DAGs and other workflows
 |   |
 |   |-- Agents/                       # Agentic AI systems (LangChain, CrewAI)
@@ -80,11 +81,12 @@ Middleware/API-Services/Auth-Service/
 |-- Dockerfile
 ```
 
-| Service | Purpose | Key Endpoints |
-|---------|---------|---------------|
-| **Auth-Service** | JWT-based authentication, user management, API key management | `/auth/login`, `/auth/register`, `/auth/token` |
-| **Customer-Service** | Customer profiles, demographics, segments, subscription management | `/customers`, `/segments`, `/subscriptions` |
-| **Workflows-Service** | Trigger and monitor Airflow DAGs and other workflow pipelines | `/workflows/trigger`, `/workflows/status`, `/workflows/list` |
+| Service | Port | Purpose | Key Endpoints |
+|---------|------|---------|---------------|
+| **Auth-Service** | 8001 | JWT-based authentication, user management | `/auth/login`, `/auth/register` |
+| **Customer-Service** | 8002 | Customer profiles, subscriptions, segments | `/customers`, `/customers/{id}` |
+| **MasterData-Service** | 8003 | Products, subscriptions, country mappings (reference data) | `/products`, `/subscriptions`, `/products/bundled`, `/products/country/{code}` |
+| **Workflows-Service** | 8004 | Trigger and monitor Airflow DAGs | `/workflows/trigger`, `/workflows/status`, `/workflows/list` |
 
 ### Middleware / Agents
 
