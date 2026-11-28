@@ -231,3 +231,73 @@ routes.py
 2. Update `pyproject.toml` with service-specific dependencies
 3. Replace `auth` aspect with the new service's aspects
 4. Each service gets its own `uv` virtual environment (`uv sync`)
+
+## Database Configuration (`.env`)
+
+Each service has a `.env` file (gitignored) and a `.env.example` (committed):
+
+```env
+DB_TYPE=sqlite                          # sqlite (default) or postgres
+SQLITE_DB_PATH=./data/auth_service.db   # SQLite file location
+POSTGRES_HOST=localhost                  # Only used when DB_TYPE=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=ecommerce_llm
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
+LOG_LEVEL=INFO
+```
+
+- By default, all services use **SQLite** for local development — no external dependencies needed
+- Set `DB_TYPE=postgres` in `.env` to use the shared PostgreSQL container from `my-local-dev-containers`
+- `AppConfig` class in `common/config.py` reads `.env` and exposes `get_db_url()`
+
+## Database Migrations (`run_db_mgmt.sh`)
+
+Each service has a `run_db_mgmt.sh` script that:
+
+1. Reads `DB_TYPE` from `.env`
+2. Runs versioned SQL migration files from `db/migrations/` in order (V001, V002, ...)
+3. Tracks applied migrations in a `schema_version` table to avoid re-running
+4. Only starts the FastAPI application (`uvicorn`) after all migrations succeed
+
+```
+<Service-Name>/
+|-- run_db_mgmt.sh                      # Entry point: migrations + start
+|-- db/
+|   |-- migrations/
+|       |-- V001__create_xxx_table.sql   # SQLite variant
+|       |-- V001__create_xxx_table.pg.sql# PostgreSQL variant
+|       |-- V002__seed_data.sql          # SQLite variant
+|       |-- V002__seed_data.pg.sql       # PostgreSQL variant
+```
+
+- SQLite migrations use `.sql` files; PostgreSQL migrations use `.pg.sql` files
+- Naming convention: `V<NNN>__<description>.sql` (e.g., `V001__create_users_table.sql`)
+- Migrations include both schema (DDL) and seed data (DML)
+
+## Structured Logging
+
+Every layer uses `get_logger(name)` from `common/logger.py`:
+
+```python
+from src.common.logger import get_logger
+
+logger = get_logger("facades.auth")
+
+logger.info("AuthFacade.login — start — username=%s", ctx.req.username)
+logger.warning("AuthFacade.login — ValidateCredsTask returned %d", result)
+```
+
+Naming convention for logger names:
+
+| Layer | Logger Name | Example |
+|-------|------------|---------|
+| API | `api.routes` | `logger = get_logger("api.routes")` |
+| Facade | `facades.<aspect>` | `logger = get_logger("facades.auth")` |
+| Task | `tasks.<task_name>` | `logger = get_logger("tasks.validate_creds")` |
+| DAO | `dao.<aspect>` | `logger = get_logger("dao.auth")` |
+| Main | `main` | `logger = get_logger("main")` |
+
+Log format: `[2024-01-15 10:30:45] INFO [facades.auth] AuthFacade.login — start — username=admin`
+
+Each log line includes: layer, method, action (start/end/error), and relevant context (username, result code).
