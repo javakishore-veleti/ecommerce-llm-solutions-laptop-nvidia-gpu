@@ -1,0 +1,11 @@
+{
+  "name": "ecommerce-llm-solutions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "eCommerce LLM Solutions - Monorepo management scripts",
+  "scripts": {
+    "local:portals:all:start": "bash scripts/portals-all-start.sh",
+    "local:portals:all:stop": "bash scripts/portals-all-stop.sh",
+    "local:portals:all:status": "bash scripts/portals-all-status.sh"
+  }
+}

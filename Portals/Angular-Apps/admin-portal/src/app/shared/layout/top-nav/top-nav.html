@@ -1,0 +1,23 @@
+<nav class="top-nav">
+  <div class="brand">
+    <a routerLink="/home">Admin Portal</a>
+  </div>
+  <ul class="nav-links">
+    <li>
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+    </li>
+    <li>
+      <a routerLink="/customers/search" routerLinkActive="active">Customers</a>
+    </li>
+    <li>
+      <a routerLink="/catalog/search" routerLinkActive="active">Catalog</a>
+    </li>
+    <li>
+      <a routerLink="/data-management/workflow-definitions" routerLinkActive="active">Data Management</a>
+    </li>
+  </ul>
+  <div class="user-info">
+    <span>{{ username }}</span>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+</nav>
