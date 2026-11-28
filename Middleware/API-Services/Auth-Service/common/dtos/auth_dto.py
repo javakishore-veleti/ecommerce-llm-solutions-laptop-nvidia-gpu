@@ -17,3 +17,4 @@ class AuthCtx:
     def __init__(self, req: AuthReq):
         self.req = req
         self.resp = AuthResp()
+        self.user_row: dict = {}

@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Portal logs
+.portal-logs/
+
+# Node
+node_modules/

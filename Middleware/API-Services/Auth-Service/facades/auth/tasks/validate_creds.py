@@ -20,5 +20,12 @@ class ValidateCredsTask(AuthTask):
             logger.warning("ValidateCredsTask — user not found — username=%s", ctx.req.username)
             ctx.resp.error_message = "Invalid credentials"
             return RuntimeConstants.FAILURE
+
+        # Verify password (plain text comparison for local dev)
+        if ctx.user_row.get("password") != ctx.req.password:
+            logger.warning("ValidateCredsTask — wrong password — username=%s", ctx.req.username)
+            ctx.resp.error_message = "Invalid credentials"
+            return RuntimeConstants.FAILURE
+
         logger.info("ValidateCredsTask — end — SUCCESS")
         return RuntimeConstants.SUCCESS
