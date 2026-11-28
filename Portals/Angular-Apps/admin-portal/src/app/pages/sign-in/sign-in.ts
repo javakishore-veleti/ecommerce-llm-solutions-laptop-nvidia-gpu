@@ -2,18 +2,25 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth';
+import { LucideAngularModule, ShoppingBag, Eye, EyeOff, AlertCircle } from 'lucide-angular';
 
 @Component({
   selector: 'app-sign-in',
-  imports: [FormsModule],
+  imports: [FormsModule, LucideAngularModule],
   templateUrl: './sign-in.html',
   styleUrl: './sign-in.scss',
 })
 export class SignIn {
+  readonly ShoppingBagIcon = ShoppingBag;
+  readonly EyeIcon = Eye;
+  readonly EyeOffIcon = EyeOff;
+  readonly AlertCircleIcon = AlertCircle;
+
   username = '';
   password = '';
   errorMessage = '';
   loading = false;
+  showPassword = false;
 
   constructor(
     private authService: AuthService,
@@ -22,6 +29,10 @@ export class SignIn {
     if (this.authService.isLoggedIn()) {
       this.router.navigate(['/home']);
     }
+  }
+
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
   }
 
   onSubmit(): void {

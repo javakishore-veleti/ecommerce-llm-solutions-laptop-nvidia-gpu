@@ -1,25 +1,58 @@
-<h1 class="page-title">Product Categories</h1>
+<div class="mb-6">
+  <h1 class="text-xl font-bold text-slate-800">Product Categories</h1>
+  <p class="text-sm text-slate-500 mt-1">Browse products by type and region</p>
+</div>
 
-<div class="categories-grid">
-  <div class="category-card">
-    <h3>Single Products</h3>
-    <p>Standalone products: YConnect, YConnect Plus, YProtect, YSuperPower</p>
-    <a [routerLink]="'/catalog/search'" class="category-link">View Products</a>
+<!-- Product Levels -->
+<h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">By Product Level</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+  <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all">
+    <div class="flex items-start gap-4">
+      <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center shrink-0">
+        <lucide-icon [img]="PackageIcon" [size]="24" class="text-blue-600"></lucide-icon>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold text-slate-800">Single Products</h3>
+        <p class="text-sm text-slate-500 mt-1">YConnect, YConnectPlus, YProtect, YSuperPower</p>
+        <a routerLink="/catalog/search" class="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-indigo-600 hover:text-indigo-700 no-underline">
+          View Products <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
   </div>
-  <div class="category-card">
-    <h3>Bundled Products</h3>
-    <p>Product bundles: OneProduct, OneProductSuper</p>
-    <a [routerLink]="'/catalog/search'" class="category-link">View Products</a>
+  <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all">
+    <div class="flex items-start gap-4">
+      <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center shrink-0">
+        <lucide-icon [img]="LayersIcon" [size]="24" class="text-purple-600"></lucide-icon>
+      </div>
+      <div>
+        <h3 class="text-base font-semibold text-slate-800">Bundled Products</h3>
+        <p class="text-sm text-slate-500 mt-1">OneProduct, OneProductSuper</p>
+        <a routerLink="/catalog/search" class="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-indigo-600 hover:text-indigo-700 no-underline">
+          View Products <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
   </div>
 </div>
 
-<h2 class="section-title">Products by Country</h2>
-<div class="categories-grid">
+<!-- By Country -->
+<h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">By Country</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
   @for (country of ['US', 'CA', 'MX']; track country) {
-    <div class="category-card">
-      <h3>{{ country }}</h3>
-      <p>Products available in {{ country }}</p>
-      <a [routerLink]="'/catalog/search'" class="category-link">View Products</a>
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center shrink-0">
+          <lucide-icon [img]="FlagIcon" [size]="24" class="text-emerald-600"></lucide-icon>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-slate-800">{{ country }}</h3>
+          <p class="text-sm text-slate-500 mt-1">Products available in {{ country }}</p>
+          <a routerLink="/catalog/search" class="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-indigo-600 hover:text-indigo-700 no-underline">
+            View Products <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   }
 </div>

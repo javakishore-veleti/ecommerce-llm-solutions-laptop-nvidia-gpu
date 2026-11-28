@@ -1,13 +1,13 @@
 @if (isSignInPage) {
   <router-outlet></router-outlet>
 } @else {
-  <div class="app-container">
-    <app-top-nav></app-top-nav>
-    <div class="main-content">
-      <app-left-nav></app-left-nav>
-      <div class="page-content">
+  <div class="flex h-screen bg-slate-50">
+    <app-left-nav></app-left-nav>
+    <div class="flex flex-col flex-1 overflow-hidden">
+      <app-top-nav></app-top-nav>
+      <main class="flex-1 overflow-y-auto p-6">
         <router-outlet></router-outlet>
-      </div>
+      </main>
     </div>
   </div>
 }

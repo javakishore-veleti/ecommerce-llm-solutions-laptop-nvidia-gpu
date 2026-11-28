@@ -1,11 +1,43 @@
-@if (currentItems.length > 0) {
-  <aside class="left-nav">
-    <ul>
-      @for (item of currentItems; track item.route) {
-        <li>
-          <a [routerLink]="item.route" routerLinkActive="active">{{ item.label }}</a>
-        </li>
-      }
-    </ul>
-  </aside>
-}
+<aside class="w-64 bg-gradient-to-b from-indigo-900 to-indigo-950 text-white flex flex-col shrink-0">
+  <!-- Brand -->
+  <div class="px-6 py-5 border-b border-indigo-800/50">
+    <a routerLink="/home" class="flex items-center gap-3 no-underline">
+      <div class="w-9 h-9 bg-indigo-500 rounded-lg flex items-center justify-center">
+        <lucide-icon [img]="ShoppingBagIcon" [size]="20" class="text-white"></lucide-icon>
+      </div>
+      <div>
+        <div class="text-base font-bold text-white tracking-tight">Admin Portal</div>
+        <div class="text-[11px] text-indigo-300 font-medium">eCommerce Platform</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex-1 overflow-y-auto py-4 px-3">
+    @for (group of navGroups; track group.title) {
+      <div class="mb-5">
+        <div class="px-3 mb-2 text-[11px] font-semibold text-indigo-400 uppercase tracking-wider">{{ group.title }}</div>
+        @for (item of group.items; track item.route) {
+          <a [routerLink]="item.route" routerLinkActive="bg-indigo-700/60 text-white"
+             class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-medium text-indigo-200 hover:bg-indigo-800/50 hover:text-white transition-all mb-0.5 no-underline">
+            <lucide-icon [img]="item.icon" [size]="18" class="opacity-70"></lucide-icon>
+            {{ item.label }}
+          </a>
+        }
+      </div>
+    }
+  </nav>
+
+  <!-- Footer -->
+  <div class="px-4 py-4 border-t border-indigo-800/50">
+    <div class="flex items-center gap-3 px-2">
+      <div class="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-xs font-bold">
+        <lucide-icon [img]="UsersIcon" [size]="16"></lucide-icon>
+      </div>
+      <div>
+        <div class="text-sm font-medium text-white">v1.0.0</div>
+        <div class="text-[11px] text-indigo-400">Powered by AI</div>
+      </div>
+    </div>
+  </div>
+</aside>

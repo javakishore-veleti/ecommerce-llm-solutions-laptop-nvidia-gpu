@@ -1,7 +1,63 @@
-<h1 class="page-title">Initial Datasets</h1>
+<div class="mb-6">
+  <h1 class="text-xl font-bold text-slate-800">Initial Datasets</h1>
+  <p class="text-sm text-slate-500 mt-1">Seed data used to populate microservice databases</p>
+</div>
 
-<div class="placeholder-card">
-  <h3>Seed Data Management</h3>
-  <p>This page will allow viewing and managing initial seed datasets used to populate microservice databases, including products, subscriptions, customers, and country mappings.</p>
-  <p class="coming-soon">Coming Soon</p>
+<!-- Summary -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+  <div class="bg-white rounded-2xl border border-slate-200 p-5">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center">
+        <lucide-icon [img]="DatabaseIcon" [size]="20" class="text-indigo-600"></lucide-icon>
+      </div>
+      <div>
+        <p class="text-2xl font-bold text-slate-800">{{ datasets.length }}</p>
+        <p class="text-xs text-slate-500">Dataset Tables</p>
+      </div>
+    </div>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-5">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center">
+        <lucide-icon [img]="FileSpreadsheetIcon" [size]="20" class="text-emerald-600"></lucide-icon>
+      </div>
+      <div>
+        <p class="text-2xl font-bold text-slate-800">62</p>
+        <p class="text-xs text-slate-500">Total Records</p>
+      </div>
+    </div>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-5">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
+        <lucide-icon [img]="CheckCircleIcon" [size]="20" class="text-blue-600"></lucide-icon>
+      </div>
+      <div>
+        <p class="text-2xl font-bold text-slate-800">{{ datasets.length }}</p>
+        <p class="text-xs text-slate-500">Loaded</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dataset Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+  @for (ds of datasets; track ds.table) {
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-md hover:-translate-y-0.5 transition-all">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center shrink-0">
+          <lucide-icon [img]="DatabaseIcon" [size]="24" class="text-indigo-600"></lucide-icon>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="text-base font-semibold text-slate-800">{{ ds.name }}</h3>
+          <p class="text-xs font-mono text-slate-400 mt-0.5">{{ ds.table }}</p>
+          <div class="flex items-center gap-4 mt-3">
+            <span class="text-xs text-slate-500">{{ ds.records }} records</span>
+            <span class="text-xs font-medium bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full">{{ ds.status }}</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-2">Last seeded: {{ ds.lastSeeded }}</p>
+        </div>
+      </div>
+    </div>
+  }
 </div>
