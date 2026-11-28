@@ -187,8 +187,7 @@ cd ../my-local-dev-containers/CICD/Local
 ### Quick Start
 
 ```bash
-# 1. Clone both repos
-cd C:\Users\javak\runtime_data\github_repos\AI_Projects\ThisLaptopGPUProjects
+# 1. Clone both repos into your preferred directory
 git clone https://github.com/javakishore-veleti/ecommerce-llm-solutions-laptop-nvidia-gpu.git
 git clone https://github.com/javakishore-veleti/my-local-dev-containers.git
 
