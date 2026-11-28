@@ -1,44 +1,57 @@
 .top-nav {
   display: flex;
   align-items: center;
-  background-color: #1a1a2e;
-  color: #fff;
-  padding: 0 20px;
-  height: 50px;
+  background: #fff;
+  color: #1e293b;
+  padding: 0 24px;
+  height: 56px;
   flex-shrink: 0;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  position: relative;
+  z-index: 10;
 
   .brand a {
-    color: #fff;
+    color: #2563eb;
     text-decoration: none;
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
     margin-right: 40px;
+    letter-spacing: -0.02em;
   }
 
   .nav-links {
     display: flex;
     list-style: none;
-    gap: 0;
+    gap: 2px;
     flex: 1;
+    height: 100%;
 
-    li a {
-      color: #adb5bd;
-      text-decoration: none;
-      padding: 14px 20px;
-      display: block;
-      font-size: 14px;
-      font-weight: 500;
-      transition: background-color 0.2s;
+    li {
+      display: flex;
+      align-items: center;
 
-      &:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #fff;
-      }
+      a {
+        color: #64748b;
+        text-decoration: none;
+        padding: 8px 18px;
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.15s;
 
-      &.active {
-        color: #fff;
-        background-color: rgba(255, 255, 255, 0.15);
-        border-bottom: 2px solid #0066cc;
+        &:hover {
+          background-color: #f1f5f9;
+          color: #1e293b;
+        }
+
+        &.active {
+          color: #2563eb;
+          background-color: #eff6ff;
+          font-weight: 600;
+        }
       }
     }
   }
@@ -46,23 +59,26 @@
   .user-info {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     font-size: 13px;
-    color: #adb5bd;
+    color: #64748b;
+    font-weight: 500;
 
     .btn-logout {
-      padding: 4px 12px;
-      background: transparent;
-      border: 1px solid #adb5bd;
-      color: #adb5bd;
-      border-radius: 4px;
+      padding: 6px 14px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      color: #64748b;
+      border-radius: 8px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s;
 
       &:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #fff;
-        border-color: #fff;
+        background-color: #fef2f2;
+        color: #dc2626;
+        border-color: #fecaca;
       }
     }
   }
