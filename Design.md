@@ -9,40 +9,47 @@ Every FastAPI microservice in this monorepo follows **Neal Ford's Close Architec
 ```
 <Service-Name>/
 |-- pyproject.toml
-|-- src/
-|   |-- main.py                          # FastAPI app entry point
-|   |-- api/
-|   |   |-- __init__.py
-|   |   |-- routes.py                    # FastAPI route definitions
-|   |
-|   |-- facades/
-|   |   |-- __init__.py
-|   |   |-- objects_factory.py           # Singleton: interface → facade impl lookup
-|   |   |-- <aspect>/                    # One folder per business aspect
-|   |       |-- __init__.py
-|   |       |-- interface.py             # Abstract facade interface
-|   |       |-- impl.py                  # Concrete facade implementation
-|   |       |-- tasks/
-|   |           |-- __init__.py
-|   |           |-- interface.py         # Abstract task interface
-|   |           |-- <task_name>.py       # Concrete task implementation
-|   |
-|   |-- dao/
-|   |   |-- __init__.py
-|   |   |-- objects_factory.py           # Singleton: interface → DAO impl lookup
-|   |   |-- <aspect>/
-|   |       |-- __init__.py
-|   |       |-- interface.py             # Abstract DAO interface
-|   |       |-- impl.py                  # Concrete DAO implementation
-|   |
-|   |-- common/
+|-- run_db_mgmt.sh                       # Migrations + start script
+|-- main.py                              # FastAPI app entry point
+|-- api/
+|   |-- __init__.py
+|   |-- routes.py                        # FastAPI route definitions
+|
+|-- facades/
+|   |-- __init__.py
+|   |-- objects_factory.py               # Singleton: interface → facade impl lookup
+|   |-- <aspect>/                        # One folder per business aspect
 |       |-- __init__.py
-|       |-- constants/
-|       |   |-- __init__.py
-|       |   |-- runtime_constants.py     # SUCCESS, FAILURE, FATAL_ERROR, SKIP_NEXT_TASK
-|       |-- dtos/
+|       |-- interface.py                 # Abstract facade interface
+|       |-- impl.py                      # Concrete facade implementation
+|       |-- tasks/
 |           |-- __init__.py
-|           |-- <aspect>_dto.py          # Req, Resp, Ctx classes per aspect
+|           |-- interface.py             # Abstract task interface
+|           |-- <task_name>.py           # Concrete task implementation
+|
+|-- dao/
+|   |-- __init__.py
+|   |-- objects_factory.py               # Singleton: interface → DAO impl lookup
+|   |-- <aspect>/
+|       |-- __init__.py
+|       |-- interface.py                 # Abstract DAO interface
+|       |-- impl.py                      # Concrete DAO implementation
+|
+|-- common/
+|   |-- __init__.py
+|   |-- config.py                        # AppConfig (.env reader)
+|   |-- logger.py                        # Structured logging
+|   |-- constants/
+|   |   |-- __init__.py
+|   |   |-- runtime_constants.py         # SUCCESS, FAILURE, FATAL_ERROR, SKIP_NEXT_TASK
+|   |-- dtos/
+|       |-- __init__.py
+|       |-- <aspect>_dto.py              # Req, Resp, Ctx classes per aspect
+|
+|-- db/
+|   |-- migrations/
+|       |-- V001__<description>.sql      # SQLite migration
+|       |-- V001__<description>.pg.sql   # PostgreSQL migration
 |
 |-- tests/
 |   |-- __init__.py
@@ -280,7 +287,7 @@ Each service has a `run_db_mgmt.sh` script that:
 Every layer uses `get_logger(name)` from `common/logger.py`:
 
 ```python
-from src.common.logger import get_logger
+from common.logger import get_logger
 
 logger = get_logger("facades.auth")
 

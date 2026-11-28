@@ -98,4 +98,4 @@ fi
 
 echo ""
 echo "=== Starting Auth-Service ==="
-exec uvicorn src.main:app --host 0.0.0.0 --port 8001 --reload
+exec uvicorn main:app --host 0.0.0.0 --port 8001 --reload
