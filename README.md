@@ -68,7 +68,17 @@ ecommerce-llm-solutions-laptop-nvidia-gpu/
 
 ### Middleware / API-Services
 
-Each service is an **independent FastAPI microservice** with its own dependencies, tests, and Dockerfile.
+Each service is an **independent FastAPI microservice** with its own `uv` virtual environment, `pyproject.toml`, tests, and Dockerfile. We use **`uv`** (not pip) for Python dependency management to prevent cross-service dependency conflicts and for faster installs.
+
+```
+Middleware/API-Services/Auth-Service/
+|-- pyproject.toml          # Service-specific dependencies
+|-- uv.lock                 # Locked dependency versions
+|-- .venv/                  # Isolated uv virtual environment
+|-- src/
+|-- tests/
+|-- Dockerfile
+```
 
 | Service | Purpose | Key Endpoints |
 |---------|---------|---------------|
@@ -161,6 +171,7 @@ cd ../my-local-dev-containers/CICD/Local
 | **Fine-Tuning** | Unsloth, QLoRA, PEFT, TRL |
 | **Local Inference** | Ollama, llama.cpp |
 | **Agent Framework** | LangChain, CrewAI |
+| **Python Package Manager** | uv (isolated venv per microservice) |
 | **API Services** | FastAPI (Python) |
 | **Workflow Orchestration** | Apache Airflow |
 | **Frontend** | Angular |
@@ -181,6 +192,7 @@ cd ../my-local-dev-containers/CICD/Local
 - Docker Desktop
 - Node.js 20+ and Angular CLI
 - Python 3.11+
+- [uv](https://docs.astral.sh/uv/) (Python package manager)
 - NVIDIA drivers + CUDA toolkit
 - Ollama installed
 
@@ -195,14 +207,20 @@ git clone https://github.com/javakishore-veleti/my-local-dev-containers.git
 cd my-local-dev-containers/CICD/Local
 ./docker-all-up.sh
 
-# 3. Set up Python environment (in WSL2)
-conda create -n ecom-llm python=3.11
-conda activate ecom-llm
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
-pip install unsloth[cu124] transformers datasets peft accelerate bitsandbytes
-pip install fastapi uvicorn langchain chromadb
+# 3. Install uv (if not already installed)
+curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# 4. Install Ollama and pull a base model
+# 4. Set up each FastAPI service (each has its own isolated environment)
+cd ecommerce-llm-solutions-laptop-nvidia-gpu/Middleware/API-Services/Auth-Service
+uv sync
+
+cd ../Customer-Service
+uv sync
+
+cd ../Workflows-Service
+uv sync
+
+# 5. Install Ollama and pull a base model
 ollama pull llama3.1:8b
 ```
 

@@ -15,7 +15,9 @@ This is a monorepo for an eCommerce AI platform that runs entirely on a local NV
 
 ## Key Conventions
 
-- Each FastAPI service under `Middleware/API-Services/` is an independent microservice with its own `requirements.txt`, tests, and Dockerfile
+- Each FastAPI service under `Middleware/API-Services/` is an independent microservice with its own `uv` virtual environment, `pyproject.toml`, `uv.lock`, tests, and Dockerfile
+- Use `uv` (not pip) for all Python dependency management — each service has its own isolated `.venv` to prevent dependency conflicts
+- To set up a service: `cd Middleware/API-Services/<service-name> && uv sync`
 - Python version: 3.11+
 - FastAPI services use PostgreSQL (shared container) and Redis (shared container)
 - Shared Docker containers (Postgres, Redis, Jaeger, Prometheus) live in a separate repo: `my-local-dev-containers`
