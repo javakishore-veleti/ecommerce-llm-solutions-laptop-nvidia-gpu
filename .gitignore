@@ -225,5 +225,8 @@ __marimo__/
 # Portal logs
 .portal-logs/
 
+# Middleware logs
+.middleware-logs/
+
 # Node
 node_modules/

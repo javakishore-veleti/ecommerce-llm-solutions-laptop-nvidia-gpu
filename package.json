@@ -4,6 +4,9 @@
   "private": true,
   "description": "eCommerce LLM Solutions - Monorepo management scripts",
   "scripts": {
+    "local:middleware:apis:start": "bash scripts/middleware-apis-all-start.sh",
+    "local:middleware:apis:stop": "bash scripts/middleware-apis-all-stop.sh",
+    "local:middleware:apis:status": "bash scripts/middleware-apis-all-status.sh",
     "local:portals:all:start": "bash scripts/portals-all-start.sh",
     "local:portals:all:stop": "bash scripts/portals-all-stop.sh",
     "local:portals:all:status": "bash scripts/portals-all-status.sh"
