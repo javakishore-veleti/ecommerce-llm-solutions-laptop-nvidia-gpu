@@ -1,0 +1,11 @@
+@if (currentItems.length > 0) {
+  <aside class="left-nav">
+    <ul>
+      @for (item of currentItems; track item.route) {
+        <li>
+          <a [routerLink]="item.route" routerLinkActive="active">{{ item.label }}</a>
+        </li>
+      }
+    </ul>
+  </aside>
+}

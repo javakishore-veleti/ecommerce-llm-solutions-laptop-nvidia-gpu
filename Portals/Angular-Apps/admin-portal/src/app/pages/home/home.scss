@@ -1,0 +1,40 @@
+.dashboard {
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card {
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 20px;
+
+    .stat-label { font-size: 12px; color: #6c757d; text-transform: uppercase; font-weight: 600; }
+    .stat-value { font-size: 32px; font-weight: 700; color: #333; margin: 4px 0; }
+    .stat-sub { font-size: 12px; color: #868e96; }
+  }
+
+  .quick-links {
+    h2 { font-size: 16px; margin-bottom: 12px; }
+
+    .links-grid {
+      display: flex;
+      gap: 12px;
+    }
+
+    .quick-link {
+      padding: 10px 20px;
+      background: #0066cc;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+
+      &:hover { background: #0052a3; }
+    }
+  }
+}

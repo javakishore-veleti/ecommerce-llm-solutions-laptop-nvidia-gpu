@@ -1,0 +1,30 @@
+.placeholder-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 24px;
+  max-width: 600px;
+
+  h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #333;
+  }
+
+  p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+  }
+
+  .coming-soon {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    background-color: #fff3cd;
+    color: #856404;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}

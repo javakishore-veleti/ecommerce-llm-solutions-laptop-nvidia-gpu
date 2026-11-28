@@ -1,0 +1,35 @@
+.left-nav {
+  width: 220px;
+  background-color: #f8f9fa;
+  border-right: 1px solid #dee2e6;
+  flex-shrink: 0;
+  overflow-y: auto;
+
+  ul {
+    list-style: none;
+    padding: 8px 0;
+
+    li a {
+      display: block;
+      padding: 10px 20px;
+      color: #495057;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+
+      &:hover {
+        background-color: #e9ecef;
+        color: #333;
+      }
+
+      &.active {
+        background-color: #e3f2fd;
+        color: #0066cc;
+        border-left-color: #0066cc;
+        font-weight: 600;
+      }
+    }
+  }
+}

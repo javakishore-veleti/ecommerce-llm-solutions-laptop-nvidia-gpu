@@ -1,0 +1,11 @@
+<h1 class="page-title">Customer Categories</h1>
+
+<div class="categories-grid">
+  @for (type of customerTypes; track type) {
+    <div class="category-card">
+      <h3>{{ type }}</h3>
+      <p>View customers by {{ type }} type</p>
+      <a [routerLink]="'/customers/search'" class="category-link">View Customers</a>
+    </div>
+  }
+</div>

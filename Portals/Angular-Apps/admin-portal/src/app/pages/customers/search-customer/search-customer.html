@@ -1,0 +1,106 @@
+<h1 class="page-title">Search Customer</h1>
+
+<!-- Search Criteria Accordion -->
+<div class="accordion" [class.collapsed]="!searchCriteriaOpen">
+  <div class="accordion-header" (click)="searchCriteriaOpen = !searchCriteriaOpen">
+    <span>Search Criteria</span>
+    <span class="toggle-icon">&#9660;</span>
+  </div>
+  <div class="accordion-body">
+    <div class="search-form">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" [(ngModel)]="searchUsername" placeholder="Enter username">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="text" [(ngModel)]="searchEmail" placeholder="Enter email">
+      </div>
+      <div class="form-group">
+        <label>Customer Type</label>
+        <select [(ngModel)]="searchCustomerType">
+          <option value="">All Types</option>
+          @for (type of customerTypes; track type) {
+            <option [value]="type">{{ type }}</option>
+          }
+        </select>
+      </div>
+      <button class="btn-search" (click)="search()">Search</button>
+      <button class="btn-clear" (click)="clear()">Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- Results Accordion -->
+<div class="accordion" [class.collapsed]="!resultsOpen">
+  <div class="accordion-header" (click)="resultsOpen = !resultsOpen">
+    <span>Results ({{ filteredCustomers.length }})</span>
+    <span class="toggle-icon">&#9660;</span>
+  </div>
+  <div class="accordion-body">
+    @if (customers.length > 0) {
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th (click)="sort('username')">
+              Username
+              @if (sortColumn === 'username') { <span class="sort-icon">{{ sortDirection === 'asc' ? '&#9650;' : '&#9660;' }}</span> }
+            </th>
+            <th (click)="sort('first_name')">
+              First Name
+              @if (sortColumn === 'first_name') { <span class="sort-icon">{{ sortDirection === 'asc' ? '&#9650;' : '&#9660;' }}</span> }
+            </th>
+            <th (click)="sort('last_name')">
+              Last Name
+              @if (sortColumn === 'last_name') { <span class="sort-icon">{{ sortDirection === 'asc' ? '&#9650;' : '&#9660;' }}</span> }
+            </th>
+            <th (click)="sort('email')">
+              Email
+              @if (sortColumn === 'email') { <span class="sort-icon">{{ sortDirection === 'asc' ? '&#9650;' : '&#9660;' }}</span> }
+            </th>
+            <th (click)="sort('customer_type')">
+              Type
+              @if (sortColumn === 'customer_type') { <span class="sort-icon">{{ sortDirection === 'asc' ? '&#9650;' : '&#9660;' }}</span> }
+            </th>
+            <th (click)="sort('status')">
+              Status
+              @if (sortColumn === 'status') { <span class="sort-icon">{{ sortDirection === 'asc' ? '&#9650;' : '&#9660;' }}</span> }
+            </th>
+          </tr>
+          <tr>
+            <th><input class="column-filter" [(ngModel)]="filterUsername" (ngModelChange)="applyFilters()" placeholder="Filter..."></th>
+            <th></th>
+            <th></th>
+            <th><input class="column-filter" [(ngModel)]="filterEmail" (ngModelChange)="applyFilters()" placeholder="Filter..."></th>
+            <th><input class="column-filter" [(ngModel)]="filterType" (ngModelChange)="applyFilters()" placeholder="Filter..."></th>
+            <th><input class="column-filter" [(ngModel)]="filterStatus" (ngModelChange)="applyFilters()" placeholder="Filter..."></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (customer of pagedCustomers; track customer.customer_id) {
+            <tr>
+              <td>{{ customer.username }}</td>
+              <td>{{ customer.first_name }}</td>
+              <td>{{ customer.last_name }}</td>
+              <td>{{ customer.email }}</td>
+              <td>{{ customer.customer_type }}</td>
+              <td>{{ customer.status }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      @if (totalPages > 1) {
+        <div class="pagination">
+          <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">Prev</button>
+          @for (page of [].constructor(totalPages); track $index) {
+            <button [class.active]="currentPage === $index + 1" (click)="goToPage($index + 1)">{{ $index + 1 }}</button>
+          }
+          <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+        </div>
+      }
+    } @else {
+      <p>No results. Use search criteria above to find customers.</p>
+    }
+  </div>
+</div>

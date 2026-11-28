@@ -1,0 +1,25 @@
+<h1 class="page-title">Product Categories</h1>
+
+<div class="categories-grid">
+  <div class="category-card">
+    <h3>Single Products</h3>
+    <p>Standalone products: YConnect, YConnect Plus, YProtect, YSuperPower</p>
+    <a [routerLink]="'/catalog/search'" class="category-link">View Products</a>
+  </div>
+  <div class="category-card">
+    <h3>Bundled Products</h3>
+    <p>Product bundles: OneProduct, OneProductSuper</p>
+    <a [routerLink]="'/catalog/search'" class="category-link">View Products</a>
+  </div>
+</div>
+
+<h2 class="section-title">Products by Country</h2>
+<div class="categories-grid">
+  @for (country of ['US', 'CA', 'MX']; track country) {
+    <div class="category-card">
+      <h3>{{ country }}</h3>
+      <p>Products available in {{ country }}</p>
+      <a [routerLink]="'/catalog/search'" class="category-link">View Products</a>
+    </div>
+  }
+</div>
