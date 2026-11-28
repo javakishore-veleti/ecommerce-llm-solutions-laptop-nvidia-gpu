@@ -6,5 +6,8 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
+echo "=== Setting up Python venv ==="
+uv sync
+
 echo "=== Workflows Service — Starting on port 8004 ==="
-exec uvicorn main:app --host 0.0.0.0 --port 8004 --reload
+exec uv run uvicorn main:app --host 0.0.0.0 --port 8004 --reload
