@@ -16,12 +16,13 @@
       <h2 class="text-base font-semibold text-slate-800">Nike Dataset — DAG Pipeline</h2>
     </div>
     <div class="p-6">
-      <p class="text-sm text-slate-500 mb-4">Four separate DAGs, each with a single responsibility. The Download DAG triggers first, then PostgreSQL Ingest, then ChromaDB and PgVector embeddings run in parallel.</p>
+      <p class="text-sm text-slate-500 mb-4">Five separate DAGs, each with a single responsibility. Download (#1) → PostgreSQL Ingest (#2) → ChromaDB Collection (#3) → ChromaDB Embeddings (#4). PgVector Embeddings (#5) runs in parallel with #3–#4 after #2.</p>
       <div class="flex flex-wrap items-center gap-2">
         @for (dag of dagPipeline; track dag.label; let last = $last) {
           <div class="rounded-lg px-3 py-2 text-xs font-medium border" [ngClass]="{
             'bg-amber-50 border-amber-200 text-amber-700': dag.color === 'amber',
             'bg-blue-50 border-blue-200 text-blue-700': dag.color === 'blue',
+            'bg-teal-50 border-teal-200 text-teal-700': dag.color === 'teal',
             'bg-emerald-50 border-emerald-200 text-emerald-700': dag.color === 'emerald',
             'bg-purple-50 border-purple-200 text-purple-700': dag.color === 'purple'
           }">
@@ -29,7 +30,7 @@
           </div>
           @if (!last) {
             @if (dag.color === 'blue') {
-              <!-- Fork: PostgreSQL triggers both embedding DAGs in parallel -->
+              <!-- Fork: PostgreSQL triggers ChromaDB collection + PgVector in parallel -->
               <div class="flex flex-col items-center gap-0.5">
                 <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
                 <span class="text-[9px] text-slate-400">parallel</span>
@@ -56,12 +57,14 @@
           <div class="rounded-xl p-2.5" [ngClass]="{
             'bg-amber-100': dag.color === 'amber',
             'bg-blue-100': dag.color === 'blue',
+            'bg-teal-100': dag.color === 'teal',
             'bg-emerald-100': dag.color === 'emerald',
             'bg-purple-100': dag.color === 'purple'
           }">
-            <lucide-icon [img]="dag.color === 'amber' ? Download : dag.color === 'blue' ? Database : Layers" [ngClass]="{
+            <lucide-icon [img]="dag.color === 'amber' ? Download : dag.color === 'blue' ? Database : dag.color === 'teal' ? Server : Layers" [ngClass]="{
               'text-amber-600': dag.color === 'amber',
               'text-blue-600': dag.color === 'blue',
+              'text-teal-600': dag.color === 'teal',
               'text-emerald-600': dag.color === 'emerald',
               'text-purple-600': dag.color === 'purple'
             }" [size]="18"></lucide-icon>
@@ -73,6 +76,11 @@
         </div>
         <div class="p-6 space-y-3">
           <p class="text-sm text-slate-600 leading-relaxed">{{ dag.description }}</p>
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            @for (tag of dag.tags; track tag) {
+              <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-medium border border-slate-200">{{ tag }}</span>
+            }
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
               <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Trigger</p>

@@ -180,10 +180,11 @@ export class NikeLlmInferencesComponent {
   ];
 
   airflowDags = [
-    { dagId: 'nike_sizes_download_dag', label: 'Download CSV from HuggingFace', description: 'Downloads nike_sample_sizes_2026-11-13.csv to ~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/. Creates dataset and dataset_ingest rows in MasterData DB.', color: 'amber' },
-    { dagId: 'nike_sizes_postgres_ingest_dag', label: 'Ingest into PostgreSQL', description: 'Parses CSV, creates nike_sizes table, inserts 66,431 rows into MasterData PostgreSQL DB.', color: 'blue' },
-    { dagId: 'nike_chromadb_embeddings_dag', label: 'ChromaDB Embeddings (Local)', description: 'Generates embeddings via nomic-embed-text (Ollama), stores in local ChromaDB collection for semantic search and RAG.', color: 'emerald' },
-    { dagId: 'nike_pgvector_embeddings_dag', label: 'PgVector Embeddings (PostgreSQL)', description: 'Generates same embeddings, stores in PgVector extension in PostgreSQL. Supports local, AWS RDS, Azure, or GCP — configured via .env.', color: 'purple' },
+    { dagId: 'nike_sizes_download_dag', label: '#1 — Download CSV from HuggingFace', description: 'Downloads nike_sample_sizes_2026-11-13.csv to ~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/. Creates dataset and dataset_ingest rows in MasterData DB.', color: 'amber' },
+    { dagId: 'nike_sizes_postgres_ingest_dag', label: '#2 — Ingest into PostgreSQL', description: 'Parses CSV, creates nike_sizes table, inserts 66,431 rows into MasterData PostgreSQL DB.', color: 'blue' },
+    { dagId: 'nike_chromadb_collection_dag', label: '#3 — Create ChromaDB Collection', description: 'Creates the ChromaDB collection "nike_products" with metadata schema (style_color, product_name, country, price, currency, stock_level). Idempotent — skips if collection exists.', color: 'teal' },
+    { dagId: 'nike_chromadb_embeddings_dag', label: '#4 — Generate ChromaDB Embeddings', description: 'Generates embeddings via nomic-embed-text (Ollama), stores vectors in the ChromaDB collection created by DAG #3. Used for semantic search and RAG.', color: 'emerald' },
+    { dagId: 'nike_pgvector_embeddings_dag', label: '#5 — Generate PgVector Embeddings', description: 'Generates same embeddings, stores in PgVector extension in PostgreSQL. Runs in parallel with DAGs #3–#4. Supports local, AWS RDS, Azure, or GCP — configured via .env.', color: 'purple' },
   ];
 
   scrollToSection(id: string): void {
