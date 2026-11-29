@@ -13,21 +13,7 @@ import {
   RefreshCw,
   Eye,
 } from 'lucide-angular';
-
-interface SettingsRow {
-  id: string;
-  purpose: string;
-  source: string;
-  target: string;
-  status: string;
-  latest_status: string;
-  latest_status_dt: string;
-  first_status_dt: string;
-  created_on: string;
-  updated_on: string;
-  created_by: string;
-  updated_by: string;
-}
+import { SettingsService, SettingsRecord } from '../../../services/settings';
 
 @Component({
   selector: 'app-admin-system-settings',
@@ -47,6 +33,8 @@ export class SystemSettingsComponent implements OnInit {
   readonly Eye = Eye;
 
   searchExpanded = false;
+  loading = false;
+  errorMessage = '';
 
   // Search criteria
   purposeSearch = '';
@@ -58,24 +46,20 @@ export class SystemSettingsComponent implements OnInit {
   latestStatusDtFrom = '';
   latestStatusDtTo = '';
 
-  knownPurposes: string[] = [
-    'airflow_env_sync',
-    'chromadb_collection_create',
-    'pgvector_schema_create',
-    'dataset_download',
-    'embedding_generation',
-  ];
+  knownPurposes: string[] = [];
   filteredPurposes: string[] = [];
   showPurposeDropdown = false;
 
-  allRows: SettingsRow[] = [];
-  filteredRows: SettingsRow[] = [];
+  allRows: SettingsRecord[] = [];
+  filteredRows: SettingsRecord[] = [];
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private settingsService: SettingsService,
+  ) {}
 
   ngOnInit(): void {
-    this.loadMockData();
-    this.filteredRows = [...this.allRows];
+    this.fetchSettings();
   }
 
   toggleSearch(): void {
@@ -100,17 +84,7 @@ export class SystemSettingsComponent implements OnInit {
   }
 
   applySearch(): void {
-    this.filteredRows = this.allRows.filter(row => {
-      if (this.purposeSearch && !row.purpose.toLowerCase().includes(this.purposeSearch.toLowerCase())) return false;
-      if (this.statusFilter && row.status !== this.statusFilter) return false;
-      if (this.createdOnFrom && row.created_on < this.createdOnFrom) return false;
-      if (this.createdOnTo && row.created_on > this.createdOnTo) return false;
-      if (this.updatedOnFrom && row.updated_on < this.updatedOnFrom) return false;
-      if (this.updatedOnTo && row.updated_on > this.updatedOnTo) return false;
-      if (this.latestStatusDtFrom && row.latest_status_dt < this.latestStatusDtFrom) return false;
-      if (this.latestStatusDtTo && row.latest_status_dt > this.latestStatusDtTo) return false;
-      return true;
-    });
+    this.fetchSettings();
   }
 
   clearSearch(): void {
@@ -122,7 +96,7 @@ export class SystemSettingsComponent implements OnInit {
     this.updatedOnTo = '';
     this.latestStatusDtFrom = '';
     this.latestStatusDtTo = '';
-    this.filteredRows = [...this.allRows];
+    this.fetchSettings();
   }
 
   viewDetail(id: string): void {
@@ -139,78 +113,33 @@ export class SystemSettingsComponent implements OnInit {
     }
   }
 
-  private loadMockData(): void {
-    this.allRows = [
-      {
-        id: 'set-001',
-        purpose: 'airflow_env_sync',
-        source: '.env',
-        target: 'Apache Airflow Env Vars & Secrets',
-        status: 'success',
-        latest_status: 'success',
-        latest_status_dt: '2026-11-29T10:15:00Z',
-        first_status_dt: '2026-11-29T10:14:30Z',
-        created_on: '2026-11-29T10:14:30Z',
-        updated_on: '2026-11-29T10:15:00Z',
-        created_by: 'system',
-        updated_by: 'system',
+  private fetchSettings(): void {
+    this.loading = true;
+    this.errorMessage = '';
+    this.settingsService.getRecentSettings({
+      purpose: this.purposeSearch || undefined,
+      status: this.statusFilter || undefined,
+      created_on_from: this.createdOnFrom || undefined,
+      created_on_to: this.createdOnTo || undefined,
+      updated_on_from: this.updatedOnFrom || undefined,
+      updated_on_to: this.updatedOnTo || undefined,
+      latest_status_dt_from: this.latestStatusDtFrom || undefined,
+      latest_status_dt_to: this.latestStatusDtTo || undefined,
+    }).subscribe({
+      next: (resp) => {
+        this.allRows = resp.settings || [];
+        this.filteredRows = [...this.allRows];
+        if (resp.purposes?.length) {
+          this.knownPurposes = resp.purposes;
+        }
+        this.loading = false;
       },
-      {
-        id: 'set-002',
-        purpose: 'chromadb_collection_create',
-        source: 'MasterData PostgreSQL',
-        target: 'ChromaDB collection: nike_products',
-        status: 'success',
-        latest_status: 'success',
-        latest_status_dt: '2026-11-28T14:30:00Z',
-        first_status_dt: '2026-11-28T14:28:00Z',
-        created_on: '2026-11-28T14:28:00Z',
-        updated_on: '2026-11-28T14:30:00Z',
-        created_by: 'airflow',
-        updated_by: 'airflow',
+      error: (err) => {
+        this.errorMessage = err?.error?.detail || 'Failed to load settings. Is the MasterData Service running?';
+        this.allRows = [];
+        this.filteredRows = [];
+        this.loading = false;
       },
-      {
-        id: 'set-003',
-        purpose: 'pgvector_schema_create',
-        source: 'MasterData PostgreSQL',
-        target: 'PgVector: nike_product_embeddings table',
-        status: 'failed',
-        latest_status: 'failed',
-        latest_status_dt: '2026-11-28T14:35:00Z',
-        first_status_dt: '2026-11-28T14:33:00Z',
-        created_on: '2026-11-28T14:33:00Z',
-        updated_on: '2026-11-28T14:35:00Z',
-        created_by: 'airflow',
-        updated_by: 'airflow',
-      },
-      {
-        id: 'set-004',
-        purpose: 'dataset_download',
-        source: 'HuggingFace',
-        target: '~/runtime_data/datasets/NikeProducts/',
-        status: 'success',
-        latest_status: 'success',
-        latest_status_dt: '2026-11-27T09:00:00Z',
-        first_status_dt: '2026-11-27T08:55:00Z',
-        created_on: '2026-11-27T08:55:00Z',
-        updated_on: '2026-11-27T09:00:00Z',
-        created_by: 'airflow',
-        updated_by: 'airflow',
-      },
-      {
-        id: 'set-005',
-        purpose: 'embedding_generation',
-        source: 'nike_sizes table (PostgreSQL)',
-        target: 'ChromaDB collection: nike_products',
-        status: 'running',
-        latest_status: 'running',
-        latest_status_dt: '2026-11-29T11:00:00Z',
-        first_status_dt: '2026-11-29T10:45:00Z',
-        created_on: '2026-11-29T10:45:00Z',
-        updated_on: '2026-11-29T11:00:00Z',
-        created_by: 'airflow',
-        updated_by: 'airflow',
-      },
-    ];
+    });
   }
 }

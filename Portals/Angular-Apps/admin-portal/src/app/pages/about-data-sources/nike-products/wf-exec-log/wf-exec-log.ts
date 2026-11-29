@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import {
@@ -12,19 +12,7 @@ import {
   Filter,
   RefreshCw,
 } from 'lucide-angular';
-
-interface WfExecLog {
-  id: number;
-  wf_id: string;
-  wf_engine: string;
-  dataset_category: string;
-  dataset_sub_category: string;
-  started_at: string;
-  final_status_dt: string;
-  final_status: string;
-  status: string;
-  purpose: string;
-}
+import { WorkflowService, WfExecLogRecord } from '../../../../services/workflow';
 
 type SortDir = 'asc' | 'desc' | null;
 
@@ -35,7 +23,7 @@ type SortDir = 'asc' | 'desc' | null;
   templateUrl: './wf-exec-log.html',
   styleUrl: './wf-exec-log.scss',
 })
-export class NikeWfExecLogComponent {
+export class NikeWfExecLogComponent implements OnInit {
   readonly Play = Play;
   readonly Search = Search;
   readonly ChevronDown = ChevronDown;
@@ -47,6 +35,8 @@ export class NikeWfExecLogComponent {
   readonly RefreshCw = RefreshCw;
 
   searchExpanded = false;
+  loading = false;
+  errorMessage = '';
 
   // Search criteria
   searchWfId = '';
@@ -75,19 +65,15 @@ export class NikeWfExecLogComponent {
     { key: 'final_status_dt', label: 'Completed At' },
   ];
 
-  // Mock data — all Nike Products category
-  allLogs: WfExecLog[] = [
-    { id: 1, wf_id: 'nike_sizes_66k_download_dag', wf_engine: 'airflow', dataset_category: 'Nike Products', dataset_sub_category: 'Nike Sizes 66K', started_at: '2026-11-29T05:00:00', final_status_dt: '2026-11-29T05:02:30', final_status: 'completed', status: 'completed', purpose: 'download_nike_sizes_66k_csv' },
-    { id: 2, wf_id: 'nike_sizes_66k_postgres_ingest_dag', wf_engine: 'airflow', dataset_category: 'Nike Products', dataset_sub_category: 'Nike Sizes 66K', started_at: '2026-11-29T05:03:00', final_status_dt: '2026-11-29T05:08:15', final_status: 'completed', status: 'completed', purpose: 'ingest_nike_sizes_66k_postgres' },
-    { id: 3, wf_id: 'nike_sizes_66k_chromadb_collection_dag', wf_engine: 'airflow', dataset_category: 'Nike Products', dataset_sub_category: 'Nike Sizes 66K', started_at: '2026-11-29T05:09:00', final_status_dt: '2026-11-29T05:09:45', final_status: 'completed', status: 'completed', purpose: 'create_chromadb_collection_nike_sizes_66k' },
-    { id: 4, wf_id: 'nike_sizes_66k_chromadb_embeddings_dag', wf_engine: 'airflow', dataset_category: 'Nike Products', dataset_sub_category: 'Nike Sizes 66K', started_at: '2026-11-29T05:10:00', final_status_dt: '2026-11-29T05:35:00', final_status: 'completed', status: 'completed', purpose: 'generate_chromadb_embeddings_nike_sizes_66k' },
-    { id: 5, wf_id: 'nike_sizes_66k_pgvector_embeddings_dag', wf_engine: 'airflow', dataset_category: 'Nike Products', dataset_sub_category: 'Nike Sizes 66K', started_at: '2026-11-29T05:09:00', final_status_dt: '2026-11-29T05:40:00', final_status: 'completed', status: 'completed', purpose: 'generate_pgvector_embeddings_nike_sizes_66k' },
-    { id: 6, wf_id: 'nike_sizes_66k_download_dag', wf_engine: 'airflow', dataset_category: 'Nike Products', dataset_sub_category: 'Nike Sizes 66K', started_at: '2026-11-28T10:00:00', final_status_dt: '2026-11-28T10:02:00', final_status: 'completed', status: 'completed', purpose: 'download_nike_sizes_66k_csv' },
-    { id: 7, wf_id: 'nike_sizes_66k_postgres_ingest_dag', wf_engine: 'airflow', dataset_category: 'Nike Products', dataset_sub_category: 'Nike Sizes 66K', started_at: '2026-11-28T10:03:00', final_status_dt: '', final_status: 'failed', status: 'failed', purpose: 'ingest_nike_sizes_66k_postgres' },
-    { id: 8, wf_id: 'nike_sizes_66k_chromadb_embeddings_dag', wf_engine: 'airflow', dataset_category: 'Nike Products', dataset_sub_category: 'Nike Sizes 66K', started_at: '2026-11-27T08:00:00', final_status_dt: '', final_status: '', status: 'running', purpose: 'generate_chromadb_embeddings_nike_sizes_66k' },
-  ];
+  allLogs: WfExecLogRecord[] = [];
 
-  get filteredLogs(): WfExecLog[] {
+  constructor(private workflowService: WorkflowService) {}
+
+  ngOnInit(): void {
+    this.fetchLogs();
+  }
+
+  get filteredLogs(): WfExecLogRecord[] {
     let result = this.allLogs;
 
     if (this.searchWfId) {
@@ -99,11 +85,11 @@ export class NikeWfExecLogComponent {
     }
     if (this.searchSubCategory) {
       const q = this.searchSubCategory.toLowerCase();
-      result = result.filter(l => l.dataset_sub_category.toLowerCase().includes(q));
+      result = result.filter(l => l.dataset_sub_category?.toLowerCase().includes(q));
     }
     if (this.searchPurpose) {
       const q = this.searchPurpose.toLowerCase();
-      result = result.filter(l => l.purpose.toLowerCase().includes(q));
+      result = result.filter(l => l.purpose?.toLowerCase().includes(q));
     }
 
     if (this.sortColumn && this.sortDir) {
@@ -120,7 +106,7 @@ export class NikeWfExecLogComponent {
     return result;
   }
 
-  get pagedLogs(): WfExecLog[] {
+  get pagedLogs(): WfExecLogRecord[] {
     const start = (this.currentPage - 1) * this.pageSize;
     return this.filteredLogs.slice(start, start + this.pageSize);
   }
@@ -139,10 +125,12 @@ export class NikeWfExecLogComponent {
     this.searchSubCategory = '';
     this.searchPurpose = '';
     this.currentPage = 1;
+    this.fetchLogs();
   }
 
   applySearch(): void {
     this.currentPage = 1;
+    this.fetchLogs();
   }
 
   toggleSort(column: string): void {
@@ -168,5 +156,27 @@ export class NikeWfExecLogComponent {
       case 'running': return 'bg-blue-100 text-blue-700 border-blue-200';
       default: return 'bg-slate-100 text-slate-600 border-slate-200';
     }
+  }
+
+  private fetchLogs(): void {
+    this.loading = true;
+    this.errorMessage = '';
+    this.workflowService.getRecentWfExecLogs({
+      dataset_category: 'Nike Products',
+      wf_id: this.searchWfId || undefined,
+      status: this.searchStatus || undefined,
+      dataset_sub_category: this.searchSubCategory || undefined,
+      limit: 100,
+    }).subscribe({
+      next: (resp) => {
+        this.allLogs = resp.logs || [];
+        this.loading = false;
+      },
+      error: (err) => {
+        this.errorMessage = err?.error?.detail || 'Failed to load workflow execution logs. Is the Workflows Service running?';
+        this.allLogs = [];
+        this.loading = false;
+      },
+    });
   }
 }

@@ -17,6 +17,16 @@
     </div>
   </div>
 
+  @if (loading) {
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-8 text-center">
+      <p class="text-slate-500 text-sm">Loading settings detail...</p>
+    </div>
+  }
+  @if (errorMessage) {
+    <div class="rounded-2xl border border-red-200 bg-red-50 p-4">
+      <p class="text-red-700 text-sm">{{ errorMessage }}</p>
+    </div>
+  }
   @if (detail) {
     <!-- Main Info Card -->
     <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">

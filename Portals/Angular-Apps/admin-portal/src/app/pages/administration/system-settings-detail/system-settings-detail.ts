@@ -12,22 +12,7 @@ import {
   XCircle,
   Loader,
 } from 'lucide-angular';
-
-interface SettingsDetail {
-  id: string;
-  purpose: string;
-  source: string;
-  target: string;
-  optional_fields: Record<string, string>;
-  status: string;
-  latest_status: string;
-  latest_status_dt: string;
-  first_status_dt: string;
-  created_on: string;
-  updated_on: string;
-  created_by: string;
-  updated_by: string;
-}
+import { SettingsService, SettingsRecord } from '../../../services/settings';
 
 @Component({
   selector: 'app-admin-system-settings-detail',
@@ -47,11 +32,14 @@ export class SystemSettingsDetailComponent implements OnInit {
   readonly Loader = Loader;
 
   settingsId = '';
-  detail: SettingsDetail | null = null;
+  detail: SettingsRecord | null = null;
+  loading = false;
+  errorMessage = '';
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    private settingsService: SettingsService,
   ) {}
 
   ngOnInit(): void {
@@ -79,124 +67,18 @@ export class SystemSettingsDetailComponent implements OnInit {
   }
 
   private loadDetail(): void {
-    const mockData: Record<string, SettingsDetail> = {
-      'set-001': {
-        id: 'set-001',
-        purpose: 'airflow_secrets_sync',
-        source: '.env',
-        target: 'Apache Airflow Secrets',
-        optional_fields: {
-          variables_synced: '18',
-          secrets_synced: '4',
-          airflow_host: 'localhost:8080',
-        },
-        status: 'success',
-        latest_status: 'success',
-        latest_status_dt: '2026-11-29T10:15:00Z',
-        first_status_dt: '2026-11-29T10:14:30Z',
-        created_on: '2026-11-29T10:14:30Z',
-        updated_on: '2026-11-29T10:15:00Z',
-        created_by: 'system',
-        updated_by: 'system',
+    this.loading = true;
+    this.errorMessage = '';
+    this.settingsService.getSettingsById(this.settingsId).subscribe({
+      next: (data) => {
+        this.detail = data;
+        this.loading = false;
       },
-      'set-002': {
-        id: 'set-002',
-        purpose: 'airflow_variables_sync',
-        source: '.env',
-        target: 'Apache Airflow Variables',
-        optional_fields: {
-          variables_synced: '14',
-          airflow_host: 'localhost:8080',
-        },
-        status: 'success',
-        latest_status: 'success',
-        latest_status_dt: '2026-11-29T10:16:00Z',
-        first_status_dt: '2026-11-29T10:15:30Z',
-        created_on: '2026-11-29T10:15:30Z',
-        updated_on: '2026-11-29T10:16:00Z',
-        created_by: 'system',
-        updated_by: 'system',
+      error: (err) => {
+        this.errorMessage = err?.error?.detail || 'Failed to load settings detail. Is the MasterData Service running?';
+        this.detail = null;
+        this.loading = false;
       },
-      'set-003': {
-        id: 'set-003',
-        purpose: 'chromadb_collection_create',
-        source: 'MasterData PostgreSQL',
-        target: 'ChromaDB collection: nike_products',
-        optional_fields: {
-          collection_name: 'nike_products',
-          metadata_fields: 'style_color, product_name, country, price, currency, stock_level',
-          embedding_model: 'nomic-embed-text',
-        },
-        status: 'success',
-        latest_status: 'success',
-        latest_status_dt: '2026-11-28T14:30:00Z',
-        first_status_dt: '2026-11-28T14:28:00Z',
-        created_on: '2026-11-28T14:28:00Z',
-        updated_on: '2026-11-28T14:30:00Z',
-        created_by: 'airflow',
-        updated_by: 'airflow',
-      },
-      'set-004': {
-        id: 'set-004',
-        purpose: 'pgvector_schema_create',
-        source: 'MasterData PostgreSQL',
-        target: 'PgVector: nike_product_embeddings table',
-        optional_fields: {
-          table_name: 'nike_product_embeddings',
-          vector_dimensions: '768',
-          error_detail: 'PgVector extension not installed on target database',
-        },
-        status: 'failed',
-        latest_status: 'failed',
-        latest_status_dt: '2026-11-28T14:35:00Z',
-        first_status_dt: '2026-11-28T14:33:00Z',
-        created_on: '2026-11-28T14:33:00Z',
-        updated_on: '2026-11-28T14:35:00Z',
-        created_by: 'airflow',
-        updated_by: 'airflow',
-      },
-      'set-005': {
-        id: 'set-005',
-        purpose: 'dataset_download',
-        source: 'HuggingFace',
-        target: '~/runtime_data/datasets/NikeProducts/',
-        optional_fields: {
-          dataset_name: 'Nike Products Sizes Sample',
-          file_name: 'nike_sample_sizes_2026-11-13.csv',
-          row_count: '66431',
-          file_hash: 'sha256:abc123...',
-        },
-        status: 'success',
-        latest_status: 'success',
-        latest_status_dt: '2026-11-27T09:00:00Z',
-        first_status_dt: '2026-11-27T08:55:00Z',
-        created_on: '2026-11-27T08:55:00Z',
-        updated_on: '2026-11-27T09:00:00Z',
-        created_by: 'airflow',
-        updated_by: 'airflow',
-      },
-      'set-006': {
-        id: 'set-006',
-        purpose: 'embedding_generation',
-        source: 'nike_sizes table (PostgreSQL)',
-        target: 'ChromaDB collection: nike_products',
-        optional_fields: {
-          embedding_model: 'nomic-embed-text',
-          batch_size: '500',
-          rows_processed: '42000',
-          rows_total: '66431',
-        },
-        status: 'running',
-        latest_status: 'running',
-        latest_status_dt: '2026-11-29T11:00:00Z',
-        first_status_dt: '2026-11-29T10:45:00Z',
-        created_on: '2026-11-29T10:45:00Z',
-        updated_on: '2026-11-29T11:00:00Z',
-        created_by: 'airflow',
-        updated_by: 'airflow',
-      },
-    };
-
-    this.detail = mockData[this.settingsId] ?? null;
+    });
   }
 }
