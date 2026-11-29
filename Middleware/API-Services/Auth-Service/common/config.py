@@ -12,6 +12,7 @@ class AppConfig:
     POSTGRES_DB = os.getenv("POSTGRES_DB", "ecommerce_llm")
     POSTGRES_USER = os.getenv("POSTGRES_USER", "postgres")
     POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "postgres")
+    POSTGRES_SCHEMA = os.getenv("POSTGRES_SCHEMA", "auth")
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 
     @classmethod
@@ -20,5 +21,6 @@ class AppConfig:
             return (
                 f"postgresql://{cls.POSTGRES_USER}:{cls.POSTGRES_PASSWORD}"
                 f"@{cls.POSTGRES_HOST}:{cls.POSTGRES_PORT}/{cls.POSTGRES_DB}"
+                f"?options=-csearch_path%3D{cls.POSTGRES_SCHEMA},public"
             )
         return f"sqlite:///{cls.SQLITE_DB_PATH}"

@@ -12,6 +12,7 @@ class AppConfig:
     POSTGRES_DB = os.getenv("POSTGRES_DB", "ecommerce_llm")
     POSTGRES_USER = os.getenv("POSTGRES_USER", "postgres")
     POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "postgres")
+    POSTGRES_SCHEMA = os.getenv("POSTGRES_SCHEMA", "workflows")
 
     AIRFLOW_BASE_URL = os.getenv("AIRFLOW_BASE_URL", "http://localhost:8080")
     AIRFLOW_USERNAME = os.getenv("AIRFLOW_USERNAME", "admin")
