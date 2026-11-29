@@ -2,11 +2,13 @@ from fastapi import APIRouter, HTTPException, Query
 from typing import Optional
 from common.dtos.product_dto import ProductReq, ProductResp, ProductListResp, ProductCtx
 from common.dtos.subscription_dto import SubscriptionReq, SubscriptionResp, SubscriptionListResp, SubscriptionCtx
+from common.dtos.settings_dto import SettingsReq, SettingsResp, SettingsListResp, SettingsCtx
 from common.constants.runtime_constants import RuntimeConstants
 from common.logger import get_logger
 from facades.objects_factory import FacadeObjectsFactory
 from facades.product.interface import ProductFacade
 from facades.subscription.interface import SubscriptionFacade
+from facades.settings.interface import SettingsFacade
 
 logger = get_logger("api.routes")
 
@@ -143,4 +145,80 @@ def get_subscription_by_code(subscription_code: str):
         raise HTTPException(status_code=404, detail=ctx.resp.error_message)
 
     logger.info("GET /subscriptions/%s — SUCCESS", subscription_code)
+    return ctx.resp
+
+
+# ---- Settings Endpoints ----
+
+@router.get("/settings", response_model=SettingsListResp, tags=["settings"],
+            summary="Get recent settings entries",
+            description="Returns up to 100 most recent settings entries with optional filtering by purpose, status, and date ranges.")
+def get_recent_settings(
+    purpose: Optional[str] = Query(None),
+    status: Optional[str] = Query(None),
+    created_on_from: Optional[str] = Query(None),
+    created_on_to: Optional[str] = Query(None),
+    updated_on_from: Optional[str] = Query(None),
+    updated_on_to: Optional[str] = Query(None),
+    latest_status_dt_from: Optional[str] = Query(None),
+    latest_status_dt_to: Optional[str] = Query(None),
+    limit: int = Query(100, ge=1, le=500),
+):
+    logger.info("GET /settings")
+    settings_facade: SettingsFacade = _facade_factory.lookup(SettingsFacade)
+    ctx = SettingsCtx(req=SettingsReq(
+        purpose=purpose,
+        status_filter=status,
+        created_on_from=created_on_from,
+        created_on_to=created_on_to,
+        updated_on_from=updated_on_from,
+        updated_on_to=updated_on_to,
+        latest_status_dt_from=latest_status_dt_from,
+        latest_status_dt_to=latest_status_dt_to,
+        limit=limit,
+    ))
+    result = settings_facade.get_recent_settings(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.list_resp.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=400, detail=ctx.list_resp.error_message)
+
+    logger.info("GET /settings — SUCCESS — count=%d", len(ctx.list_resp.settings))
+    return ctx.list_resp
+
+
+@router.get("/settings/{settings_id}", response_model=SettingsResp, tags=["settings"],
+            summary="Get settings entry by ID",
+            description="Returns the full detail for a specific settings entry.")
+def get_settings_by_id(settings_id: str):
+    logger.info("GET /settings/%s", settings_id)
+    settings_facade: SettingsFacade = _facade_factory.lookup(SettingsFacade)
+    ctx = SettingsCtx(req=SettingsReq(id=settings_id))
+    result = settings_facade.get_settings_by_id(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.resp.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=404, detail=ctx.resp.error_message)
+
+    logger.info("GET /settings/%s — SUCCESS", settings_id)
+    return ctx.resp
+
+
+@router.post("/settings", response_model=SettingsResp, tags=["settings"],
+             summary="Create a settings entry",
+             description="Creates a new settings entry for tracking an operation like Airflow secrets sync, ChromaDB collection creation, etc.")
+def create_settings(req: SettingsReq):
+    logger.info("POST /settings — purpose=%s", req.purpose)
+    settings_facade: SettingsFacade = _facade_factory.lookup(SettingsFacade)
+    ctx = SettingsCtx(req=req)
+    result = settings_facade.create_settings(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.resp.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=400, detail=ctx.resp.error_message)
+
+    logger.info("POST /settings — SUCCESS — id=%s", ctx.resp.id)
     return ctx.resp

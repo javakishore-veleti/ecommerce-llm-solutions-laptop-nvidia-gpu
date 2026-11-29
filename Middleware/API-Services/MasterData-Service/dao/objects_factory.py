@@ -2,6 +2,8 @@ from dao.product.interface import ProductDao
 from dao.product.impl import ProductDaoImpl
 from dao.subscription.interface import SubscriptionDao
 from dao.subscription.impl import SubscriptionDaoImpl
+from dao.settings.interface import SettingsDao
+from dao.settings.impl import SettingsDaoImpl
 
 
 class DaoObjectsFactory:
@@ -18,6 +20,7 @@ class DaoObjectsFactory:
         self._registry = {
             ProductDao: ProductDaoImpl(),
             SubscriptionDao: SubscriptionDaoImpl(),
+            SettingsDao: SettingsDaoImpl(),
         }
 
     def lookup(self, interface_cls):

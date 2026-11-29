@@ -2,6 +2,8 @@ from facades.product.interface import ProductFacade
 from facades.product.impl import ProductFacadeImpl
 from facades.subscription.interface import SubscriptionFacade
 from facades.subscription.impl import SubscriptionFacadeImpl
+from facades.settings.interface import SettingsFacade
+from facades.settings.impl import SettingsFacadeImpl
 
 
 class FacadeObjectsFactory:
@@ -18,6 +20,7 @@ class FacadeObjectsFactory:
         self._registry = {
             ProductFacade: ProductFacadeImpl(),
             SubscriptionFacade: SubscriptionFacadeImpl(),
+            SettingsFacade: SettingsFacadeImpl(),
         }
 
     def lookup(self, interface_cls):
