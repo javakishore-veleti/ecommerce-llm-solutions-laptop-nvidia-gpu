@@ -217,7 +217,7 @@
       <lucide-icon [img]="Workflow" class="text-amber-600" [size]="18"></lucide-icon>
       Data Ingestion — Airflow DAGs
     </h2>
-    <p class="text-sm text-slate-500">Five separate Airflow DAGs, each with a single responsibility. #1 Download → #2 PostgreSQL Ingest → #3 Create ChromaDB Collection → #4 Generate ChromaDB Embeddings. #5 PgVector Embeddings runs in parallel with #3–#4 after #2. See <span class="font-semibold">Administration > Apache Airflow</span> for full DAG details, tags, and .env sync settings.</p>
+    <p class="text-sm text-slate-500">Five separate Airflow DAGs, each with a single responsibility. #1 Download → #2 PostgreSQL Ingest → #3 Create ChromaDB Collection → #4 Generate ChromaDB Embeddings. #5 PgVector Embeddings runs in parallel with #3–#4 after #2. All DAGs share the global .env configuration managed in <span class="font-semibold">Administration > Apache Airflow</span>.</p>
 
     <!-- Download Target -->
     <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 flex gap-4">

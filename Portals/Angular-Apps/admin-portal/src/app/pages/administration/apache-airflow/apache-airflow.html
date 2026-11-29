@@ -6,101 +6,70 @@
       <lucide-icon [img]="Workflow" class="text-indigo-600" [size]="26"></lucide-icon>
       Apache Airflow
     </h1>
-    <p class="mt-1 text-slate-500 text-sm">DAG definitions, pipeline orchestration, and environment sync for dataset workflows</p>
+    <p class="mt-1 text-slate-500 text-sm">Global Airflow configuration, .env sync, and environment variable management shared across all datasets</p>
   </div>
 
-  <!-- DAG Pipeline Overview -->
+  <!-- What Airflow Does -->
   <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
     <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
-      <lucide-icon [img]="Play" class="text-indigo-600" [size]="18"></lucide-icon>
-      <h2 class="text-base font-semibold text-slate-800">Nike Dataset — DAG Pipeline</h2>
+      <lucide-icon [img]="Server" class="text-indigo-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Role in the Platform</h2>
     </div>
-    <div class="p-6">
-      <p class="text-sm text-slate-500 mb-4">Five separate DAGs, each with a single responsibility. Download (#1) → PostgreSQL Ingest (#2) → ChromaDB Collection (#3) → ChromaDB Embeddings (#4). PgVector Embeddings (#5) runs in parallel with #3–#4 after #2.</p>
-      <div class="flex flex-wrap items-center gap-2">
-        @for (dag of dagPipeline; track dag.label; let last = $last) {
-          <div class="rounded-lg px-3 py-2 text-xs font-medium border" [ngClass]="{
-            'bg-amber-50 border-amber-200 text-amber-700': dag.color === 'amber',
-            'bg-blue-50 border-blue-200 text-blue-700': dag.color === 'blue',
-            'bg-teal-50 border-teal-200 text-teal-700': dag.color === 'teal',
-            'bg-emerald-50 border-emerald-200 text-emerald-700': dag.color === 'emerald',
-            'bg-purple-50 border-purple-200 text-purple-700': dag.color === 'purple'
-          }">
-            {{ dag.label }}
-          </div>
-          @if (!last) {
-            @if (dag.color === 'blue') {
-              <!-- Fork: PostgreSQL triggers ChromaDB collection + PgVector in parallel -->
-              <div class="flex flex-col items-center gap-0.5">
-                <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
-                <span class="text-[9px] text-slate-400">parallel</span>
-              </div>
-            } @else {
-              <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
-            }
-          }
+    <div class="p-6 space-y-3">
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Apache Airflow orchestrates all data pipeline DAGs in this platform — dataset downloads, PostgreSQL ingestion,
+        vector store schema creation, and embedding generation. Each dataset (Nike Products, AWS Reviews, etc.) defines
+        its own set of DAGs. This page manages the <span class="font-semibold">global configuration</span> shared by all DAGs.
+      </p>
+      <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Dataset-specific DAGs are documented on their respective pages.
+          For example, Nike Products DAGs are on <span class="font-semibold">Nike Products > LLM Inferences</span>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sync Now Action -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
+      <div>
+        <h2 class="text-base font-semibold text-slate-800">Sync .env → Airflow</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Push current .env values to Airflow as Variables and Secrets. Run this whenever you update .env.</p>
+        @if (lastSyncTime) {
+          <p class="text-xs text-slate-400 mt-1">Last synced: {{ lastSyncTime }}</p>
         }
       </div>
+      <div class="flex items-center gap-3">
+        @if (syncStatus === 'success') {
+          <span class="inline-flex items-center gap-1.5 text-emerald-700 text-xs font-medium">
+            <lucide-icon [img]="CheckCircle" [size]="14"></lucide-icon>
+            Synced
+          </span>
+        }
+        @if (syncStatus === 'error') {
+          <span class="inline-flex items-center gap-1.5 text-red-600 text-xs font-medium">
+            <lucide-icon [img]="AlertTriangle" [size]="14"></lucide-icon>
+            Sync failed
+          </span>
+        }
+        <button
+          (click)="syncNow()"
+          [disabled]="syncStatus === 'syncing'"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer">
+          @if (syncStatus === 'syncing') {
+            <lucide-icon [img]="RefreshCw" [size]="16" class="animate-spin"></lucide-icon>
+            Syncing...
+          } @else {
+            <lucide-icon [img]="Upload" [size]="16"></lucide-icon>
+            Sync Now
+          }
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- DAG Definitions -->
-  <div class="space-y-4">
-    <h2 class="text-lg font-semibold text-slate-700 flex items-center gap-2">
-      <lucide-icon [img]="Workflow" class="text-indigo-600" [size]="18"></lucide-icon>
-      DAG Definitions
-    </h2>
-
-    @for (dag of nikeDags; track dag.dagId) {
-      <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
-          <div class="rounded-xl p-2.5" [ngClass]="{
-            'bg-amber-100': dag.color === 'amber',
-            'bg-blue-100': dag.color === 'blue',
-            'bg-teal-100': dag.color === 'teal',
-            'bg-emerald-100': dag.color === 'emerald',
-            'bg-purple-100': dag.color === 'purple'
-          }">
-            <lucide-icon [img]="dag.color === 'amber' ? Download : dag.color === 'blue' ? Database : dag.color === 'teal' ? Server : Layers" [ngClass]="{
-              'text-amber-600': dag.color === 'amber',
-              'text-blue-600': dag.color === 'blue',
-              'text-teal-600': dag.color === 'teal',
-              'text-emerald-600': dag.color === 'emerald',
-              'text-purple-600': dag.color === 'purple'
-            }" [size]="18"></lucide-icon>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-slate-800">{{ dag.name }}</h3>
-            <p class="text-xs text-slate-500 font-mono">{{ dag.dagId }}</p>
-          </div>
-        </div>
-        <div class="p-6 space-y-3">
-          <p class="text-sm text-slate-600 leading-relaxed">{{ dag.description }}</p>
-          <div class="flex flex-wrap gap-1.5 mt-2">
-            @for (tag of dag.tags; track tag) {
-              <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-medium border border-slate-200">{{ tag }}</span>
-            }
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
-              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Trigger</p>
-              <p class="text-xs text-slate-600">{{ dag.trigger }}</p>
-            </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
-              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Inputs</p>
-              <p class="text-xs text-slate-600">{{ dag.inputs }}</p>
-            </div>
-          </div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Outputs</p>
-            <p class="text-xs text-slate-600 font-mono">{{ dag.outputs }}</p>
-          </div>
-        </div>
-      </div>
-    }
-  </div>
-
-  <!-- Sync Settings Accordion -->
+  <!-- Sync Settings (details accordion) -->
   <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
     <button
       (click)="toggleSyncSettings()"
@@ -110,8 +79,8 @@
           <lucide-icon [img]="Settings" class="text-amber-600 w-5 h-5"></lucide-icon>
         </div>
         <div>
-          <span class="text-slate-800 font-semibold text-base">Sync Settings</span>
-          <p class="text-xs text-slate-500">Sync .env variables to Apache Airflow as secrets/environment variables</p>
+          <span class="text-slate-800 font-semibold text-base">Sync .env to Airflow</span>
+          <p class="text-xs text-slate-500">Sync environment variables from .env to Apache Airflow as secrets and variables — shared by all DAGs across all datasets</p>
         </div>
       </div>
       <div [class.rotate-180]="syncSettingsExpanded" class="transition-transform duration-200">
@@ -203,14 +172,26 @@
     }
   </div>
 
-  <!-- Future DAGs Note -->
+  <!-- DAGs Location Note -->
   <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-5">
-    <h2 class="text-sm font-semibold text-slate-700 mb-2">Future DAGs</h2>
+    <h2 class="text-sm font-semibold text-slate-700 mb-2">Where Are the DAGs?</h2>
     <p class="text-xs text-slate-500 leading-relaxed">
-      The same DAG pattern (Download → PostgreSQL Ingest → Embedding Generation) will be reused for other datasets:
-      AWS Product Reviews, Nike Full Catalog (CartPie), and any future dataset added to the platform.
-      Each dataset gets its own set of DAGs with the same structure, sharing the same .env configuration.
+      Each dataset defines its own DAGs on its respective page. All DAGs share the same .env configuration synced from this page.
     </p>
+    <div class="mt-3 space-y-2">
+      <div class="flex items-center gap-2 text-xs text-slate-600">
+        <span class="inline-block w-2 h-2 rounded-full bg-orange-400"></span>
+        <span class="font-medium">Nike Products</span> — 5 DAGs — see <span class="font-semibold">Nike Products > LLM Inferences</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-slate-400">
+        <span class="inline-block w-2 h-2 rounded-full bg-slate-300"></span>
+        <span>AWS Product Reviews — planned</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-slate-400">
+        <span class="inline-block w-2 h-2 rounded-full bg-slate-300"></span>
+        <span>Nike Full Catalog (CartPie) — planned</span>
+      </div>
+    </div>
   </div>
 
 </div>
