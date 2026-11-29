@@ -92,9 +92,9 @@ export class NikeLlmInferencesComponent {
       description: 'Generate a per-country OOS breakdown from the scraped snapshot: "At collection time, Australia had 8% of sizes marked OOS, while Singapore had 35% OOS — largest gaps in sizes US 11–13." Based on website-listed stock_level, not warehouse data.',
     },
     {
-      title: 'Product Search & Discovery',
+      title: 'Natural Language Product Search',
       icon: this.Search,
-      description: 'Semantic search: "Find running shoes under $100 available in size US 10" — LLM queries ChromaDB embeddings + filters structured data.',
+      description: 'Users search in plain English: "lightweight black running shoe under $120 in men\'s size 10." SQL alone can\'t match against free-text descriptions. The LLM + ChromaDB approach embeds product descriptions for semantic matching, then filters on structured fields (price, size, gender, availability) to return ranked results.',
     },
     {
       title: 'GTIN/SKU Lookup Agent',
