@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import {
@@ -67,7 +67,7 @@ export class NikeWfExecLogComponent implements OnInit {
 
   allLogs: WfExecLogRecord[] = [];
 
-  constructor(private workflowService: WorkflowService) {}
+  constructor(private workflowService: WorkflowService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.fetchLogs();
@@ -171,11 +171,13 @@ export class NikeWfExecLogComponent implements OnInit {
       next: (resp) => {
         this.allLogs = resp.logs || [];
         this.loading = false;
+        this.cdr.detectChanges();
       },
       error: (err) => {
         this.errorMessage = err?.error?.detail || 'Failed to load workflow execution logs. Is the Workflows Service running?';
         this.allLogs = [];
         this.loading = false;
+        this.cdr.detectChanges();
       },
     });
   }
