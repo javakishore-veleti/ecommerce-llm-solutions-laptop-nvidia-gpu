@@ -1,0 +1,239 @@
+<div class="p-6 space-y-8">
+
+  <!-- Page Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Solution — Fine-Tuned Agents (QLoRA)</h1>
+    <p class="mt-1 text-slate-500 text-sm">QLoRA-powered agents layered on top of Product, Reviews, and Customer agents for domain-specific accuracy</p>
+  </div>
+
+  <!-- Why Fine-Tune Callout -->
+  <div class="rounded-2xl border border-purple-200 bg-purple-50 p-5 flex gap-4">
+    <lucide-icon [img]="Brain" class="text-purple-600 shrink-0 mt-0.5" [size]="22"></lucide-icon>
+    <div>
+      <p class="font-semibold text-purple-700 mb-1">Why Fine-Tune Your Agents?</p>
+      <p class="text-slate-500 text-sm leading-relaxed">
+        Base models (Mistral 7B, Llama 3.1 8B) are general-purpose. Fine-tuning with QLoRA on your specific eCommerce data
+        teaches the model your product catalog, review patterns, and support style — resulting in dramatically better accuracy
+        at the same inference cost and speed.
+      </p>
+    </div>
+  </div>
+
+  <!-- Fine-Tuned Agent Cards -->
+  <div class="space-y-4">
+    <h2 class="text-lg font-semibold text-slate-700 flex items-center gap-2">
+      <lucide-icon [img]="Layers" class="text-indigo-600" [size]="18"></lucide-icon>
+      Fine-Tuned Agent Variants
+    </h2>
+
+    @for (agent of fineTunedAgents; track agent.name) {
+      <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+          <div class="rounded-xl p-2.5" [ngClass]="{
+            'bg-indigo-100': agent.color === 'indigo',
+            'bg-emerald-100': agent.color === 'emerald',
+            'bg-purple-100': agent.color === 'purple'
+          }">
+            <lucide-icon [img]="agent.icon" [ngClass]="{
+              'text-indigo-600': agent.color === 'indigo',
+              'text-emerald-600': agent.color === 'emerald',
+              'text-purple-600': agent.color === 'purple'
+            }" [size]="18"></lucide-icon>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-slate-800">{{ agent.name }}</h3>
+            <p class="text-xs text-slate-500">Base: {{ agent.baseModel }} &nbsp;·&nbsp; Technique: {{ agent.technique }}</p>
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Training Dataset</p>
+            <p class="text-sm text-slate-600">{{ agent.dataset }}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Fine-Tuned Capabilities</p>
+            <div class="space-y-1.5">
+              @for (cap of agent.capabilities; track cap) {
+                <div class="flex items-start gap-2">
+                  <div class="mt-1 h-2 w-2 rounded-full shrink-0" [ngClass]="{
+                    'bg-indigo-500': agent.color === 'indigo',
+                    'bg-emerald-500': agent.color === 'emerald',
+                    'bg-purple-500': agent.color === 'purple'
+                  }"></div>
+                  <span class="text-sm text-slate-700">{{ cap }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Fine-Tuning Pipeline -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Workflow" class="text-indigo-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Fine-Tuning to Agent Pipeline</h2>
+    </div>
+    <div class="p-6">
+      <div class="space-y-3">
+        @for (step of pipelineSteps; track step.step) {
+          <div class="flex items-start gap-4">
+            <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs w-7 h-7 border border-indigo-200">{{ step.step }}</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-800">{{ step.label }}</p>
+              <p class="text-xs text-slate-500">{{ step.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Base vs Fine-Tuned Comparison -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Zap" class="text-amber-500" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Base Model vs Fine-Tuned Model</h2>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-100">
+            <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Aspect</th>
+            <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Base LLM (Generic)</th>
+            <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Fine-Tuned (QLoRA)</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of comparisonRows; track row.aspect; let last = $last) {
+            <tr [class.border-b]="!last" class="border-slate-100">
+              <td class="px-6 py-3 font-medium text-slate-800">{{ row.aspect }}</td>
+              <td class="px-6 py-3 text-slate-500">{{ row.baseLlm }}</td>
+              <td class="px-6 py-3">
+                <span class="inline-block rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs px-3 py-0.5 font-medium">
+                  {{ row.fineTuned }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- How It Runs on This Laptop -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Cpu" class="text-emerald-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">How It Runs on This Laptop</h2>
+    </div>
+    <div class="p-6 space-y-3">
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="Cpu" class="text-emerald-600" [size]="12"></lucide-icon>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-700">Training Hardware</p>
+          <p class="text-sm text-slate-500">NVIDIA RTX 5070 Ti (12 GB VRAM) — QLoRA 4-bit quantization fits 7B–8B model training in VRAM</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="Brain" class="text-emerald-600" [size]="12"></lucide-icon>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-700">Fine-Tuning Stack</p>
+          <p class="text-sm text-slate-500">Unsloth + QLoRA + PEFT — 2x faster training, 70% less memory vs standard fine-tuning</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="Server" class="text-emerald-600" [size]="12"></lucide-icon>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-700">Inference</p>
+          <p class="text-sm text-slate-500">Export to GGUF Q4_K_M, serve via Ollama — same speed as base model, better domain accuracy</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="Bot" class="text-emerald-600" [size]="12"></lucide-icon>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-700">Agent Integration</p>
+          <p class="text-sm text-slate-500">Swap the Ollama model name in LangChain config — zero agent code changes required</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="Shield" class="text-emerald-600" [size]="12"></lucide-icon>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-700">Privacy & Cost</p>
+          <p class="text-sm text-slate-500">Train and serve entirely on-device — proprietary data never leaves the laptop</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent Framework Versions -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Workflow" class="text-purple-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Agent Framework Versions</h2>
+    </div>
+    <div class="p-6">
+      <p class="text-xs text-slate-500 mb-4">Fine-tuned models can be plugged into any agent framework — the model is the backend, the framework is the orchestrator</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        @for (version of agentVersions; track version.name) {
+          <div class="border border-slate-200 rounded-xl p-4 hover:shadow-sm transition">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-semibold text-slate-800">{{ version.name }}</h3>
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                [class]="version.status === 'Primary' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-amber-50 text-amber-700 border border-amber-200'">
+                {{ version.status }}
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">{{ version.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Production Deployment Path -->
+  <div class="rounded-2xl border border-indigo-200 bg-indigo-50 shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-indigo-200 flex items-center gap-2">
+      <lucide-icon [img]="Zap" class="text-indigo-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-indigo-800">Production Deployment Path</h2>
+    </div>
+    <div class="p-6 space-y-3">
+      <div class="flex items-center gap-2 flex-wrap text-sm text-indigo-700 font-medium">
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5">QLoRA fine-tune locally</span>
+        <lucide-icon [img]="ArrowRight" class="text-indigo-400 shrink-0" [size]="14"></lucide-icon>
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5">Export GGUF</span>
+        <lucide-icon [img]="ArrowRight" class="text-indigo-400 shrink-0" [size]="14"></lucide-icon>
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5">Ollama / vLLM</span>
+        <lucide-icon [img]="ArrowRight" class="text-indigo-400 shrink-0" [size]="14"></lucide-icon>
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5">Agent Framework</span>
+      </div>
+      <ul class="space-y-1.5 mt-2">
+        <li class="flex items-start gap-2 text-sm text-indigo-700">
+          <div class="mt-1.5 h-1.5 w-1.5 rounded-full bg-indigo-400 shrink-0"></div>
+          Local: Ollama serves fine-tuned GGUF on RTX 5070 Ti for development and testing
+        </li>
+        <li class="flex items-start gap-2 text-sm text-indigo-700">
+          <div class="mt-1.5 h-1.5 w-1.5 rounded-full bg-indigo-400 shrink-0"></div>
+          Cloud: Upload fine-tuned model to AWS SageMaker, HuggingFace, or GCP Vertex for production scale
+        </li>
+        <li class="flex items-start gap-2 text-sm text-indigo-700">
+          <div class="mt-1.5 h-1.5 w-1.5 rounded-full bg-indigo-400 shrink-0"></div>
+          Hybrid: Use fine-tuned local model for domain tasks + Claude/GPT-4o API for complex reasoning
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>

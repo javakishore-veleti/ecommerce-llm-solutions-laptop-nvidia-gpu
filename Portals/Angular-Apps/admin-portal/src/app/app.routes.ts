@@ -14,7 +14,11 @@ import { LlmInferenceComponent } from './pages/about-data-sources/llm-inference/
 import { LlmFromScratch } from './pages/about-data-sources/llm-from-scratch/llm-from-scratch';
 import { DownloadingDatasetsComponent } from './pages/about-data-sources/downloading-datasets/downloading-datasets';
 import { CustomerAgentComponent } from './pages/about-data-sources/customer-agent/customer-agent';
+import { ProductAgentComponent } from './pages/about-data-sources/product-agent/product-agent';
+import { ReviewsAgentComponent } from './pages/about-data-sources/reviews-agent/reviews-agent';
+import { FineTunedAgentsComponent } from './pages/about-data-sources/fine-tuned-agents/fine-tuned-agents';
 import { IntelligentSearch } from './pages/about-data-sources/intelligent-search/intelligent-search';
+import { NikeProductsAboutComponent } from './pages/about-data-sources/nike-products/about/about';
 import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -34,5 +38,9 @@ export const routes: Routes = [
   { path: 'about-data-sources/llm-from-scratch', component: LlmFromScratch, canActivate: [authGuard] },
   { path: 'about-data-sources/downloading-datasets', component: DownloadingDatasetsComponent, canActivate: [authGuard] },
   { path: 'about-data-sources/customer-agent', component: CustomerAgentComponent, canActivate: [authGuard] },
+  { path: 'about-data-sources/product-agent', component: ProductAgentComponent, canActivate: [authGuard] },
+  { path: 'about-data-sources/reviews-agent', component: ReviewsAgentComponent, canActivate: [authGuard] },
+  { path: 'about-data-sources/fine-tuned-agents', component: FineTunedAgentsComponent, canActivate: [authGuard] },
+  { path: 'about-data-sources/nike-products/about', component: NikeProductsAboutComponent, canActivate: [authGuard] },
   { path: 'about-data-sources/intelligent-search', component: IntelligentSearch, canActivate: [authGuard] },
 ];

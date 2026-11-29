@@ -1,0 +1,285 @@
+<div class="p-6 space-y-8">
+
+  <!-- Page Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800">Solution — Reviews Agent</h1>
+    <p class="mt-1 text-slate-500 text-sm">AI-powered review analysis agent for sentiment, aspects, and trend detection</p>
+  </div>
+
+  <!-- Architecture Overview -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Workflow" class="text-indigo-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Architecture Overview</h2>
+    </div>
+    <div class="p-6 space-y-2">
+
+      <!-- Layer 1: Angular Admin Portal -->
+      <div class="rounded-xl bg-indigo-50 border border-indigo-200 px-5 py-3 flex items-center gap-3">
+        <lucide-icon [img]="MessageSquare" class="text-indigo-500 shrink-0" [size]="18"></lucide-icon>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wide text-indigo-400">Layer 1 — UI</span>
+          <p class="text-sm font-medium text-indigo-800">Angular Admin Portal</p>
+          <p class="text-xs text-indigo-500">localhost:4200 — view sentiment dashboards, review summaries, and trend reports</p>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <lucide-icon [img]="ArrowRight" class="text-slate-400 rotate-90" [size]="16"></lucide-icon>
+      </div>
+
+      <!-- Layer 2: FastAPI Microservices -->
+      <div class="rounded-xl bg-indigo-100 border border-indigo-300 px-5 py-3">
+        <div class="flex items-center gap-3 mb-2">
+          <lucide-icon [img]="Server" class="text-indigo-600 shrink-0" [size]="18"></lucide-icon>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wide text-indigo-500">Layer 2 — Services</span>
+            <p class="text-sm font-medium text-indigo-900">FastAPI Microservices</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-1">
+          <div class="rounded-lg bg-white border border-indigo-200 px-3 py-2 text-center">
+            <p class="text-xs font-semibold text-indigo-700">Customer Service</p>
+            <p class="text-xs text-slate-400">:8002</p>
+          </div>
+          <div class="rounded-lg bg-white border border-indigo-200 px-3 py-2 text-center">
+            <p class="text-xs font-semibold text-indigo-700">MasterData Service</p>
+            <p class="text-xs text-slate-400">:8003</p>
+          </div>
+          <div class="rounded-lg bg-white border border-indigo-200 px-3 py-2 text-center">
+            <p class="text-xs font-semibold text-indigo-700">Workflows Service</p>
+            <p class="text-xs text-slate-400">:8004</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <lucide-icon [img]="ArrowRight" class="text-slate-400 rotate-90" [size]="16"></lucide-icon>
+      </div>
+
+      <!-- Layer 3: Reviews Agent -->
+      <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-5 py-3 flex items-center gap-3">
+        <lucide-icon [img]="Bot" class="text-emerald-600 shrink-0" [size]="18"></lucide-icon>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wide text-emerald-400">Layer 3 — Agent</span>
+          <p class="text-sm font-medium text-emerald-800">LangChain Reviews Analysis Agent</p>
+          <p class="text-xs text-emerald-600">Orchestrates review tools — sentiment, aspect mining, summarization, fake detection</p>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <lucide-icon [img]="ArrowRight" class="text-slate-400 rotate-90" [size]="16"></lucide-icon>
+      </div>
+
+      <!-- Layer 4: LLM -->
+      <div class="rounded-xl bg-emerald-100 border border-emerald-300 px-5 py-3 flex items-center gap-3">
+        <lucide-icon [img]="Cpu" class="text-emerald-700 shrink-0" [size]="18"></lucide-icon>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wide text-emerald-500">Layer 4 — LLM</span>
+          <p class="text-sm font-medium text-emerald-900">Ollama / vLLM (Swappable Backend)</p>
+          <p class="text-xs text-emerald-700">Phi-3 or Gemma 2 — QLoRA fine-tuned on product review sentiment data</p>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <lucide-icon [img]="ArrowRight" class="text-slate-400 rotate-90" [size]="16"></lucide-icon>
+      </div>
+
+      <!-- Layer 5: ChromaDB -->
+      <div class="rounded-xl bg-emerald-200 border border-emerald-400 px-5 py-3 flex items-center gap-3">
+        <lucide-icon [img]="Database" class="text-emerald-800 shrink-0" [size]="18"></lucide-icon>
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wide text-emerald-600">Layer 5 — Vector Store</span>
+          <p class="text-sm font-medium text-emerald-900">ChromaDB Vector Store</p>
+          <p class="text-xs text-emerald-700">Review embeddings for semantic search, similar review clustering, and trend analysis</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Agent Tools -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Search" class="text-indigo-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Agent Tools</h2>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-100">
+            <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Tool</th>
+            <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Description</th>
+            <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Data Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tool of agentTools; track tool.name; let last = $last) {
+            <tr [class.border-b]="!last" class="border-slate-100 hover:bg-slate-50 transition-colors">
+              <td class="px-6 py-3 font-mono font-semibold text-indigo-700">{{ tool.name }}</td>
+              <td class="px-6 py-3 text-slate-600">{{ tool.description }}</td>
+              <td class="px-6 py-3">
+                <span class="inline-block rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs px-3 py-0.5 font-medium">
+                  {{ tool.source }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Agent Capabilities -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Star" class="text-indigo-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Agent Capabilities</h2>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+        @for (cap of capabilities; track cap) {
+          <div class="flex items-start gap-2">
+            <div class="mt-1 h-2 w-2 rounded-full bg-indigo-500 shrink-0"></div>
+            <span class="text-sm text-slate-700">{{ cap }}</span>
+          </div>
+        }
+      </div>
+      <div class="rounded-xl bg-indigo-50 border border-indigo-200 px-5 py-3 flex flex-col sm:flex-row sm:items-center gap-2">
+        <div class="flex items-center gap-2">
+          <lucide-icon [img]="Shield" class="text-indigo-500" [size]="16"></lucide-icon>
+          <span class="text-sm font-semibold text-indigo-800">Target:</span>
+        </div>
+        <span class="text-sm text-indigo-700">90%+ sentiment accuracy &nbsp;·&nbsp; Real-time analysis within seconds of review submission</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Runs on This Laptop -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Cpu" class="text-emerald-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">How It Runs on This Laptop</h2>
+    </div>
+    <div class="p-6 space-y-3">
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="Cpu" class="text-emerald-600" [size]="12"></lucide-icon>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-700">Fine-tuned Model</p>
+          <p class="text-sm text-slate-500">Phi-3 or Gemma 2 (QLoRA + Unsloth) — trained on Amazon product reviews (English), exported to GGUF Q4_K_M</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="Server" class="text-emerald-600" [size]="12"></lucide-icon>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-700">Served via Ollama</p>
+          <p class="text-sm text-slate-500">Running on RTX 5070 Ti — fast per-review inference for real-time analysis</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="Database" class="text-emerald-600" [size]="12"></lucide-icon>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-700">Vector Store</p>
+          <p class="text-sm text-slate-500">ChromaDB with review embeddings — enables similar review clustering and semantic search</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="BarChart3" class="text-emerald-600" [size]="12"></lucide-icon>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-700">Trend Tracking</p>
+          <p class="text-sm text-slate-500">Sentiment trends stored in PostgreSQL — track product satisfaction over time</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="mt-0.5 h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center shrink-0">
+          <lucide-icon [img]="Shield" class="text-emerald-600" [size]="12"></lucide-icon>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-slate-700">Privacy & Cost</p>
+          <p class="text-sm text-slate-500">All analysis runs locally — no cloud API costs, customer review data stays private</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agent Framework Versions -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Workflow" class="text-purple-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Agent Framework Versions</h2>
+    </div>
+    <div class="p-6">
+      <p class="text-xs text-slate-500 mb-4">Same reviews agent architecture, implemented across multiple agent frameworks for comparison</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        @for (version of agentVersions; track version.name) {
+          <div class="border border-slate-200 rounded-xl p-4 hover:shadow-sm transition">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-semibold text-slate-800">{{ version.name }}</h3>
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                [class]="version.status === 'Primary' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-amber-50 text-amber-700 border border-amber-200'">
+                {{ version.status }}
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">{{ version.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Flow -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="ArrowRight" class="text-indigo-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Data Flow — Review Analysis Pipeline</h2>
+    </div>
+    <div class="p-6">
+      <div class="flex flex-wrap items-center gap-2">
+        @for (step of dataFlowSteps; track step; let last = $last) {
+          <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700">
+            {{ step }}
+          </div>
+          @if (!last) {
+            <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
+          }
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Production Deployment Path -->
+  <div class="rounded-2xl border border-indigo-200 bg-indigo-50 shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-indigo-200 flex items-center gap-2">
+      <lucide-icon [img]="TrendingUp" class="text-indigo-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-indigo-800">Production Deployment Path</h2>
+    </div>
+    <div class="p-6 space-y-3">
+      <div class="flex items-center gap-2 flex-wrap text-sm text-indigo-700 font-medium">
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5">Fine-tune on laptop GPU</span>
+        <lucide-icon [img]="ArrowRight" class="text-indigo-400 shrink-0" [size]="14"></lucide-icon>
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5">Export GGUF</span>
+        <lucide-icon [img]="ArrowRight" class="text-indigo-400 shrink-0" [size]="14"></lucide-icon>
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5">Deploy to VPS or Cloud</span>
+      </div>
+      <ul class="space-y-1.5 mt-2">
+        <li class="flex items-start gap-2 text-sm text-indigo-700">
+          <div class="mt-1.5 h-1.5 w-1.5 rounded-full bg-indigo-400 shrink-0"></div>
+          Analyze reviews in real-time as customers submit them — surface actionable insights to merchants
+        </li>
+        <li class="flex items-start gap-2 text-sm text-indigo-700">
+          <div class="mt-1.5 h-1.5 w-1.5 rounded-full bg-indigo-400 shrink-0"></div>
+          Connect to Shopify / WooCommerce review feeds via webhooks for automated sentiment monitoring
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>

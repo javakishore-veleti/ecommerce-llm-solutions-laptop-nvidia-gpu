@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideAngularModule, Home, Users, ShoppingBag, Database, Search, LayoutGrid, Workflow, Play, HardDrive, Download, BookOpen, Brain, Cpu, Server, Bot, Zap } from 'lucide-angular';
+import { LucideAngularModule, Home, Users, ShoppingBag, Database, Search, LayoutGrid, Workflow, Play, HardDrive, Download, BookOpen, Brain, Cpu, Server, Bot, Zap, Star, Layers } from 'lucide-angular';
 
 interface NavItem {
   label: string;
@@ -36,6 +36,8 @@ export class LeftNav {
   readonly ServerIcon = Server;
   readonly BotIcon = Bot;
   readonly ZapIcon = Zap;
+  readonly StarIcon = Star;
+  readonly LayersIcon = Layers;
 
   navGroups: NavGroup[] = [
     {
@@ -75,7 +77,16 @@ export class LeftNav {
         { label: 'LLM From Scratch', route: '/about-data-sources/llm-from-scratch', icon: this.ZapIcon },
         { label: 'Downloading Datasets', route: '/about-data-sources/downloading-datasets', icon: this.DownloadIcon },
         { label: 'Customer Agent', route: '/about-data-sources/customer-agent', icon: this.BotIcon },
+        { label: 'Product Agent', route: '/about-data-sources/product-agent', icon: this.ShoppingBagIcon },
+        { label: 'Reviews Agent', route: '/about-data-sources/reviews-agent', icon: this.StarIcon },
+        { label: 'Fine-Tuned Agents', route: '/about-data-sources/fine-tuned-agents', icon: this.LayersIcon },
         { label: 'Intelligent Search', route: '/about-data-sources/intelligent-search', icon: this.SearchIcon },
+      ],
+    },
+    {
+      title: 'Nike Products',
+      items: [
+        { label: 'About', route: '/about-data-sources/nike-products/about', icon: this.ShoppingBagIcon },
       ],
     },
   ];
