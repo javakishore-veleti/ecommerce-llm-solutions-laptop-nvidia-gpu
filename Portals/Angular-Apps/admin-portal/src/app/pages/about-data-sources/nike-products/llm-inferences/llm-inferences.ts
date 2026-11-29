@@ -79,7 +79,7 @@ export class NikeLlmInferencesComponent {
     {
       title: 'Size Availability Summarization',
       icon: this.Tag,
-      description: 'Given a style_color, summarize stock_level across all 42 countries — "Nike Air Max 90 is fully stocked in US/UK/DE but OOS in JP/KR for sizes 10–12."',
+      description: 'Given a style_color, summarize the stock_level snapshot across all 42 countries — "Nike Air Max 90 shows available in US/UK/DE but OOS in JP/KR for sizes 10–12 as of collection date."',
     },
     {
       title: 'Cross-Country Price Comparison',
@@ -87,9 +87,9 @@ export class NikeLlmInferencesComponent {
       description: 'Ask "What is the cheapest country to buy style IB1873-001?" — LLM converts currencies, compares prices, and returns a ranked answer.',
     },
     {
-      title: 'Inventory Level Narrative',
+      title: 'Availability Pattern Analysis',
       icon: this.BarChart3,
-      description: 'Generate natural language reports: "60% of sizes in Australia are HIGH stock, while Singapore has 35% OOS — consider restocking SG."',
+      description: 'Generate natural language reports from scraped availability snapshots: "At collection time, 60% of sizes in Australia showed HIGH availability, while Singapore had 35% OOS." Note: this is website availability data, not real warehouse inventory.',
     },
     {
       title: 'Product Search & Discovery',
@@ -102,9 +102,9 @@ export class NikeLlmInferencesComponent {
       description: 'Given a barcode (GTIN), retrieve product details, pricing, and availability across all countries using the sizes dataset.',
     },
     {
-      title: 'Inventory Alert Generation',
+      title: 'Availability Change Detection',
       icon: this.Zap,
-      description: 'LLM scans stock_level data and generates alerts: "3 styles in France dropped to LOW/OOS across all sizes in the last collection."',
+      description: 'When multiple dataset snapshots are collected over time, LLM compares them and reports changes: "3 styles in France changed from HIGH to OOS between Nov 1 and Nov 13 collections."',
     },
   ];
 
@@ -165,7 +165,7 @@ export class NikeLlmInferencesComponent {
       quantization: 'GGUF Q4_K_M (~2.4 GB)',
       vramUsage: '~3.5 GB',
       color: 'purple',
-      useCases: ['Fast size lookups', 'Simple inventory checks', 'Edge/low-latency queries'],
+      useCases: ['Fast size lookups', 'Simple availability checks', 'Edge/low-latency queries'],
       approach: 'Smallest model — leaves VRAM headroom for large ChromaDB indices. Use for simple, fast queries: "Is style X available in size 10 in US?" Ideal for high-throughput, low-complexity inference where speed matters over depth.',
     },
     {
