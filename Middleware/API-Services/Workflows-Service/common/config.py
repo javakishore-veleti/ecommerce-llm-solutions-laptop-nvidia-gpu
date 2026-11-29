@@ -24,8 +24,8 @@ class AppConfig:
     AIRFLOW_VAR_METADATA: dict[str, dict] = {
         # Dataset source
         "NIKE_DATASET_URL":    {"description": "HuggingFace CSV download URL", "required": True},
-        "NIKE_DATASET_LOCAL_DIR": {"description": "Local directory for downloaded dataset", "required": True},
-        "NIKE_DATASET_CSV_PATH": {"description": "Full path to the downloaded CSV file", "required": True},
+        "NIKE_DATASET_LOCAL_DIR_NIKE_PRODUCTS_66K": {"description": "Local directory for downloaded dataset", "required": True},
+        "NIKE_DATASET_CSV_PATH_NIKE_PRODUCTS_66K": {"description": "Full path to the downloaded CSV file", "required": True},
         # PostgreSQL
         "POSTGRES_HOST":       {"description": "PostgreSQL host (Docker container name)", "required": True},
         "POSTGRES_PORT":       {"description": "PostgreSQL port", "required": True},
@@ -59,6 +59,7 @@ class AppConfig:
 
     AIRFLOW_SECRET_METADATA: dict[str, dict] = {
         "POSTGRES_PASSWORD":   {"description": "PostgreSQL password", "required": True},
+        "HUGGINGFACE_TOKEN":   {"description": "HuggingFace API token for private datasets", "required": True},
         "MONGODB_USER":        {"description": "MongoDB user", "required": False},
         "MONGODB_PASSWORD":    {"description": "MongoDB password", "required": False},
     }

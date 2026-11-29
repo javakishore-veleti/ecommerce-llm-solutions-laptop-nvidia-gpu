@@ -172,12 +172,65 @@ class AirflowVarInfo(BaseModel):
 class AirflowVarsResp(BaseModel):
     variables: list[AirflowVarInfo] = []
     airflow_reachable: bool = False
+    last_synced_at: str | None = None
 
 
 class AirflowSyncResp(BaseModel):
     synced: int = 0
     failed: int = 0
     details: list[dict] = []
+    synced_at: str | None = None
+
+
+def _get_pg_connection():
+    import psycopg2
+    conn = psycopg2.connect(
+        host=AppConfig.POSTGRES_HOST,
+        port=AppConfig.POSTGRES_PORT,
+        dbname=AppConfig.POSTGRES_DB,
+        user=AppConfig.POSTGRES_USER,
+        password=AppConfig.POSTGRES_PASSWORD,
+    )
+    with conn.cursor() as cur:
+        cur.execute(f"SET search_path TO {AppConfig.POSTGRES_SCHEMA}, public")
+    conn.commit()
+    return conn
+
+
+def _get_last_synced_at() -> str | None:
+    if AppConfig.DB_TYPE != "postgres":
+        return None
+    try:
+        conn = _get_pg_connection()
+        with conn.cursor() as cur:
+            cur.execute("SELECT synced_at FROM airflow_sync_history ORDER BY synced_at DESC LIMIT 1")
+            row = cur.fetchone()
+        conn.close()
+        if row:
+            return row[0].isoformat()
+    except Exception as e:
+        logger.warning("Could not read last_synced_at: %s", e)
+    return None
+
+
+def _record_sync(synced: int, failed: int) -> str | None:
+    if AppConfig.DB_TYPE != "postgres":
+        return None
+    try:
+        conn = _get_pg_connection()
+        with conn.cursor() as cur:
+            cur.execute(
+                "INSERT INTO airflow_sync_history (synced_count, failed_count) VALUES (%s, %s) RETURNING synced_at",
+                (synced, failed),
+            )
+            row = cur.fetchone()
+        conn.commit()
+        conn.close()
+        if row:
+            return row[0].isoformat()
+    except Exception as e:
+        logger.warning("Could not record sync history: %s", e)
+    return None
 
 
 @app.get("/airflow/variables", response_model=AirflowVarsResp, tags=["airflow-sync"])
@@ -237,8 +290,9 @@ def get_airflow_variables():
                     pass
             resp.variables.append(info)
 
-    logger.info("GET /airflow/variables — reachable=%s found=%d",
-                resp.airflow_reachable, sum(1 for v in resp.variables if v.exists_in_airflow))
+    resp.last_synced_at = _get_last_synced_at()
+    logger.info("GET /airflow/variables — reachable=%s found=%d last_synced=%s",
+                resp.airflow_reachable, sum(1 for v in resp.variables if v.exists_in_airflow), resp.last_synced_at)
     return resp
 
 
@@ -277,7 +331,8 @@ def sync_airflow_variables():
                 resp.details.append({"key": key, "status": "failed", "error": str(e)[:200]})
                 logger.error("Error syncing %s — %s", key, str(e))
 
-    logger.info("POST /airflow/sync-variables — synced=%d failed=%d", resp.synced, resp.failed)
+    resp.synced_at = _record_sync(resp.synced, resp.failed)
+    logger.info("POST /airflow/sync-variables — synced=%d failed=%d synced_at=%s", resp.synced, resp.failed, resp.synced_at)
     return resp
 
 

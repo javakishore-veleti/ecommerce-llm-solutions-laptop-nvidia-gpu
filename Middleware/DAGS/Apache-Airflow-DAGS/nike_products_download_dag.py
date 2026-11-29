@@ -53,7 +53,7 @@ def task_log_wf_start(**context):
 def task_download_dataset(**context):
     """Download dataset CSV from HuggingFace to local storage."""
     dataset_url = Variable.get("NIKE_DATASET_URL", default_var="")
-    target_dir = Variable.get("NIKE_DATASET_LOCAL_DIR", default_var=os.path.expanduser(
+    target_dir = Variable.get("NIKE_DATASET_LOCAL_DIR_NIKE_PRODUCTS_66K", default_var=os.path.expanduser(
         "~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset"
     ))
     target_file = os.path.join(target_dir, "nike_sample_sizes_2026-11-13.csv")
@@ -67,8 +67,11 @@ def task_download_dataset(**context):
 
     logger.info("Downloading Nike dataset from %s to %s", dataset_url, target_file)
 
+    hf_token = Variable.get("HUGGINGFACE_TOKEN", default_var="")
+    headers = {"Authorization": f"Bearer {hf_token}"} if hf_token else {}
+
     import requests
-    resp = requests.get(dataset_url, stream=True, timeout=300)
+    resp = requests.get(dataset_url, headers=headers, stream=True, timeout=300)
     resp.raise_for_status()
 
     with open(target_file, "wb") as f:

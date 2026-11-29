@@ -29,6 +29,7 @@ interface AirflowVarInfo {
 interface AirflowVarsResp {
   variables: AirflowVarInfo[];
   airflow_reachable: boolean;
+  last_synced_at: string | null;
 }
 
 @Component({
@@ -98,6 +99,7 @@ export class ApacheAirflowComponent implements OnInit {
       console.log('[Airflow] loadVariables OK — vars:', resp.variables?.length, 'reachable:', resp.airflow_reachable);
       this.airflowReachable = resp.airflow_reachable;
       this.allVars = resp.variables || [];
+      this.lastSyncTime = resp.last_synced_at ? new Date(resp.last_synced_at).toLocaleString() : null;
       this.checkingStatus = false;
       this.cdr.detectChanges();
     } catch (err) {
@@ -129,7 +131,6 @@ export class ApacheAirflowComponent implements OnInit {
         this.syncStatus = 'error';
         this.syncError = `${resp.failed} variable(s) failed to sync`;
       }
-      this.lastSyncTime = new Date().toLocaleString();
       this.cdr.detectChanges();
       await this.loadVariables();
     } catch (err: any) {
