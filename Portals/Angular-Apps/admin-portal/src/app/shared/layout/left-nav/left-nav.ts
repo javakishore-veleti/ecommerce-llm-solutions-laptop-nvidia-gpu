@@ -87,6 +87,7 @@ export class LeftNav {
       title: 'Nike Products',
       items: [
         { label: 'About', route: '/about-data-sources/nike-products/about', icon: this.ShoppingBagIcon },
+        { label: 'LLM Inferences', route: '/about-data-sources/nike-products/llm-inferences', icon: this.CpuIcon },
       ],
     },
   ];

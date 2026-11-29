@@ -1,0 +1,350 @@
+<div class="p-6 space-y-8">
+
+  <!-- Page Header -->
+  <div class="rounded-2xl bg-gradient-to-r from-indigo-600 to-indigo-500 border border-indigo-400 p-8">
+    <div class="flex items-center gap-3 mb-2">
+      <lucide-icon [img]="Cpu" class="text-slate-800 w-7 h-7"></lucide-icon>
+      <h1 class="text-3xl font-bold text-slate-800">LLM Inferences — Nike Products</h1>
+    </div>
+    <p class="text-indigo-100 text-lg mt-1">Running local LLM inference on 66,431 Nike size rows across 42 countries</p>
+    <p class="text-indigo-200 text-sm mt-2">Dataset: nike_sample_sizes_2026-11-13.csv — one row per size per country, with GTIN, SKU, stock levels, and pricing</p>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="rounded-2xl bg-white border border-slate-200 p-6">
+    <h2 class="text-lg font-semibold text-slate-800 mb-4">Sections</h2>
+    <div class="flex flex-wrap gap-3">
+      @for (s of sections; track s.id; let i = $index) {
+        <button
+          (click)="scrollToSection(s.id)"
+          class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 hover:border-slate-300 text-slate-700 text-sm font-medium transition-all duration-150 cursor-pointer">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-200 text-xs font-bold text-slate-800">{{ i + 1 }}</span>
+          {{ s.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Section 1: What Is LLM Inference? -->
+  <div id="what-is-inference" class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Brain" class="text-purple-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">What Is LLM Inference?</h2>
+    </div>
+    <div class="p-6 space-y-4">
+      <div class="rounded-xl bg-purple-50 border border-purple-200 p-4">
+        <p class="text-sm text-slate-700 leading-relaxed">
+          <span class="font-semibold text-purple-700">LLM Inference</span> is the process of sending input (a prompt) to a trained language model and receiving generated output (a completion).
+          Unlike training, inference does not update model weights — it uses the frozen model to produce answers, summaries, classifications, or structured data.
+        </p>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-start gap-3">
+          <lucide-icon [img]="ArrowRight" class="text-indigo-600 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+          <span class="text-slate-600 text-sm"><span class="font-medium text-slate-800">Training</span> = teaching the model (expensive, slow, changes weights)</span>
+        </div>
+        <div class="flex items-start gap-3">
+          <lucide-icon [img]="ArrowRight" class="text-indigo-600 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+          <span class="text-slate-600 text-sm"><span class="font-medium text-slate-800">Inference</span> = using the model (cheap, fast, weights are frozen)</span>
+        </div>
+        <div class="flex items-start gap-3">
+          <lucide-icon [img]="ArrowRight" class="text-indigo-600 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+          <span class="text-slate-600 text-sm">On a <span class="font-medium text-slate-800">12 GB VRAM</span> RTX 5070 Ti, we can run 7B–9B parameter models at 30–50 tokens/sec</span>
+        </div>
+      </div>
+
+      <h3 class="text-sm font-semibold text-slate-700 mt-4">From the Nike Products Perspective</h3>
+      <p class="text-slate-500 text-sm leading-relaxed">
+        With 66,431 size rows across 42 countries and 25 currencies, the Nike sizes dataset is a rich structured dataset.
+        LLM inference transforms this raw data into actionable intelligence — natural language summaries, price comparisons,
+        stock alerts, and product discovery. The LLM acts as a reasoning layer on top of your database, turning SQL rows
+        into human-readable insights that an eCommerce operator can act on.
+      </p>
+    </div>
+  </div>
+
+  <!-- Section 2: Nike Dataset Inference Use Cases -->
+  <div id="nike-use-cases" class="space-y-4">
+    <h2 class="text-lg font-semibold text-slate-700 flex items-center gap-2">
+      <lucide-icon [img]="ShoppingBag" class="text-orange-500" [size]="18"></lucide-icon>
+      Nike Dataset Inference Use Cases
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      @for (uc of nikeUseCases; track uc.title) {
+        <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-5 space-y-2">
+          <div class="flex items-center gap-3">
+            <lucide-icon [img]="uc.icon" class="text-slate-600 w-5 h-5"></lucide-icon>
+            <h3 class="text-sm font-semibold text-slate-800">{{ uc.title }}</h3>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">{{ uc.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Section 3: Tech Stack & Architecture -->
+  <div id="tech-stack" class="space-y-4">
+    <h2 class="text-lg font-semibold text-slate-700 flex items-center gap-2">
+      <lucide-icon [img]="Layers" class="text-indigo-600" [size]="18"></lucide-icon>
+      Tech Stack & Architecture
+    </h2>
+
+    <!-- Tech Stack Table -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="Server" class="text-indigo-600" [size]="18"></lucide-icon>
+        <h3 class="text-base font-semibold text-slate-800">Tools & Infrastructure</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-100">
+              <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Category</th>
+              <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Tools</th>
+              <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of techStack; track row.category; let last = $last) {
+              <tr [class.border-b]="!last" class="border-slate-100">
+                <td class="px-6 py-3 font-medium text-slate-800">{{ row.category }}</td>
+                <td class="px-6 py-3 font-mono text-xs text-indigo-700">{{ row.tools }}</td>
+                <td class="px-6 py-3 text-slate-500">{{ row.purpose }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Architecture Patterns -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="Workflow" class="text-purple-600" [size]="18"></lucide-icon>
+        <h3 class="text-base font-semibold text-slate-800">Design Patterns & Approaches</h3>
+      </div>
+      <div class="p-6 space-y-3">
+        @for (pattern of architecturePatterns; track pattern.name) {
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <h4 class="text-sm font-semibold text-slate-800 mb-1">{{ pattern.name }}</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">{{ pattern.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- High-Level Architecture Diagram -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="ArrowRight" class="text-indigo-600" [size]="18"></lucide-icon>
+        <h3 class="text-base font-semibold text-slate-800">Inference Pipeline Flow</h3>
+      </div>
+      <div class="p-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="rounded-lg bg-orange-50 border border-orange-200 px-3 py-2 text-xs font-medium text-orange-700">Nike CSV (66K rows)</div>
+          <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
+          <div class="rounded-lg bg-blue-50 border border-blue-200 px-3 py-2 text-xs font-medium text-blue-700">PostgreSQL + ChromaDB</div>
+          <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
+          <div class="rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-2 text-xs font-medium text-indigo-700">LangChain Agent</div>
+          <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
+          <div class="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-medium text-emerald-700">Ollama / vLLM (7B model)</div>
+          <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
+          <div class="rounded-lg bg-purple-50 border border-purple-200 px-3 py-2 text-xs font-medium text-purple-700">Natural Language Answer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Local Model Family Designs -->
+  <div id="local-model-designs" class="space-y-4">
+    <h2 class="text-lg font-semibold text-slate-700 flex items-center gap-2">
+      <lucide-icon [img]="Cpu" class="text-emerald-600" [size]="18"></lucide-icon>
+      Local Model Family — High-Level Designs
+    </h2>
+    <p class="text-sm text-slate-500">Each model family below can run on the RTX 5070 Ti (12 GB VRAM) with GGUF Q4_K_M quantization. Here is how each would be used for Nike product inference.</p>
+
+    @for (model of localModelDesigns; track model.family) {
+      <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="rounded-xl p-2.5" [ngClass]="{
+              'bg-indigo-100': model.color === 'indigo',
+              'bg-emerald-100': model.color === 'emerald',
+              'bg-blue-100': model.color === 'blue',
+              'bg-purple-100': model.color === 'purple',
+              'bg-rose-100': model.color === 'rose',
+              'bg-amber-100': model.color === 'amber'
+            }">
+              <lucide-icon [img]="Cpu" [ngClass]="{
+                'text-indigo-600': model.color === 'indigo',
+                'text-emerald-600': model.color === 'emerald',
+                'text-blue-600': model.color === 'blue',
+                'text-purple-600': model.color === 'purple',
+                'text-rose-600': model.color === 'rose',
+                'text-amber-600': model.color === 'amber'
+              }" [size]="18"></lucide-icon>
+            </div>
+            <div>
+              <h3 class="text-base font-semibold text-slate-800">{{ model.family }}</h3>
+              <p class="text-xs text-slate-500">{{ model.model }} &nbsp;·&nbsp; {{ model.params }} params &nbsp;·&nbsp; {{ model.quantization }}</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium border border-slate-200">
+            VRAM: {{ model.vramUsage }}
+          </span>
+        </div>
+        <div class="p-6 space-y-4">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Nike Dataset Use Cases</p>
+            <div class="flex flex-wrap gap-2">
+              @for (uc of model.useCases; track uc) {
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs border border-slate-200">{{ uc }}</span>
+              }
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Inference Approach</p>
+            <p class="text-sm text-slate-600 leading-relaxed">{{ model.approach }}</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Section 5: Data Ingestion Workflows -->
+  <div id="workflows" class="space-y-4">
+    <h2 class="text-lg font-semibold text-slate-700 flex items-center gap-2">
+      <lucide-icon [img]="Workflow" class="text-amber-600" [size]="18"></lucide-icon>
+      Data Ingestion Workflows
+    </h2>
+
+    <!-- Download Target -->
+    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 flex gap-4">
+      <lucide-icon [img]="Download" class="text-amber-600 shrink-0 mt-0.5" [size]="22"></lucide-icon>
+      <div>
+        <p class="font-semibold text-amber-700 mb-1">Download Target</p>
+        <p class="text-slate-600 text-sm leading-relaxed">
+          <span class="font-mono text-xs bg-white border border-amber-200 rounded px-1.5 py-0.5">nike_sample_sizes_2026-11-13.csv</span>
+          (66,431 rows) will be downloaded via Apache Airflow to:
+        </p>
+        <p class="font-mono text-xs text-amber-800 mt-2 bg-white border border-amber-200 rounded-lg px-3 py-2">
+          ~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/nike_sample_sizes_2026-11-13.csv
+        </p>
+      </div>
+    </div>
+
+    <!-- Workflow Steps -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="Play" class="text-indigo-600" [size]="18"></lucide-icon>
+        <h3 class="text-base font-semibold text-slate-800">Apache Airflow DAG — Download & Ingest Pipeline</h3>
+      </div>
+      <div class="p-6 space-y-3">
+        @for (step of workflowSteps; track step.step) {
+          <div class="flex items-start gap-4">
+            <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs w-7 h-7 border border-indigo-200">{{ step.step }}</span>
+            <div>
+              <p class="text-sm font-semibold text-slate-800">{{ step.label }}</p>
+              <p class="text-xs text-slate-500">{{ step.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 6: Dataset Management Tables -->
+  <div id="dataset-tables" class="space-y-4">
+    <h2 class="text-lg font-semibold text-slate-700 flex items-center gap-2">
+      <lucide-icon [img]="Table" class="text-indigo-600" [size]="18"></lucide-icon>
+      Dataset Management Tables (MasterData DB)
+    </h2>
+    <p class="text-sm text-slate-500">Three tables in the MasterData PostgreSQL database track all datasets, their storage locations, and workflow executions.</p>
+
+    @for (tbl of datasetTables; track tbl.name) {
+      <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+          <lucide-icon [img]="Database" class="text-indigo-600" [size]="18"></lucide-icon>
+          <div>
+            <h3 class="text-base font-semibold text-slate-800 font-mono">{{ tbl.name }}</h3>
+            <p class="text-xs text-slate-500">{{ tbl.description }}</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-100">
+                <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Column</th>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Type</th>
+                <th class="text-left px-6 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (col of tbl.columns; track col.name; let last = $last) {
+                <tr [class.border-b]="!last" class="border-slate-100">
+                  <td class="px-6 py-3 font-mono font-semibold text-indigo-700 text-xs">{{ col.name }}</td>
+                  <td class="px-6 py-3">
+                    <span class="inline-block rounded-lg bg-slate-100 text-slate-600 text-xs px-2 py-0.5 font-mono border border-slate-200">{{ col.type }}</span>
+                  </td>
+                  <td class="px-6 py-3 text-slate-500 text-xs">{{ col.description }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    <!-- Table Relationships -->
+    <div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-5">
+      <h3 class="text-sm font-semibold text-indigo-700 mb-3">Table Relationships</h3>
+      <div class="flex flex-wrap items-center gap-2 text-sm text-indigo-700 font-medium">
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5 font-mono text-xs">dataset</span>
+        <span class="text-indigo-400">1 → N</span>
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5 font-mono text-xs">dataset_ingest</span>
+        <span class="text-indigo-400">(one dataset, multiple storage locations)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-sm text-indigo-700 font-medium mt-2">
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5 font-mono text-xs">dataset</span>
+        <span class="text-indigo-400">1 → N</span>
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5 font-mono text-xs">dataset_wf_exec</span>
+        <span class="text-indigo-400">(one dataset, multiple workflow runs: download, LLM, etc.)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-sm text-indigo-700 font-medium mt-2">
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5 font-mono text-xs">dataset_ingest</span>
+        <span class="text-indigo-400">1 → N</span>
+        <span class="rounded-lg bg-white border border-indigo-200 px-3 py-1.5 font-mono text-xs">dataset_wf_exec</span>
+        <span class="text-indigo-400">(one ingestion can trigger multiple workflows)</span>
+      </div>
+    </div>
+
+    <!-- Example Rows -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="FileText" class="text-emerald-600" [size]="18"></lucide-icon>
+        <h3 class="text-base font-semibold text-slate-800">Example: Nike Sizes Dataset Flow</h3>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">dataset row</p>
+          <p class="font-mono text-xs text-slate-600 leading-relaxed">
+            name: "Nike Products Sizes Sample" · source: "HuggingFace" · version: "2026-11-13" · row_count: 66431 · category: "product-catalog" · status: "active"
+          </p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">dataset_ingest row</p>
+          <p class="font-mono text-xs text-slate-600 leading-relaxed">
+            storage_type: "local" · storage_path: "~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/" · status: "completed"
+          </p>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">dataset_wf_exec row</p>
+          <p class="font-mono text-xs text-slate-600 leading-relaxed">
+            workflow_name: "nike_sizes_download_dag" · purpose: "download" · status: "success" · output_summary: "Downloaded 66431 rows to local storage"
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
