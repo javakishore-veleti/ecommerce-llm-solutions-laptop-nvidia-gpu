@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideAngularModule, Home, Users, ShoppingBag, Database, Search, LayoutGrid, Workflow, Play, HardDrive, Download, BookOpen, Brain, Cpu, Server, Bot, Zap, Star, Layers } from 'lucide-angular';
+import { LucideAngularModule, Home, Users, ShoppingBag, Database, Search, LayoutGrid, Workflow, Play, HardDrive, Download, BookOpen, Brain, Cpu, Server, Bot, Zap, Star, Layers, Settings } from 'lucide-angular';
 
 interface NavItem {
   label: string;
@@ -38,6 +38,7 @@ export class LeftNav {
   readonly ZapIcon = Zap;
   readonly StarIcon = Star;
   readonly LayersIcon = Layers;
+  readonly SettingsIcon = Settings;
 
   navGroups: NavGroup[] = [
     {
@@ -95,6 +96,7 @@ export class LeftNav {
       title: 'Administration',
       items: [
         { label: 'Apache Airflow', route: '/administration/apache-airflow', icon: this.WorkflowIcon },
+        { label: 'System Settings', route: '/administration/system-settings', icon: this.SettingsIcon },
       ],
     },
   ];

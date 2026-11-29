@@ -95,6 +95,26 @@ export class DbTablesComponent {
         { name: 'created_at', type: 'TIMESTAMP', description: 'Row creation timestamp' },
       ],
     },
+    {
+      name: 'settings',
+      schema: 'master_data',
+      description: 'Tracks system-level operations — Airflow secrets sync, ChromaDB collection creation, PgVector schema setup, dataset downloads, and embedding generation runs. Each row is one operation with its status lifecycle.',
+      columns: [
+        { name: 'id', type: 'UUID', description: 'Primary key' },
+        { name: 'purpose', type: 'VARCHAR', description: 'Operation type (airflow_secrets_sync, chromadb_collection_create, pgvector_schema_create, dataset_download, embedding_generation)' },
+        { name: 'source', type: 'VARCHAR', description: 'Where the operation reads from (.env, PostgreSQL table, HuggingFace, etc.)' },
+        { name: 'target', type: 'VARCHAR', description: 'Where the operation writes to (Airflow Secrets, ChromaDB collection, PgVector table, local disk)' },
+        { name: 'optional_fields', type: 'JSONB', description: 'Flexible key-value pairs for operation-specific details (e.g., collection_name, variables_synced, error_detail)' },
+        { name: 'status', type: 'VARCHAR', description: 'Current status: pending, running, success, failed' },
+        { name: 'latest_status', type: 'VARCHAR', description: 'Most recent status update (may differ from status during retries)' },
+        { name: 'latest_status_dt', type: 'TIMESTAMP', description: 'When the latest_status was last set' },
+        { name: 'first_status_dt', type: 'TIMESTAMP', description: 'When the first status was set (operation start time)' },
+        { name: 'created_on', type: 'TIMESTAMP', description: 'Row creation timestamp' },
+        { name: 'updated_on', type: 'TIMESTAMP', description: 'Last update timestamp' },
+        { name: 'created_by', type: 'VARCHAR', description: 'Who created this record (system, airflow, user email)' },
+        { name: 'updated_by', type: 'VARCHAR', description: 'Who last updated this record' },
+      ],
+    },
   ];
 
   scrollToTable(name: string): void {
