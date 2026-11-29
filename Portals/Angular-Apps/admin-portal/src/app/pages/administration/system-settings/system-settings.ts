@@ -59,8 +59,7 @@ export class SystemSettingsComponent implements OnInit {
   latestStatusDtTo = '';
 
   knownPurposes: string[] = [
-    'airflow_secrets_sync',
-    'airflow_variables_sync',
+    'airflow_env_sync',
     'chromadb_collection_create',
     'pgvector_schema_create',
     'dataset_download',
@@ -144,9 +143,9 @@ export class SystemSettingsComponent implements OnInit {
     this.allRows = [
       {
         id: 'set-001',
-        purpose: 'airflow_secrets_sync',
+        purpose: 'airflow_env_sync',
         source: '.env',
-        target: 'Apache Airflow Secrets',
+        target: 'Apache Airflow Env Vars & Secrets',
         status: 'success',
         latest_status: 'success',
         latest_status_dt: '2026-11-29T10:15:00Z',
@@ -158,20 +157,6 @@ export class SystemSettingsComponent implements OnInit {
       },
       {
         id: 'set-002',
-        purpose: 'airflow_variables_sync',
-        source: '.env',
-        target: 'Apache Airflow Variables',
-        status: 'success',
-        latest_status: 'success',
-        latest_status_dt: '2026-11-29T10:16:00Z',
-        first_status_dt: '2026-11-29T10:15:30Z',
-        created_on: '2026-11-29T10:15:30Z',
-        updated_on: '2026-11-29T10:16:00Z',
-        created_by: 'system',
-        updated_by: 'system',
-      },
-      {
-        id: 'set-003',
         purpose: 'chromadb_collection_create',
         source: 'MasterData PostgreSQL',
         target: 'ChromaDB collection: nike_products',
@@ -185,7 +170,7 @@ export class SystemSettingsComponent implements OnInit {
         updated_by: 'airflow',
       },
       {
-        id: 'set-004',
+        id: 'set-003',
         purpose: 'pgvector_schema_create',
         source: 'MasterData PostgreSQL',
         target: 'PgVector: nike_product_embeddings table',
@@ -199,7 +184,7 @@ export class SystemSettingsComponent implements OnInit {
         updated_by: 'airflow',
       },
       {
-        id: 'set-005',
+        id: 'set-004',
         purpose: 'dataset_download',
         source: 'HuggingFace',
         target: '~/runtime_data/datasets/NikeProducts/',
@@ -213,7 +198,7 @@ export class SystemSettingsComponent implements OnInit {
         updated_by: 'airflow',
       },
       {
-        id: 'set-006',
+        id: 'set-005',
         purpose: 'embedding_generation',
         source: 'nike_sizes table (PostgreSQL)',
         target: 'ChromaDB collection: nike_products',

@@ -1,0 +1,198 @@
+<div class="p-6 space-y-6">
+
+  <!-- Page Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+      <lucide-icon [img]="Play" class="text-indigo-600" [size]="26"></lucide-icon>
+      WF Exec Log — Nike Products
+    </h1>
+    <p class="mt-1 text-slate-500 text-sm">Workflow execution logs filtered to dataset_category = "Nike Products"</p>
+    <p class="text-slate-400 text-xs mt-1">Shows latest 100 entries from the wf_exec_log table. Supports sub-categories like "Nike Sizes 66K" for different Nike datasets.</p>
+  </div>
+
+  <!-- Search Criteria Accordion -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <button
+      (click)="toggleSearch()"
+      class="w-full px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
+      <div class="flex items-center gap-2">
+        <lucide-icon [img]="Filter" class="text-indigo-600" [size]="18"></lucide-icon>
+        <span class="text-base font-semibold text-slate-800">Search Criteria</span>
+        <span class="text-xs text-slate-400 ml-2">Click to {{ searchExpanded ? 'collapse' : 'expand' }}</span>
+      </div>
+      <lucide-icon [img]="searchExpanded ? ChevronUp : ChevronDown" class="text-slate-400" [size]="18"></lucide-icon>
+    </button>
+    @if (searchExpanded) {
+      <div class="px-6 pb-5 border-t border-slate-100 pt-4 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">DAG ID</label>
+            <input
+              type="text"
+              [value]="searchWfId"
+              (input)="searchWfId = $any($event.target).value"
+              placeholder="e.g. nike_sizes_66k"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Status</label>
+            <select
+              [value]="searchStatus"
+              (change)="searchStatus = $any($event.target).value"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400">
+              <option value="">All</option>
+              <option value="completed">Completed</option>
+              <option value="running">Running</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Sub Category</label>
+            <input
+              type="text"
+              [value]="searchSubCategory"
+              (input)="searchSubCategory = $any($event.target).value"
+              placeholder="e.g. Nike Sizes 66K"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Purpose</label>
+            <input
+              type="text"
+              [value]="searchPurpose"
+              (input)="searchPurpose = $any($event.target).value"
+              placeholder="e.g. download, ingest"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400" />
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <button
+            (click)="applySearch()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors cursor-pointer">
+            <lucide-icon [img]="Search" [size]="14"></lucide-icon>
+            Search
+          </button>
+          <button
+            (click)="clearSearch()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 text-slate-600 text-sm font-medium hover:bg-slate-200 border border-slate-200 transition-colors cursor-pointer">
+            <lucide-icon [img]="RefreshCw" [size]="14"></lucide-icon>
+            Clear
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Results Table -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <lucide-icon [img]="Play" class="text-indigo-600" [size]="18"></lucide-icon>
+        <h2 class="text-base font-semibold text-slate-800">Execution Logs</h2>
+        <span class="text-xs text-slate-400 ml-2">{{ filteredLogs.length }} records</span>
+      </div>
+      <div class="text-xs text-slate-400">
+        Page {{ currentPage }} of {{ totalPages }}
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-100">
+            @for (col of columns; track col.key) {
+              <th
+                (click)="toggleSort(col.key)"
+                class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer hover:text-slate-700 select-none whitespace-nowrap">
+                <span class="inline-flex items-center gap-1">
+                  {{ col.label }}
+                  @if (sortColumn === col.key) {
+                    <lucide-icon [img]="sortDir === 'asc' ? ChevronUp : ChevronDown" class="text-indigo-600" [size]="12"></lucide-icon>
+                  } @else {
+                    <lucide-icon [img]="ArrowUpDown" class="text-slate-300" [size]="12"></lucide-icon>
+                  }
+                </span>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (log of pagedLogs; track log.id; let last = $last) {
+            <tr [class.border-b]="!last" class="border-slate-100 hover:bg-slate-50 transition-colors">
+              <td class="px-4 py-3 text-slate-600 font-mono text-xs">{{ log.id }}</td>
+              <td class="px-4 py-3 font-mono text-xs text-indigo-700 whitespace-nowrap">{{ log.wf_id }}</td>
+              <td class="px-4 py-3 text-slate-600 text-xs whitespace-nowrap">{{ log.dataset_sub_category }}</td>
+              <td class="px-4 py-3 text-slate-600 text-xs">{{ log.purpose }}</td>
+              <td class="px-4 py-3">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-medium border" [ngClass]="statusClass(log.status)">
+                  {{ log.status }}
+                </span>
+              </td>
+              <td class="px-4 py-3">
+                @if (log.final_status) {
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-medium border" [ngClass]="statusClass(log.final_status)">
+                    {{ log.final_status }}
+                  </span>
+                } @else {
+                  <span class="text-slate-400 text-xs">—</span>
+                }
+              </td>
+              <td class="px-4 py-3 text-slate-500 text-xs">{{ log.wf_engine }}</td>
+              <td class="px-4 py-3 text-slate-600 text-xs whitespace-nowrap">{{ log.started_at }}</td>
+              <td class="px-4 py-3 text-slate-600 text-xs whitespace-nowrap">{{ log.final_status_dt || '—' }}</td>
+            </tr>
+          }
+          @if (pagedLogs.length === 0) {
+            <tr>
+              <td colspan="9" class="px-4 py-8 text-center text-slate-400 text-sm">No workflow execution logs found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    @if (totalPages > 1) {
+      <div class="px-6 py-3 border-t border-slate-100 flex items-center justify-between">
+        <div class="text-xs text-slate-400">
+          Showing {{ (currentPage - 1) * pageSize + 1 }}–{{ currentPage * pageSize > filteredLogs.length ? filteredLogs.length : currentPage * pageSize }} of {{ filteredLogs.length }}
+        </div>
+        <div class="flex items-center gap-1">
+          <button
+            (click)="goToPage(currentPage - 1)"
+            [disabled]="currentPage === 1"
+            class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors">
+            <lucide-icon [img]="ChevronLeft" [size]="14" class="text-slate-500"></lucide-icon>
+          </button>
+          @for (p of [].constructor(totalPages); track $index) {
+            <button
+              (click)="goToPage($index + 1)"
+              class="px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer"
+              [ngClass]="{
+                'bg-indigo-600 text-white border-indigo-600': currentPage === $index + 1,
+                'bg-white text-slate-600 border-slate-200 hover:bg-slate-100': currentPage !== $index + 1
+              }">
+              {{ $index + 1 }}
+            </button>
+          }
+          <button
+            (click)="goToPage(currentPage + 1)"
+            [disabled]="currentPage === totalPages"
+            class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors">
+            <lucide-icon [img]="ChevronRight" [size]="14" class="text-slate-500"></lucide-icon>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Info Note -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-5">
+    <p class="text-xs text-slate-500 leading-relaxed">
+      This page shows only <span class="font-semibold">Nike Products</span> workflow executions (dataset_category = "Nike Products").
+      Sub-categories like "Nike Sizes 66K" differentiate between different Nike datasets.
+      Data is sourced from the <span class="font-mono">wf_exec_log</span> table via the Workflows-Service API
+      (<span class="font-mono">GET /wf-exec-log?dataset_category=Nike Products</span>).
+    </p>
+  </div>
+
+</div>

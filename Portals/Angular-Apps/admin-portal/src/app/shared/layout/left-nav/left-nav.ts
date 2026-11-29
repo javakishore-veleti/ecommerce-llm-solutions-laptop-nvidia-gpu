@@ -91,6 +91,7 @@ export class LeftNav {
         { label: 'About', route: '/about-data-sources/nike-products/about', icon: this.ShoppingBagIcon },
         { label: 'LLM Inferences', route: '/about-data-sources/nike-products/llm-inferences', icon: this.CpuIcon },
         { label: 'Airflow DAGs', route: '/about-data-sources/nike-products/airflow-dags', icon: this.WorkflowIcon },
+        { label: 'WF Exec Log', route: '/about-data-sources/nike-products/wf-exec-log', icon: this.PlayIcon },
       ],
     },
     {
