@@ -1,0 +1,156 @@
+<div class="p-6 space-y-8">
+
+  <!-- Header -->
+  <div class="flex items-start gap-4">
+    <div class="p-3 bg-purple-100 rounded-xl">
+      <lucide-icon [img]="Brain" class="text-purple-600" [size]="28"></lucide-icon>
+    </div>
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">LLM From Scratch</h1>
+      <p class="mt-1 text-gray-500">Training small language models from scratch on 12GB VRAM — educational scale</p>
+    </div>
+  </div>
+
+  <!-- Warning Callout -->
+  <div class="flex gap-4 rounded-2xl bg-amber-50 border border-amber-200 p-5">
+    <div class="shrink-0 mt-0.5">
+      <lucide-icon [img]="AlertTriangle" class="text-amber-500" [size]="22"></lucide-icon>
+    </div>
+    <div>
+      <p class="font-semibold text-amber-800 mb-1">Educational Scale Only</p>
+      <p class="text-amber-700 text-sm leading-relaxed">
+        Training from scratch on a laptop GPU is limited to ~200M parameters. This is educational scale only.
+        For production eCommerce use cases, fine-tuning pre-trained 7B–8B models with QLoRA is far more
+        practical and effective.
+      </p>
+    </div>
+  </div>
+
+  <!-- What You Can Train From Scratch -->
+  <div class="rounded-2xl border border-gray-200 bg-white p-6 space-y-4">
+    <div class="flex items-center gap-2">
+      <lucide-icon [img]="Cpu" class="text-indigo-500" [size]="20"></lucide-icon>
+      <h2 class="text-lg font-semibold text-gray-800">What You Can Train From Scratch</h2>
+    </div>
+    <ul class="space-y-3">
+      <li class="flex items-start gap-3">
+        <lucide-icon [img]="ArrowRight" class="text-indigo-400 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+        <span class="text-gray-700 text-sm">Up to <span class="font-medium text-indigo-700">~200M parameters</span> on 12GB VRAM</span>
+      </li>
+      <li class="flex items-start gap-3">
+        <lucide-icon [img]="ArrowRight" class="text-indigo-400 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+        <span class="text-gray-700 text-sm">Useful for understanding transformer architecture hands-on</span>
+      </li>
+      <li class="flex items-start gap-3">
+        <lucide-icon [img]="ArrowRight" class="text-indigo-400 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+        <span class="text-gray-700 text-sm">Good for learning tokenization, attention mechanisms, and training dynamics</span>
+      </li>
+      <li class="flex items-start gap-3">
+        <lucide-icon [img]="ArrowRight" class="text-amber-400 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+        <span class="text-gray-700 text-sm"><span class="font-medium text-amber-700">NOT suitable</span> for production eCommerce applications</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Comparison Table -->
+  <div class="rounded-2xl border border-gray-200 bg-white p-6 space-y-4">
+    <h2 class="text-lg font-semibold text-gray-800">When to Train From Scratch vs Fine-Tune</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-gray-200">
+            <th class="text-left py-3 pr-4 font-semibold text-gray-600 w-36">Approach</th>
+            <th class="text-left py-3 pr-4 font-semibold text-gray-600">Parameters</th>
+            <th class="text-left py-3 pr-4 font-semibold text-gray-600">Training Time</th>
+            <th class="text-left py-3 pr-4 font-semibold text-gray-600">Data Needed</th>
+            <th class="text-left py-3 pr-4 font-semibold text-gray-600">Task Quality</th>
+            <th class="text-left py-3 font-semibold text-gray-600">Best For</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          <tr class="hover:bg-gray-50">
+            <td class="py-3 pr-4 font-medium text-gray-800">From Scratch</td>
+            <td class="py-3 pr-4 text-gray-600">~200M params</td>
+            <td class="py-3 pr-4 text-gray-600">Days to weeks</td>
+            <td class="py-3 pr-4 text-gray-600">Millions of tokens</td>
+            <td class="py-3 pr-4">
+              <span class="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+                Poor for real tasks
+              </span>
+            </td>
+            <td class="py-3 text-gray-600">Learning / Research</td>
+          </tr>
+          <tr class="hover:bg-gray-50">
+            <td class="py-3 pr-4 font-medium text-gray-800">QLoRA Fine-Tune</td>
+            <td class="py-3 pr-4 text-gray-600">7B–8B params</td>
+            <td class="py-3 pr-4 text-gray-600">Hours</td>
+            <td class="py-3 pr-4 text-gray-600">1K–50K examples</td>
+            <td class="py-3 pr-4">
+              <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700">
+                Excellent for domain tasks
+              </span>
+            </td>
+            <td class="py-3 text-gray-600">Production eCommerce</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recommended Approach -->
+  <div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-6 space-y-4">
+    <div class="flex items-center gap-2">
+      <lucide-icon [img]="Brain" class="text-indigo-600" [size]="20"></lucide-icon>
+      <h2 class="text-lg font-semibold text-indigo-900">Recommended Approach for This Project</h2>
+    </div>
+    <p class="text-sm text-indigo-700">
+      Instead of training from scratch, the production path for this eCommerce platform follows these steps:
+    </p>
+    <ol class="space-y-3 list-none">
+      <li class="flex items-start gap-3">
+        <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-200 text-indigo-800 font-bold text-xs w-6 h-6">1</span>
+        <span class="text-sm text-indigo-800">Use pre-trained base models — <span class="font-medium">Llama 3.1 8B</span>, <span class="font-medium">Mistral 7B</span>, <span class="font-medium">Qwen 2.5 7B</span></span>
+      </li>
+      <li class="flex items-start gap-3">
+        <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-200 text-indigo-800 font-bold text-xs w-6 h-6">2</span>
+        <span class="text-sm text-indigo-800">Fine-tune with <span class="font-medium">QLoRA + Unsloth</span> for domain adaptation on eCommerce data</span>
+      </li>
+      <li class="flex items-start gap-3">
+        <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-200 text-indigo-800 font-bold text-xs w-6 h-6">3</span>
+        <span class="text-sm text-indigo-800">Export to <span class="font-medium">GGUF</span> and serve locally via <span class="font-medium">Ollama</span></span>
+      </li>
+      <li class="flex items-start gap-3">
+        <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-200 text-indigo-800 font-bold text-xs w-6 h-6">4</span>
+        <span class="text-sm text-indigo-800">Wrap in <span class="font-medium">LangChain agents</span> for production use in the eCommerce platform</span>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Educational Resources -->
+  <div class="rounded-2xl border border-gray-200 bg-white p-6 space-y-4">
+    <div class="flex items-center gap-2">
+      <lucide-icon [img]="BookOpen" class="text-teal-500" [size]="20"></lucide-icon>
+      <h2 class="text-lg font-semibold text-gray-800">Educational Resources</h2>
+    </div>
+    <p class="text-sm text-gray-500">Training from scratch is valuable for learning these foundational concepts:</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="rounded-xl bg-teal-50 border border-teal-100 p-4">
+        <p class="font-medium text-teal-800 text-sm mb-1">Tokenizer Training</p>
+        <p class="text-xs text-teal-600">BPE (Byte-Pair Encoding) and SentencePiece — how raw text becomes token IDs</p>
+      </div>
+      <div class="rounded-xl bg-teal-50 border border-teal-100 p-4">
+        <p class="font-medium text-teal-800 text-sm mb-1">Transformer Architecture</p>
+        <p class="text-xs text-teal-600">Self-attention, multi-head attention, feed-forward layers, and layer normalization</p>
+      </div>
+      <div class="rounded-xl bg-teal-50 border border-teal-100 p-4">
+        <p class="font-medium text-teal-800 text-sm mb-1">Training Dynamics</p>
+        <p class="text-xs text-teal-600">Loss curves, learning rate scheduling, gradient clipping, and overfitting signals</p>
+      </div>
+      <div class="rounded-xl bg-teal-50 border border-teal-100 p-4">
+        <p class="font-medium text-teal-800 text-sm mb-1">Evaluation Metrics</p>
+        <p class="text-xs text-teal-600">Perplexity, BLEU score, and ROUGE — measuring how well a language model generates text</p>
+      </div>
+    </div>
+  </div>
+
+</div>

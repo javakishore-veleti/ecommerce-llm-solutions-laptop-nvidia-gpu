@@ -1,0 +1,205 @@
+<div class="p-6 space-y-8">
+
+  <!-- Page Header -->
+  <div class="rounded-2xl bg-gradient-to-r from-slate-800 to-slate-700 border border-slate-600 p-8">
+    <div class="flex items-center gap-3 mb-2">
+      <lucide-icon [img]="Download" class="text-indigo-400 w-7 h-7"></lucide-icon>
+      <h1 class="text-3xl font-bold text-white">Downloading Datasets</h1>
+    </div>
+    <p class="text-slate-300 text-lg mt-1">Public datasets and free APIs for eCommerce LLM training</p>
+    <p class="text-slate-400 text-sm mt-2">All sources listed below are freely available for non-commercial research and personal GPU training projects.</p>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div class="rounded-2xl bg-slate-800 border border-slate-700 p-5 flex items-center gap-4">
+      <div class="bg-indigo-900/50 rounded-xl p-3">
+        <lucide-icon [img]="Database" class="text-indigo-400 w-6 h-6"></lucide-icon>
+      </div>
+      <div>
+        <div class="text-2xl font-bold text-white">{{ totalSources }}</div>
+        <div class="text-slate-400 text-sm">Total Dataset Sources</div>
+      </div>
+    </div>
+    <div class="rounded-2xl bg-slate-800 border border-slate-700 p-5 flex items-center gap-4">
+      <div class="bg-purple-900/50 rounded-xl p-3">
+        <lucide-icon [img]="BookOpenIcon" class="text-purple-400 w-6 h-6"></lucide-icon>
+      </div>
+      <div>
+        <div class="text-2xl font-bold text-white">{{ totalCategories }}</div>
+        <div class="text-slate-400 text-sm">Dataset Categories</div>
+      </div>
+    </div>
+    <div class="rounded-2xl bg-slate-800 border border-slate-700 p-5 flex items-center gap-4">
+      <div class="bg-emerald-900/50 rounded-xl p-3">
+        <lucide-icon [img]="ZapIcon" class="text-emerald-400 w-6 h-6"></lucide-icon>
+      </div>
+      <div>
+        <div class="text-2xl font-bold text-white">{{ uniqueProviders }}</div>
+        <div class="text-slate-400 text-sm">Unique Providers</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="rounded-2xl bg-slate-800 border border-slate-700 p-6">
+    <h2 class="text-lg font-semibold text-white mb-4">Jump to Category</h2>
+    <div class="flex flex-wrap gap-3">
+      @for (cat of categories; track cat.id; let i = $index) {
+        <button
+          (click)="scrollToCategory(cat.id)"
+          class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-600 hover:border-slate-500 text-slate-200 text-sm font-medium transition-all duration-150 cursor-pointer">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-600 text-xs font-bold text-white">{{ i + 1 }}</span>
+          {{ cat.title }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Free APIs Section -->
+  <div class="rounded-2xl bg-slate-800 border border-slate-700 p-6">
+    <div class="flex items-center gap-3 mb-5">
+      <lucide-icon [img]="ZapIcon" class="text-amber-400 w-5 h-5"></lucide-icon>
+      <h2 class="text-xl font-semibold text-white">Free APIs — Live Data Sources</h2>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-slate-700">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-slate-700/60 text-slate-300 text-left">
+            <th class="px-4 py-3 font-semibold rounded-tl-xl">API</th>
+            <th class="px-4 py-3 font-semibold">Rate Limit</th>
+            <th class="px-4 py-3 font-semibold">Description</th>
+            <th class="px-4 py-3 font-semibold rounded-tr-xl text-right">Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (api of freeApis; track api.name; let last = $last) {
+            <tr [class]="last ? 'bg-slate-800/50' : 'bg-slate-800/50 border-b border-slate-700'">
+              <td class="px-4 py-3 font-medium text-white">{{ api.name }}</td>
+              <td class="px-4 py-3">
+                <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-900/60 text-emerald-300 text-xs font-semibold">{{ api.rateLimit }}</span>
+              </td>
+              <td class="px-4 py-3 text-slate-300">{{ api.description }}</td>
+              <td class="px-4 py-3 text-right">
+                <a [href]="api.url" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-medium transition-colors duration-150">
+                  <lucide-icon [img]="ExternalLink" class="w-3 h-3"></lucide-icon>
+                  Visit
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Expandable Dataset Categories -->
+  <div class="space-y-4">
+    <h2 class="text-xl font-semibold text-white px-1">Dataset Categories</h2>
+
+    @for (cat of categories; track cat.id) {
+      <div [id]="'cat-' + cat.id" class="rounded-2xl border border-slate-700 overflow-hidden">
+
+        <!-- Category Header (Accordion Toggle) -->
+        <button
+          (click)="toggleCategory(cat)"
+          class="w-full flex items-center justify-between px-6 py-4 bg-slate-800 hover:bg-slate-750 transition-colors duration-150 text-left cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div [ngClass]="{
+              'bg-amber-900/50': cat.color === 'amber',
+              'bg-indigo-900/50': cat.color === 'indigo',
+              'bg-emerald-900/50': cat.color === 'emerald',
+              'bg-purple-900/50': cat.color === 'purple',
+              'bg-blue-900/50': cat.color === 'blue',
+              'bg-rose-900/50': cat.color === 'rose'
+            }" class="rounded-xl p-2.5">
+              <lucide-icon [img]="cat.icon" [ngClass]="{
+                'text-amber-400': cat.color === 'amber',
+                'text-indigo-400': cat.color === 'indigo',
+                'text-emerald-400': cat.color === 'emerald',
+                'text-purple-400': cat.color === 'purple',
+                'text-blue-400': cat.color === 'blue',
+                'text-rose-400': cat.color === 'rose'
+              }" class="w-5 h-5"></lucide-icon>
+            </div>
+            <div>
+              <span class="text-white font-semibold text-base">{{ cat.title }}</span>
+              <span class="ml-3 text-xs text-slate-400">{{ cat.sources.length }} source{{ cat.sources.length !== 1 ? 's' : '' }}</span>
+            </div>
+          </div>
+          <div [ngClass]="{ 'rotate-180': cat.expanded }" class="transition-transform duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </button>
+
+        <!-- Category Body -->
+        @if (cat.expanded) {
+          <div class="bg-slate-900/50 border-t border-slate-700 divide-y divide-slate-700/60">
+            @for (source of cat.sources; track source.name) {
+              <div class="p-5 space-y-3">
+
+                <!-- Source Name + Provider Badge -->
+                <div class="flex flex-wrap items-center gap-3">
+                  <h3 class="text-white font-semibold text-base">{{ source.name }}</h3>
+                  @if (source.provider === 'HuggingFace') {
+                    <span class="inline-block px-2.5 py-0.5 rounded-lg bg-yellow-800/60 text-yellow-300 text-xs font-bold border border-yellow-700/50">HuggingFace</span>
+                  }
+                  @if (source.provider === 'Kaggle') {
+                    <span class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-800/60 text-sky-300 text-xs font-bold border border-sky-700/50">Kaggle</span>
+                  }
+                </div>
+
+                <!-- Description -->
+                <p class="text-slate-300 text-sm leading-relaxed">{{ source.description }}</p>
+
+                <!-- Format / Size / License Row -->
+                <div class="flex flex-wrap gap-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs">
+                    <span class="font-medium text-slate-400">Format:</span> {{ source.format }}
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs">
+                    <span class="font-medium text-slate-400">Size:</span> {{ source.size }}
+                  </span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs">
+                    <span class="font-medium text-slate-400">License:</span> {{ source.license }}
+                  </span>
+                </div>
+
+                <!-- Use Case -->
+                <div class="text-sm text-slate-300">
+                  <span class="font-semibold text-slate-200">Use Case: </span>{{ source.useCase }}
+                </div>
+
+                <!-- LLM Approach Callout -->
+                <div class="rounded-xl bg-purple-950/40 border border-purple-800/40 p-3.5">
+                  <div class="flex items-start gap-2">
+                    <lucide-icon [img]="BrainIcon" class="text-purple-400 w-4 h-4 mt-0.5 flex-shrink-0"></lucide-icon>
+                    <div>
+                      <span class="text-purple-300 font-semibold text-xs uppercase tracking-wide">GPU Training Approach</span>
+                      <p class="text-purple-100 text-sm mt-1 leading-relaxed">{{ source.llmApproach }}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Visit Button -->
+                <div class="pt-1">
+                  <a [href]="source.url" target="_blank" rel="noopener noreferrer"
+                     class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-sm font-medium transition-colors duration-150">
+                    <lucide-icon [img]="ExternalLink" class="w-4 h-4"></lucide-icon>
+                    Visit {{ source.provider }}
+                  </a>
+                </div>
+
+              </div>
+            }
+          </div>
+        }
+
+      </div>
+    }
+  </div>
+
+</div>
