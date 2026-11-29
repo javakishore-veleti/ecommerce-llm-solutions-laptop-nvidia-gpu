@@ -90,6 +90,7 @@ export class LeftNav {
       items: [
         { label: 'About', route: '/about-data-sources/nike-products/about', icon: this.ShoppingBagIcon },
         { label: 'LLM Inferences', route: '/about-data-sources/nike-products/llm-inferences', icon: this.CpuIcon },
+        { label: 'Airflow DAGs', route: '/about-data-sources/nike-products/airflow-dags', icon: this.WorkflowIcon },
       ],
     },
     {

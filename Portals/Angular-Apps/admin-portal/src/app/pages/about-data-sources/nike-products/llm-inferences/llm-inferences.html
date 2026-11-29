@@ -211,41 +211,5 @@
     }
   </div>
 
-  <!-- Section 5: Data Ingestion Workflows -->
-  <div id="workflows" class="space-y-4">
-    <h2 class="text-lg font-semibold text-slate-700 flex items-center gap-2">
-      <lucide-icon [img]="Workflow" class="text-amber-600" [size]="18"></lucide-icon>
-      Data Ingestion — Airflow DAGs
-    </h2>
-    <p class="text-sm text-slate-500">Five separate Airflow DAGs, each with a single responsibility. #1 Download → #2 PostgreSQL Ingest → #3 Create ChromaDB Collection → #4 Generate ChromaDB Embeddings. #5 PgVector Embeddings runs in parallel with #3–#4 after #2. All DAGs share the global .env configuration managed in <span class="font-semibold">Administration > Apache Airflow</span>.</p>
-
-    <!-- Download Target -->
-    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 flex gap-4">
-      <lucide-icon [img]="Download" class="text-amber-600 shrink-0 mt-0.5" [size]="22"></lucide-icon>
-      <div>
-        <p class="font-semibold text-amber-700 mb-1">Download Target</p>
-        <p class="text-slate-600 text-sm leading-relaxed">
-          <span class="font-mono text-xs bg-white border border-amber-200 rounded px-1.5 py-0.5">nike_sample_sizes_2026-11-13.csv</span>
-          (66,431 rows) downloaded via Airflow to:
-        </p>
-        <p class="font-mono text-xs text-amber-800 mt-2 bg-white border border-amber-200 rounded-lg px-3 py-2">
-          ~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/nike_sample_sizes_2026-11-13.csv
-        </p>
-      </div>
-    </div>
-
-    <!-- DAG List -->
-    @for (dag of airflowDags; track dag.dagId; let i = $index) {
-      <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-5 flex items-start gap-4">
-        <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs w-7 h-7 border border-indigo-200">{{ i + 1 }}</span>
-        <div>
-          <p class="text-sm font-semibold text-slate-800">{{ dag.label }}</p>
-          <p class="text-xs text-slate-500 font-mono mb-1">{{ dag.dagId }}</p>
-          <p class="text-xs text-slate-500">{{ dag.description }}</p>
-        </div>
-      </div>
-    }
-  </div>
-
 
 </div>

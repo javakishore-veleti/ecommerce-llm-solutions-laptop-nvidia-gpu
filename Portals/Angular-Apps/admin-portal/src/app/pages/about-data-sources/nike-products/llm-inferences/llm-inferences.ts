@@ -61,7 +61,6 @@ export class NikeLlmInferencesComponent {
     { id: 'nike-use-cases', label: 'Nike Dataset Inference Use Cases' },
     { id: 'tech-stack', label: 'Tech Stack & Architecture' },
     { id: 'local-model-designs', label: 'Local Model Family Designs' },
-    { id: 'workflows', label: 'Data Ingestion Workflows' },
   ];
 
   nikeUseCases = [
@@ -98,7 +97,7 @@ export class NikeLlmInferencesComponent {
   ];
 
   techStack = [
-    { category: 'Data Storage', tools: 'PostgreSQL (structured), ChromaDB (embeddings)', purpose: 'Store 66K size rows + product embeddings for RAG' },
+    { category: 'Data Storage', tools: 'PostgreSQL (structured), ChromaDB (embeddings), PgVector (embeddings in PostgreSQL)', purpose: 'Store 66K size rows + product embeddings for RAG via ChromaDB or PgVector' },
     { category: 'Local Inference', tools: 'Ollama, vLLM, llama.cpp, TGI', purpose: 'Serve GGUF/GPTQ quantized models on RTX 5070 Ti — inference server is configurable via .env' },
     { category: 'Agent Framework', tools: 'LangChain, LangGraph, Strands SDK', purpose: 'Orchestrate tool calls between LLM and data sources' },
     { category: 'Embedding Model', tools: 'nomic-embed-text, all-MiniLM-L6-v2', purpose: 'Generate product description vectors for semantic search' },
@@ -177,14 +176,6 @@ export class NikeLlmInferencesComponent {
       useCases: ['Multilingual size queries', 'Asian market analysis', 'Code generation for data pipelines'],
       approach: 'Serve via Ollama, vLLM, or llama.cpp. Excellent for Asian market analysis (JP, KR, CN, TW, TH, VN, SG, MY, PH, ID, IN). Strong at generating Python/SQL code for data processing. Use for "analyze Nike pricing trends across Asian markets" type queries.',
     },
-  ];
-
-  airflowDags = [
-    { dagId: 'nike_sizes_download_dag', label: '#1 — Download CSV from HuggingFace', description: 'Downloads nike_sample_sizes_2026-11-13.csv to ~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/. Creates dataset and dataset_ingest rows in MasterData DB.', color: 'amber' },
-    { dagId: 'nike_sizes_postgres_ingest_dag', label: '#2 — Ingest into PostgreSQL', description: 'Parses CSV, creates nike_sizes table, inserts 66,431 rows into MasterData PostgreSQL DB.', color: 'blue' },
-    { dagId: 'nike_chromadb_collection_dag', label: '#3 — Create ChromaDB Collection', description: 'Creates the ChromaDB collection "nike_products" with metadata schema (style_color, product_name, country, price, currency, stock_level). Idempotent — skips if collection exists.', color: 'teal' },
-    { dagId: 'nike_chromadb_embeddings_dag', label: '#4 — Generate ChromaDB Embeddings', description: 'Generates embeddings via the configured embedding model and inference server (Ollama, vLLM, or llama.cpp — set in .env), stores vectors in the ChromaDB collection created by DAG #3. Used for semantic search and RAG.', color: 'emerald' },
-    { dagId: 'nike_pgvector_embeddings_dag', label: '#5 — Generate PgVector Embeddings', description: 'Generates same embeddings, stores in PgVector extension in PostgreSQL. Runs in parallel with DAGs #3–#4. Supports local, AWS RDS, Azure, or GCP — configured via .env.', color: 'purple' },
   ];
 
   scrollToSection(id: string): void {
