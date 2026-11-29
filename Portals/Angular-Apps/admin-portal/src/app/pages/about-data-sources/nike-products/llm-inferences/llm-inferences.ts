@@ -97,7 +97,8 @@ export class NikeLlmInferencesComponent {
   ];
 
   techStack = [
-    { category: 'Data Storage', tools: 'PostgreSQL (structured), ChromaDB (embeddings), PgVector (embeddings in PostgreSQL)', purpose: 'Store 66K size rows + product embeddings for RAG via ChromaDB or PgVector' },
+    { category: 'Structured Data', tools: 'PostgreSQL, MongoDB', purpose: 'PostgreSQL for relational size/product rows; MongoDB for document-oriented product catalogs and flexible schemas' },
+    { category: 'Vector Stores', tools: 'ChromaDB, PgVector, MongoDB Atlas Vector Search', purpose: 'Store product embeddings for RAG and semantic search — multiple parallel vector store options configurable via .env' },
     { category: 'Local Inference', tools: 'Ollama, vLLM, llama.cpp, TGI', purpose: 'Serve GGUF/GPTQ quantized models on RTX 5070 Ti — inference server is configurable via .env' },
     { category: 'Agent Framework', tools: 'LangChain, LangGraph, Strands SDK', purpose: 'Orchestrate tool calls between LLM and data sources' },
     { category: 'Embedding Model', tools: 'nomic-embed-text, all-MiniLM-L6-v2', purpose: 'Generate product description vectors for semantic search' },
@@ -108,7 +109,7 @@ export class NikeLlmInferencesComponent {
   ];
 
   architecturePatterns = [
-    { name: 'RAG (Retrieval-Augmented Generation)', description: 'Embed Nike size/product data in ChromaDB, retrieve relevant rows, feed to LLM for grounded answers' },
+    { name: 'RAG (Retrieval-Augmented Generation)', description: 'Embed Nike size/product data in ChromaDB, PgVector, or MongoDB Atlas Vector Search; retrieve relevant rows and feed to LLM for grounded answers' },
     { name: 'Tool-Calling Agent', description: 'LLM decides which tool to call (SQL query, vector search, API call) based on user question' },
     { name: 'Structured Output', description: 'Force LLM to return JSON with specific fields (price, stock_level, country) for downstream processing' },
     { name: 'Chain-of-Thought Prompting', description: 'Multi-step reasoning: first identify product, then lookup sizes, then compare prices, then summarize' },
