@@ -9,24 +9,27 @@
     <p class="mt-1 text-slate-500 text-sm">Global Airflow configuration, .env sync, and environment variable management shared across all datasets</p>
   </div>
 
-  <!-- What Airflow Does -->
+  <!-- Airflow Connection Status -->
   <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+    <div class="px-6 py-4 flex items-center gap-3">
       <lucide-icon [img]="Server" class="text-indigo-600" [size]="18"></lucide-icon>
-      <h2 class="text-base font-semibold text-slate-800">Role in the Platform</h2>
-    </div>
-    <div class="p-6 space-y-3">
-      <p class="text-sm text-slate-600 leading-relaxed">
-        Apache Airflow orchestrates all data pipeline DAGs in this platform — dataset downloads, PostgreSQL ingestion,
-        vector store schema creation, and embedding generation. Each dataset (Nike Products, AWS Reviews, etc.) defines
-        its own set of DAGs. This page manages the <span class="font-semibold">global configuration</span> shared by all DAGs.
-      </p>
-      <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-4">
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Dataset-specific DAGs are documented on their respective pages.
-          For example, Nike Products DAGs are on <span class="font-semibold">Nike Products > LLM Inferences</span>.
-        </p>
-      </div>
+      <h2 class="text-base font-semibold text-slate-800">Airflow Connection</h2>
+      @if (airflowReachable === true) {
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">
+          <lucide-icon [img]="CheckCircle" [size]="12"></lucide-icon>
+          Connected
+        </span>
+      } @else if (airflowReachable === false) {
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-semibold border border-red-200">
+          <lucide-icon [img]="AlertTriangle" [size]="12"></lucide-icon>
+          Unreachable
+        </span>
+      } @else if (checkingStatus) {
+        <span class="inline-flex items-center gap-1.5 text-slate-400 text-xs">
+          <lucide-icon [img]="RefreshCw" [size]="12" class="animate-spin"></lucide-icon>
+          Checking...
+        </span>
+      }
     </div>
   </div>
 
@@ -34,10 +37,13 @@
   <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
     <div class="px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
       <div>
-        <h2 class="text-base font-semibold text-slate-800">Sync .env → Airflow Env Vars & Secrets</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Push current .env values to Airflow as Variables and Secrets. Run this whenever you update .env.</p>
+        <h2 class="text-base font-semibold text-slate-800">Sync .env → Airflow Variables</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Push current .env values to Airflow as Variables via the Workflows Service API. Run this whenever you update .env.</p>
         @if (lastSyncTime) {
           <p class="text-xs text-slate-400 mt-1">Last synced: {{ lastSyncTime }}</p>
+        }
+        @if (syncError) {
+          <p class="text-xs text-red-500 mt-1">{{ syncError }}</p>
         }
       </div>
       <div class="flex items-center gap-3">
@@ -69,7 +75,108 @@
     </div>
   </div>
 
-  <!-- Sync Settings (details accordion) -->
+  <!-- Variables Table -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Settings" class="text-indigo-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Airflow Variables</h2>
+      <span class="text-xs text-slate-400 ml-2">{{ variables.length }} variables</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-100">
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Variable</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Description</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Planned Value</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Current in Airflow</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of variables; track v.name; let last = $last) {
+            <tr [class.border-b]="!last" class="border-slate-100">
+              <td class="px-4 py-3 font-mono text-xs font-semibold text-indigo-700">{{ v.name }}</td>
+              <td class="px-4 py-3 text-slate-500 text-xs">{{ v.description }}</td>
+              <td class="px-4 py-3 font-mono text-xs text-slate-600 max-w-[200px] truncate" [title]="v.example">{{ v.example || '—' }}</td>
+              <td class="px-4 py-3 font-mono text-xs text-slate-600 max-w-[200px] truncate" [title]="v.airflowValue || ''">
+                @if (v.existsInAirflow) {
+                  {{ v.airflowValue || '(empty)' }}
+                } @else {
+                  <span class="text-slate-400 italic">not set</span>
+                }
+              </td>
+              <td class="px-4 py-3">
+                @if (v.existsInAirflow) {
+                  <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">Synced</span>
+                } @else {
+                  <span class="inline-block px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-200">Pending</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Secrets Table -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Lock" class="text-amber-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Airflow Secrets</h2>
+      <span class="text-xs text-slate-400 ml-2">{{ secrets.length }} secrets</span>
+    </div>
+    <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 mx-6 mt-4 mb-2">
+      <p class="text-xs text-amber-700">Secrets contain sensitive values (passwords, API keys). Only the first 3 characters are shown for verification.</p>
+    </div>
+    <div class="overflow-x-auto px-0 pb-4">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-100">
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Secret</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Description</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Required</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Current in Airflow</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of secrets; track v.name; let last = $last) {
+            <tr [class.border-b]="!last" class="border-slate-100">
+              <td class="px-4 py-3 font-mono text-xs font-semibold text-amber-700">{{ v.name }}</td>
+              <td class="px-4 py-3 text-slate-500 text-xs">{{ v.description }}</td>
+              <td class="px-4 py-3">
+                @if (v.required) {
+                  <span class="inline-block px-2 py-0.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold border border-red-200">Required</span>
+                } @else {
+                  <span class="inline-block px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500 text-xs font-medium border border-slate-200">Optional</span>
+                }
+              </td>
+              <td class="px-4 py-3 font-mono text-xs text-slate-600">
+                @if (v.existsInAirflow && v.airflowValue) {
+                  {{ maskSecret(v.airflowValue) }}
+                } @else if (v.existsInAirflow) {
+                  <span class="text-slate-400">(empty)</span>
+                } @else {
+                  <span class="text-slate-400 italic">not set</span>
+                }
+              </td>
+              <td class="px-4 py-3">
+                @if (v.existsInAirflow) {
+                  <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">Synced</span>
+                } @else {
+                  <span class="inline-block px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-200">Pending</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Sync Details (expandable) -->
   <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
     <button
       (click)="toggleSyncSettings()"
@@ -79,8 +186,8 @@
           <lucide-icon [img]="Settings" class="text-amber-600 w-5 h-5"></lucide-icon>
         </div>
         <div>
-          <span class="text-slate-800 font-semibold text-base">Sync .env to Airflow</span>
-          <p class="text-xs text-slate-500">Sync environment variables from .env to Apache Airflow as secrets and variables — shared by all DAGs across all datasets</p>
+          <span class="text-slate-800 font-semibold text-base">How Sync Works</span>
+          <p class="text-xs text-slate-500">Architecture details and sync flow</p>
         </div>
       </div>
       <div [class.rotate-180]="syncSettingsExpanded" class="transition-transform duration-200">
@@ -98,9 +205,9 @@
             <div>
               <p class="text-amber-700 font-semibold text-sm mb-1">How Sync Works</p>
               <p class="text-slate-600 text-xs leading-relaxed">
-                The <span class="font-mono bg-white border border-amber-200 rounded px-1">.env</span> file in the project root contains all configuration variables.
-                The <span class="font-mono bg-white border border-amber-200 rounded px-1">.env.template</span> file defines which variables should be synced to Apache Airflow.
-                On sync, each listed variable is set as an Airflow Variable or Connection, making them available to all DAGs without hardcoding secrets in DAG code.
+                The <span class="font-mono bg-white border border-amber-200 rounded px-1">.env</span> file in the DAGs directory contains all configuration variables.
+                On sync, the Admin Portal calls the Workflows Service API (<span class="font-mono bg-white border border-amber-200 rounded px-1">POST /airflow/sync-variables</span>),
+                which sets each variable in Airflow via its REST API. Passwords are stored as Airflow Variables (Airflow Secrets backend can be configured separately).
               </p>
             </div>
           </div>
@@ -110,59 +217,26 @@
         <div>
           <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Sync Flow</p>
           <div class="flex flex-wrap items-center gap-2">
-            <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700">.env (local)</div>
+            <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700">Admin Portal</div>
             <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
-            <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700">Read .env.template for var list</div>
+            <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700">Workflows Service :8004</div>
             <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
-            <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-medium text-slate-700">Match values from .env</div>
+            <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-medium text-amber-700">Airflow REST API :8080</div>
             <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
-            <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-medium text-amber-700">Set as Airflow Variables/Connections</div>
+            <div class="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-medium text-emerald-700">Airflow Variables</div>
           </div>
         </div>
 
-        <!-- Environment Variables Table -->
-        <div>
-          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Variables Synced to Airflow (from .env.template)</p>
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-sm">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-100">
-                  <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Variable</th>
-                  <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Description</th>
-                  <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Example</th>
-                  <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Required</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (v of envVars; track v.name; let last = $last) {
-                  <tr [class.border-b]="!last" class="border-slate-100">
-                    <td class="px-4 py-3 font-mono text-xs font-semibold text-indigo-700">{{ v.name }}</td>
-                    <td class="px-4 py-3 text-slate-500 text-xs">{{ v.description }}</td>
-                    <td class="px-4 py-3 font-mono text-xs text-slate-600">{{ v.example }}</td>
-                    <td class="px-4 py-3">
-                      @if (v.required) {
-                        <span class="inline-block px-2 py-0.5 rounded-lg bg-red-50 text-red-600 text-xs font-semibold border border-red-200">Required</span>
-                      } @else {
-                        <span class="inline-block px-2 py-0.5 rounded-lg bg-slate-100 text-slate-500 text-xs font-medium border border-slate-200">Optional</span>
-                      }
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- .env.template Note -->
+        <!-- File Locations -->
         <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-4">
           <div class="flex items-start gap-2">
             <lucide-icon [img]="FileText" class="text-indigo-600 w-4 h-4 mt-0.5 shrink-0"></lucide-icon>
             <div>
               <p class="text-indigo-700 font-semibold text-sm mb-1">File Locations</p>
               <div class="space-y-1 text-xs text-slate-600">
-                <p><span class="font-mono bg-white border border-indigo-200 rounded px-1">.env</span> — actual values (never committed, in .gitignore)</p>
-                <p><span class="font-mono bg-white border border-indigo-200 rounded px-1">.env.template</span> — variable names with placeholder values (committed to repo)</p>
-                <p>Sensitive values (DB passwords, API keys) are synced as <span class="font-semibold">Airflow Secrets</span>, not plain Variables</p>
+                <p><span class="font-mono bg-white border border-indigo-200 rounded px-1">Middleware/DAGS/Apache-Airflow-DAGS/.env</span> — actual values (never committed, in .gitignore)</p>
+                <p><span class="font-mono bg-white border border-indigo-200 rounded px-1">Middleware/DAGS/Apache-Airflow-DAGS/.env.example</span> — template with placeholder values (committed)</p>
+                <p>Sensitive values (DB passwords, API keys) are synced as Airflow Variables. For production, configure an Airflow Secrets Backend.</p>
               </div>
             </div>
           </div>
@@ -171,6 +245,5 @@
       </div>
     }
   </div>
-
 
 </div>
