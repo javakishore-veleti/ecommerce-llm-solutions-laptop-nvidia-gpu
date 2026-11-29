@@ -57,4 +57,5 @@ fi
 
 echo ""
 echo "=== Starting Workflows-Service ==="
-exec uv run uvicorn main:app --host 0.0.0.0 --port 8004 --reload
+WF_PORT="${WF_PORT:-8004}"
+exec uv run uvicorn main:app --host 0.0.0.0 --port "$WF_PORT" --reload
