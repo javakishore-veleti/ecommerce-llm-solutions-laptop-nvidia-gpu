@@ -79,7 +79,7 @@ export class DownloadingDatasetsComponent {
           useCase: 'Review summarization, sentiment analysis, aspect-based opinion mining.',
           license: 'CC BY 4.0',
           llmApproach:
-            'Fine-tune a 7B model (Mistral / Llama-3) with QLoRA + Unsloth on a sampled 100K subset. Export to GGUF and serve via Ollama for real-time review summarization inference.',
+            'Fine-tune a 7B model (Mistral / Llama-3 / DeepSeek) with QLoRA + Unsloth on a sampled 100K English subset. Export to GGUF for Ollama local inference, or deploy via AWS Bedrock / HuggingFace Inference API for production.',
         },
         {
           name: 'Yelp Reviews',
@@ -97,13 +97,25 @@ export class DownloadingDatasetsComponent {
           name: 'Multi-Domain Sentiment',
           provider: 'HuggingFace',
           url: 'https://huggingface.co/datasets/mteb/amazon_reviews_multi',
-          description: 'Multi-language product reviews across six languages and multiple domains.',
+          description: 'Multi-language product reviews across six languages and multiple domains. Filter to English subset for this project.',
           format: 'JSON',
-          size: '~600 MB',
-          useCase: 'Multilingual sentiment classification and cross-lingual transfer learning.',
+          size: '~600 MB (English subset ~100 MB)',
+          useCase: 'Sentiment classification. Use English-only subset unless building multilingual model.',
           license: 'CC BY 4.0',
           llmApproach:
-            'QLoRA fine-tune a multilingual base (mDeBERTa or mT5) with Unsloth to handle cross-language sentiment. Embed reviews into ChromaDB for similarity-based sentiment retrieval across languages.',
+            'Filter to English rows only. QLoRA fine-tune Mistral-7B or DeepSeek-7B with Unsloth for sentiment classification. Embed into ChromaDB for similarity-based sentiment retrieval.',
+        },
+        {
+          name: 'AWS Product Reviews (English)',
+          provider: 'HuggingFace',
+          url: 'https://huggingface.co/datasets/amazon_us_reviews',
+          description: 'Large-scale Amazon US product reviews in English. Multiple product categories with star ratings, review text, and metadata.',
+          format: 'Parquet / TSV',
+          size: '~20 GB (sample subsets available)',
+          useCase: 'Review summarization, sentiment analysis, product recommendation training.',
+          license: 'Amazon License',
+          llmApproach:
+            'Sample 50K–100K English reviews. QLoRA fine-tune Llama-3.1-8B or Mistral-7B with Unsloth for review summarization. Build a LangChain RAG pipeline with ChromaDB for review-based product QA. Serve via Ollama locally or AWS Bedrock for production.',
         },
       ],
     },
@@ -124,7 +136,19 @@ export class DownloadingDatasetsComponent {
           useCase: 'Product description generation, semantic search, catalog enrichment.',
           license: 'CC BY 4.0',
           llmApproach:
-            'QLoRA fine-tune a Mistral-7B with Unsloth on description-generation pairs. Build a ChromaDB vector store of product embeddings and serve hybrid search (BM25 + semantic) via LangChain RAG pipeline.',
+            'QLoRA fine-tune Mistral-7B or DeepSeek-7B with Unsloth on description-generation pairs. Build a ChromaDB vector store for hybrid search (BM25 + semantic) via LangChain RAG. Serve locally via Ollama or via cloud (Bedrock, Vertex, Claude API).',
+        },
+        {
+          name: 'Nike Products Sample',
+          provider: 'HuggingFace',
+          url: 'https://huggingface.co/datasets/votiakov/nike-products-sample',
+          description: 'Sample Nike product catalog with titles, descriptions, prices, images, and categories.',
+          format: 'JSON / Parquet',
+          size: '~5 MB',
+          useCase: 'Product description generation, catalog enrichment, semantic search prototyping.',
+          license: 'CC BY 4.0',
+          llmApproach:
+            'Ideal small dataset for rapid prototyping. QLoRA fine-tune Phi-3-mini or Mistral-7B with Unsloth on product title → description pairs. Build a ChromaDB vector store for semantic search. Test with Ollama locally, then compare against Claude API or AWS Bedrock for quality benchmarking.',
         },
         {
           name: 'Instacart Market Basket',
@@ -205,7 +229,7 @@ export class DownloadingDatasetsComponent {
           useCase: 'Customer support chatbot training, intent classification.',
           license: 'CC BY 4.0',
           llmApproach:
-            'QLoRA fine-tune a Mistral-7B-Instruct with Unsloth on intent-response pairs. Export to GGUF and deploy via Ollama. Wrap with a LangChain agent that routes queries using ChromaDB intent embeddings.',
+            'QLoRA fine-tune Mistral-7B-Instruct or Llama-3.1-8B with Unsloth on intent-response pairs. Export to GGUF for Ollama local serving. Build a LangChain/LangGraph agent with ChromaDB intent embeddings. Compare quality against Claude API and AWS Bedrock.',
         },
         {
           name: 'ShareGPT Conversations',
@@ -238,7 +262,7 @@ export class DownloadingDatasetsComponent {
           useCase: 'Foundation instruction following, reasoning capability training.',
           license: 'MIT',
           llmApproach:
-            'The gold standard for QLoRA + Unsloth instruction fine-tuning on this laptop GPU. Sample 50K high-quality rows, run a full Unsloth training pass, and export to GGUF for Ollama deployment.',
+            'Gold standard for QLoRA + Unsloth instruction fine-tuning. Sample 50K high-quality rows, train on RTX 5070 Ti, export to GGUF. Serve via Ollama locally, or deploy via HuggingFace Inference API / AWS Bedrock for production comparison.',
         },
         {
           name: 'Alpaca GPT-4',
@@ -340,7 +364,7 @@ export class DownloadingDatasetsComponent {
           useCase: 'QA fine-tuning, extractive reading comprehension.',
           license: 'CC BY-SA 4.0',
           llmApproach:
-            'QLoRA fine-tune a Mistral-7B reader with Unsloth on SQuAD 2.0 for extractive QA. Export to GGUF, serve via Ollama, and plug into a LangChain RAG chain over product documentation.',
+            'QLoRA fine-tune Mistral-7B or DeepSeek-7B with Unsloth for extractive QA. Export to GGUF for Ollama. Plug into a LangChain RAG chain over product docs. A/B test against Claude API and Azure OpenAI for QA quality.',
         },
       ],
     },
