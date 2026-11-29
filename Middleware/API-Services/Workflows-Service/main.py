@@ -156,9 +156,22 @@ def get_wf_exec_log_by_id(log_id: int):
 
 
 # ---- Airflow Sync Endpoints ----
+# All variable values are owned by the backend (.env), not sent from the UI.
 
-class AirflowSyncReq(BaseModel):
-    variables: dict[str, str]
+
+class AirflowVarInfo(BaseModel):
+    key: str
+    description: str
+    required: bool
+    is_secret: bool
+    planned_value: str | None = None
+    airflow_value: str | None = None
+    exists_in_airflow: bool = False
+
+
+class AirflowVarsResp(BaseModel):
+    variables: list[AirflowVarInfo] = []
+    airflow_reachable: bool = False
 
 
 class AirflowSyncResp(BaseModel):
@@ -167,15 +180,79 @@ class AirflowSyncResp(BaseModel):
     details: list[dict] = []
 
 
+@app.get("/airflow/variables", response_model=AirflowVarsResp, tags=["airflow-sync"])
+def get_airflow_variables():
+    """Return all Airflow variable/secret definitions with planned values from .env
+    and current values from Airflow."""
+    logger.info("GET /airflow/variables")
+    base_url = AppConfig.AIRFLOW_BASE_URL.rstrip("/")
+    auth = (AppConfig.AIRFLOW_USERNAME, AppConfig.AIRFLOW_PASSWORD)
+
+    env_vars = AppConfig.get_airflow_variables()
+    env_secrets = AppConfig.get_airflow_secrets()
+    resp = AirflowVarsResp()
+
+    with httpx.Client(timeout=15.0) as client:
+        try:
+            h = client.get(f"{base_url}/health", auth=auth)
+            resp.airflow_reachable = h.status_code == 200
+        except Exception:
+            resp.airflow_reachable = False
+
+        # Variables
+        for key, meta in AppConfig.AIRFLOW_VAR_METADATA.items():
+            info = AirflowVarInfo(
+                key=key,
+                description=meta["description"],
+                required=meta["required"],
+                is_secret=False,
+                planned_value=env_vars.get(key),
+            )
+            if resp.airflow_reachable:
+                try:
+                    r = client.get(f"{base_url}/api/v1/variables/{key}", auth=auth)
+                    if r.status_code == 200:
+                        info.airflow_value = r.json().get("value")
+                        info.exists_in_airflow = True
+                except Exception:
+                    pass
+            resp.variables.append(info)
+
+        # Secrets
+        for key, meta in AppConfig.AIRFLOW_SECRET_METADATA.items():
+            info = AirflowVarInfo(
+                key=key,
+                description=meta["description"],
+                required=meta["required"],
+                is_secret=True,
+                planned_value=env_secrets.get(key),
+            )
+            if resp.airflow_reachable:
+                try:
+                    r = client.get(f"{base_url}/api/v1/variables/{key}", auth=auth)
+                    if r.status_code == 200:
+                        info.airflow_value = r.json().get("value")
+                        info.exists_in_airflow = True
+                except Exception:
+                    pass
+            resp.variables.append(info)
+
+    logger.info("GET /airflow/variables — reachable=%s found=%d",
+                resp.airflow_reachable, sum(1 for v in resp.variables if v.exists_in_airflow))
+    return resp
+
+
 @app.post("/airflow/sync-variables", response_model=AirflowSyncResp, tags=["airflow-sync"])
-def sync_airflow_variables(req: AirflowSyncReq):
-    logger.info("POST /airflow/sync-variables — %d variables", len(req.variables))
+def sync_airflow_variables():
+    """Read all AIRFLOW_VAR_* and AIRFLOW_SECRET_* from .env and push to Airflow."""
+    all_vars = {**AppConfig.get_airflow_variables(), **AppConfig.get_airflow_secrets()}
+    logger.info("POST /airflow/sync-variables — %d variables from .env", len(all_vars))
     base_url = AppConfig.AIRFLOW_BASE_URL.rstrip("/")
     auth = (AppConfig.AIRFLOW_USERNAME, AppConfig.AIRFLOW_PASSWORD)
 
     resp = AirflowSyncResp()
     with httpx.Client(timeout=30.0) as client:
-        for key, value in req.variables.items():
+        for key, value in all_vars.items():
             try:
                 r = client.patch(
                     f"{base_url}/api/v1/variables/{key}",
@@ -201,49 +278,6 @@ def sync_airflow_variables(req: AirflowSyncReq):
                 logger.error("Error syncing %s — %s", key, str(e))
 
     logger.info("POST /airflow/sync-variables — synced=%d failed=%d", resp.synced, resp.failed)
-    return resp
-
-
-class AirflowVarStatus(BaseModel):
-    key: str
-    value: str | None = None
-    exists_in_airflow: bool = False
-
-
-class AirflowVarsStatusResp(BaseModel):
-    variables: list[AirflowVarStatus] = []
-    airflow_reachable: bool = False
-
-
-@app.post("/airflow/check-variables", response_model=AirflowVarsStatusResp, tags=["airflow-sync"])
-def check_airflow_variables(keys: list[str]):
-    logger.info("POST /airflow/check-variables — %d keys", len(keys))
-    base_url = AppConfig.AIRFLOW_BASE_URL.rstrip("/")
-    auth = (AppConfig.AIRFLOW_USERNAME, AppConfig.AIRFLOW_PASSWORD)
-    resp = AirflowVarsStatusResp()
-
-    with httpx.Client(timeout=15.0) as client:
-        try:
-            h = client.get(f"{base_url}/health", auth=auth)
-            resp.airflow_reachable = h.status_code == 200
-        except Exception:
-            resp.airflow_reachable = False
-
-        for key in keys:
-            var_status = AirflowVarStatus(key=key)
-            if resp.airflow_reachable:
-                try:
-                    r = client.get(f"{base_url}/api/v1/variables/{key}", auth=auth)
-                    if r.status_code == 200:
-                        data = r.json()
-                        var_status.value = data.get("value")
-                        var_status.exists_in_airflow = True
-                except Exception:
-                    pass
-            resp.variables.append(var_status)
-
-    logger.info("POST /airflow/check-variables — reachable=%s found=%d",
-                resp.airflow_reachable, sum(1 for v in resp.variables if v.exists_in_airflow))
     return resp
 
 
