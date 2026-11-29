@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideAngularModule, Home, Users, ShoppingBag, Database, Search, LayoutGrid, Workflow, Play, HardDrive } from 'lucide-angular';
+import { LucideAngularModule, Home, Users, ShoppingBag, Database, Search, LayoutGrid, Workflow, Play, HardDrive, Download } from 'lucide-angular';
 
 interface NavItem {
   label: string;
@@ -29,6 +29,7 @@ export class LeftNav {
   readonly WorkflowIcon = Workflow;
   readonly PlayIcon = Play;
   readonly HardDriveIcon = HardDrive;
+  readonly DownloadIcon = Download;
 
   navGroups: NavGroup[] = [
     {
@@ -57,6 +58,7 @@ export class LeftNav {
         { label: 'Workflows', route: '/data-management/workflow-definitions', icon: this.WorkflowIcon },
         { label: 'Executions', route: '/data-management/workflow-executions', icon: this.PlayIcon },
         { label: 'Datasets', route: '/data-management/initial-datasets', icon: this.HardDriveIcon },
+        { label: 'Data Sources', route: '/data-management/data-sources', icon: this.DownloadIcon },
       ],
     },
   ];
