@@ -2,23 +2,23 @@
 
   <!-- Header -->
   <div>
-    <h1 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
-      <lucide-icon [img]="Cpu" class="text-violet-400" [size]="26"></lucide-icon>
+    <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+      <lucide-icon [img]="Cpu" class="text-violet-600" [size]="26"></lucide-icon>
       LLM Inference
     </h1>
-    <p class="mt-1 text-slate-400 text-sm">Running models locally on RTX 5070 Ti and via cloud providers — multi-backend strategy</p>
+    <p class="mt-1 text-slate-500 text-sm">Running models locally on RTX 5070 Ti and via cloud providers — multi-backend strategy</p>
   </div>
 
   <!-- Strategy Overview -->
   <section>
-    <div class="rounded-2xl border border-indigo-600/40 bg-indigo-900/15 p-5">
-      <h2 class="text-base font-semibold text-indigo-300 mb-2">Multi-Backend Inference Strategy</h2>
-      <p class="text-slate-400 text-sm leading-relaxed">
-        This project uses a <span class="text-indigo-300 font-medium">local-first, cloud-augmented</span> approach.
+    <div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-5">
+      <h2 class="text-base font-semibold text-indigo-700 mb-2">Multi-Backend Inference Strategy</h2>
+      <p class="text-slate-500 text-sm leading-relaxed">
+        This project uses a <span class="text-indigo-700 font-medium">local-first, cloud-augmented</span> approach.
         Fine-tuned models run locally via Ollama/vLLM for development and cost-free iteration.
         Cloud providers (AWS Bedrock, Azure AI, GCP Vertex, Claude API, HuggingFace) are used for
         production-grade inference, larger models that exceed 12 GB VRAM, and A/B testing against local models.
-        All agents are built with <span class="text-indigo-300 font-medium">swappable LLM backends</span> so you
+        All agents are built with <span class="text-indigo-700 font-medium">swappable LLM backends</span> so you
         can switch between local and cloud with a config change.
       </p>
     </div>
@@ -26,13 +26,13 @@
 
   <!-- Local Model Families -->
   <section>
-    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-      <lucide-icon [img]="Layers" class="text-violet-400" [size]="18"></lucide-icon>
+    <h2 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Layers" class="text-violet-600" [size]="18"></lucide-icon>
       Local Model Families (RTX 5070 Ti — 12 GB VRAM)
     </h2>
-    <div class="rounded-2xl border border-slate-700 overflow-hidden">
+    <div class="rounded-2xl border border-slate-200 overflow-hidden">
       <table class="w-full text-sm">
-        <thead class="bg-slate-800 text-slate-400 text-xs uppercase tracking-wide">
+        <thead class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wide">
           <tr>
             <th class="px-4 py-3 text-left">Family</th>
             <th class="px-4 py-3 text-left">Example Models</th>
@@ -41,14 +41,14 @@
             <th class="px-4 py-3 text-left">Notes</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-700/60">
+        <tbody class="divide-y divide-slate-200">
           @for (model of localModels; track model.family) {
-            <tr class="bg-slate-800/40 hover:bg-slate-800/60">
-              <td class="px-4 py-3 font-semibold text-slate-100">{{ model.family }}</td>
-              <td class="px-4 py-3 text-violet-300 text-xs font-mono">{{ model.examples }}</td>
-              <td class="px-4 py-3 text-slate-300 text-xs">{{ model.paramRange }}</td>
-              <td class="px-4 py-3 text-emerald-400 text-xs font-mono">{{ model.quantFormat }}</td>
-              <td class="px-4 py-3 text-slate-400 text-xs">{{ model.notes }}</td>
+            <tr class="bg-white hover:bg-white">
+              <td class="px-4 py-3 font-semibold text-slate-800">{{ model.family }}</td>
+              <td class="px-4 py-3 text-violet-700 text-xs font-mono">{{ model.examples }}</td>
+              <td class="px-4 py-3 text-slate-600 text-xs">{{ model.paramRange }}</td>
+              <td class="px-4 py-3 text-emerald-700 text-xs font-mono">{{ model.quantFormat }}</td>
+              <td class="px-4 py-3 text-slate-500 text-xs">{{ model.notes }}</td>
             </tr>
           }
         </tbody>
@@ -59,23 +59,23 @@
 
   <!-- Local Inference Backends -->
   <section>
-    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-      <lucide-icon [img]="Server" class="text-emerald-400" [size]="18"></lucide-icon>
+    <h2 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Server" class="text-emerald-700" [size]="18"></lucide-icon>
       Local Inference Backends
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       @for (backend of localBackends; track backend.name) {
-        <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-semibold text-slate-100 text-sm">{{ backend.name }}</span>
+            <span class="font-semibold text-slate-800 text-sm">{{ backend.name }}</span>
             <span class="text-xs px-2 py-0.5 rounded-full border"
               [class]="backend.status === 'Primary'
-                ? 'bg-emerald-900/30 text-emerald-400 border-emerald-700/40'
-                : 'bg-slate-700/30 text-slate-400 border-slate-600/40'">
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : 'bg-slate-200/30 text-slate-500 border-slate-300'">
               {{ backend.status }}
             </span>
           </div>
-          <p class="text-slate-400 text-xs leading-relaxed">{{ backend.description }}</p>
+          <p class="text-slate-500 text-xs leading-relaxed">{{ backend.description }}</p>
         </div>
       }
     </div>
@@ -83,20 +83,20 @@
 
   <!-- Cloud Inference Backends -->
   <section>
-    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-      <lucide-icon [img]="Cloud" class="text-sky-400" [size]="18"></lucide-icon>
+    <h2 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Cloud" class="text-sky-600" [size]="18"></lucide-icon>
       Cloud Inference Backends
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       @for (backend of cloudBackends; track backend.name) {
-        <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-semibold text-slate-100 text-sm">{{ backend.name }}</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-900/30 text-amber-400 border border-amber-700/40">
+            <span class="font-semibold text-slate-800 text-sm">{{ backend.name }}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 border border-amber-200">
               {{ backend.status }}
             </span>
           </div>
-          <p class="text-slate-400 text-xs leading-relaxed">{{ backend.description }}</p>
+          <p class="text-slate-500 text-xs leading-relaxed">{{ backend.description }}</p>
         </div>
       }
     </div>
@@ -104,50 +104,50 @@
 
   <!-- Inference Pipeline -->
   <section>
-    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-      <lucide-icon [img]="Play" class="text-violet-400" [size]="18"></lucide-icon>
+    <h2 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Play" class="text-violet-600" [size]="18"></lucide-icon>
       Local Inference Pipeline (Fine-Tuned Models)
     </h2>
     <div class="flex flex-col sm:flex-row items-stretch gap-3">
-      <div class="flex-1 rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+      <div class="flex-1 rounded-2xl border border-slate-200 bg-white p-5">
         <div class="flex items-center gap-2 mb-2">
-          <span class="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white">1</span>
-          <span class="font-semibold text-slate-100 text-sm">Fine-tuned Model</span>
+          <span class="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-slate-800">1</span>
+          <span class="font-semibold text-slate-800 text-sm">Fine-tuned Model</span>
         </div>
-        <p class="text-slate-400 text-xs leading-relaxed">LoRA adapter merged into base model weights (Mistral, DeepSeek, Llama, Phi, Gemma, or Qwen).</p>
+        <p class="text-slate-500 text-xs leading-relaxed">LoRA adapter merged into base model weights (Mistral, DeepSeek, Llama, Phi, Gemma, or Qwen).</p>
       </div>
       <div class="flex items-center justify-center text-slate-500">
         <lucide-icon [img]="ArrowRight" [size]="20" class="rotate-90 sm:rotate-0"></lucide-icon>
       </div>
-      <div class="flex-1 rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+      <div class="flex-1 rounded-2xl border border-slate-200 bg-white p-5">
         <div class="flex items-center gap-2 mb-2">
-          <span class="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white">2</span>
-          <span class="font-semibold text-slate-100 text-sm">Export to GGUF</span>
+          <span class="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-slate-800">2</span>
+          <span class="font-semibold text-slate-800 text-sm">Export to GGUF</span>
         </div>
-        <p class="text-slate-400 text-xs leading-relaxed">Convert to GGUF format using <code class="bg-slate-700 px-1 rounded text-violet-300">llama.cpp</code> with Q4_K_M quantization for optimal GPU fit.</p>
+        <p class="text-slate-500 text-xs leading-relaxed">Convert to GGUF format using <code class="bg-slate-200 px-1 rounded text-violet-700">llama.cpp</code> with Q4_K_M quantization for optimal GPU fit.</p>
       </div>
       <div class="flex items-center justify-center text-slate-500">
         <lucide-icon [img]="ArrowRight" [size]="20" class="rotate-90 sm:rotate-0"></lucide-icon>
       </div>
-      <div class="flex-1 rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+      <div class="flex-1 rounded-2xl border border-slate-200 bg-white p-5">
         <div class="flex items-center gap-2 mb-2">
-          <span class="w-7 h-7 rounded-full bg-sky-600 flex items-center justify-center text-xs font-bold text-white">3</span>
-          <span class="font-semibold text-slate-100 text-sm">Serve via Ollama / vLLM</span>
+          <span class="w-7 h-7 rounded-full bg-sky-600 flex items-center justify-center text-xs font-bold text-slate-800">3</span>
+          <span class="font-semibold text-slate-800 text-sm">Serve via Ollama / vLLM</span>
         </div>
-        <p class="text-slate-400 text-xs leading-relaxed">Load the GGUF model into Ollama (or vLLM for batch) and expose a local REST endpoint for agents and services.</p>
+        <p class="text-slate-500 text-xs leading-relaxed">Load the GGUF model into Ollama (or vLLM for batch) and expose a local REST endpoint for agents and services.</p>
       </div>
     </div>
   </section>
 
   <!-- GGUF Quantization Options -->
   <section>
-    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-      <lucide-icon [img]="Server" class="text-indigo-400" [size]="18"></lucide-icon>
+    <h2 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Server" class="text-indigo-600" [size]="18"></lucide-icon>
       GGUF Quantization Options
     </h2>
-    <div class="rounded-2xl border border-slate-700 overflow-hidden">
+    <div class="rounded-2xl border border-slate-200 overflow-hidden">
       <table class="w-full text-sm">
-        <thead class="bg-slate-800 text-slate-400 text-xs uppercase tracking-wide">
+        <thead class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wide">
           <tr>
             <th class="px-4 py-3 text-left">Format</th>
             <th class="px-4 py-3 text-left">Bits</th>
@@ -156,37 +156,37 @@
             <th class="px-4 py-3 text-left">Notes</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-700/60">
-          <tr class="bg-violet-900/20">
-            <td class="px-4 py-3 font-mono font-semibold text-violet-300">Q4_K_M</td>
-            <td class="px-4 py-3 text-slate-300">4-bit</td>
-            <td class="px-4 py-3 text-slate-300">~4.5 GB</td>
-            <td class="px-4 py-3 text-slate-300">Best balance of speed and quality</td>
+        <tbody class="divide-y divide-slate-200">
+          <tr class="bg-violet-50">
+            <td class="px-4 py-3 font-mono font-semibold text-violet-700">Q4_K_M</td>
+            <td class="px-4 py-3 text-slate-600">4-bit</td>
+            <td class="px-4 py-3 text-slate-600">~4.5 GB</td>
+            <td class="px-4 py-3 text-slate-600">Best balance of speed and quality</td>
             <td class="px-4 py-3">
-              <span class="inline-flex items-center gap-1 bg-violet-600/30 text-violet-300 text-xs px-2 py-0.5 rounded-full border border-violet-500/40">Recommended</span>
+              <span class="inline-flex items-center gap-1 bg-violet-100 text-violet-700 text-xs px-2 py-0.5 rounded-full border border-violet-200">Recommended</span>
             </td>
           </tr>
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-mono font-semibold text-indigo-300">Q5_K_M</td>
-            <td class="px-4 py-3 text-slate-300">5-bit</td>
-            <td class="px-4 py-3 text-slate-300">~5.5 GB</td>
-            <td class="px-4 py-3 text-slate-300">Slightly better quality</td>
-            <td class="px-4 py-3 text-slate-400 text-xs">Good for 12 GB VRAM</td>
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-mono font-semibold text-indigo-700">Q5_K_M</td>
+            <td class="px-4 py-3 text-slate-600">5-bit</td>
+            <td class="px-4 py-3 text-slate-600">~5.5 GB</td>
+            <td class="px-4 py-3 text-slate-600">Slightly better quality</td>
+            <td class="px-4 py-3 text-slate-500 text-xs">Good for 12 GB VRAM</td>
           </tr>
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-mono font-semibold text-sky-300">Q8_0</td>
-            <td class="px-4 py-3 text-slate-300">8-bit</td>
-            <td class="px-4 py-3 text-slate-300">~7.5 GB</td>
-            <td class="px-4 py-3 text-slate-300">Near full quality</td>
-            <td class="px-4 py-3 text-slate-400 text-xs">Fits but tight</td>
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-mono font-semibold text-sky-700">Q8_0</td>
+            <td class="px-4 py-3 text-slate-600">8-bit</td>
+            <td class="px-4 py-3 text-slate-600">~7.5 GB</td>
+            <td class="px-4 py-3 text-slate-600">Near full quality</td>
+            <td class="px-4 py-3 text-slate-500 text-xs">Fits but tight</td>
           </tr>
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-mono font-semibold text-slate-400">F16</td>
-            <td class="px-4 py-3 text-slate-300">16-bit</td>
-            <td class="px-4 py-3 text-slate-300">~14 GB</td>
-            <td class="px-4 py-3 text-slate-300">Full quality</td>
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-mono font-semibold text-slate-500">F16</td>
+            <td class="px-4 py-3 text-slate-600">16-bit</td>
+            <td class="px-4 py-3 text-slate-600">~14 GB</td>
+            <td class="px-4 py-3 text-slate-600">Full quality</td>
             <td class="px-4 py-3">
-              <span class="inline-flex items-center gap-1 bg-red-900/30 text-red-400 text-xs px-2 py-0.5 rounded-full border border-red-700/40">Won't fit 12 GB</span>
+              <span class="inline-flex items-center gap-1 bg-red-50 text-red-600 text-xs px-2 py-0.5 rounded-full border border-red-200">Won't fit 12 GB</span>
             </td>
           </tr>
         </tbody>
@@ -196,13 +196,13 @@
 
   <!-- Inference Performance -->
   <section>
-    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-      <lucide-icon [img]="Gauge" class="text-sky-400" [size]="18"></lucide-icon>
+    <h2 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Gauge" class="text-sky-600" [size]="18"></lucide-icon>
       Inference Performance on RTX 5070 Ti
     </h2>
-    <div class="rounded-2xl border border-slate-700 overflow-hidden">
+    <div class="rounded-2xl border border-slate-200 overflow-hidden">
       <table class="w-full text-sm">
-        <thead class="bg-slate-800 text-slate-400 text-xs uppercase tracking-wide">
+        <thead class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wide">
           <tr>
             <th class="px-4 py-3 text-left">Model</th>
             <th class="px-4 py-3 text-left">Speed</th>
@@ -210,38 +210,38 @@
             <th class="px-4 py-3 text-left">Use Case</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-700/60">
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-semibold text-slate-100">7B Q4 (Mistral / Llama / DeepSeek)</td>
-            <td class="px-4 py-3 text-emerald-400 font-mono">~30–50 tokens/sec</td>
+        <tbody class="divide-y divide-slate-200">
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-semibold text-slate-800">7B Q4 (Mistral / Llama / DeepSeek)</td>
+            <td class="px-4 py-3 text-emerald-700 font-mono">~30–50 tokens/sec</td>
             <td class="px-4 py-3">
-              <span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Comfortable</span>
+              <span class="inline-flex items-center bg-emerald-50 text-emerald-700 text-xs px-2 py-0.5 rounded-full border border-emerald-200">Comfortable</span>
             </td>
-            <td class="px-4 py-3 text-slate-400 text-xs">Real-time chat, agents</td>
+            <td class="px-4 py-3 text-slate-500 text-xs">Real-time chat, agents</td>
           </tr>
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-semibold text-slate-100">3.8B Q4 (Phi-3-mini)</td>
-            <td class="px-4 py-3 text-emerald-400 font-mono">~50–80 tokens/sec</td>
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-semibold text-slate-800">3.8B Q4 (Phi-3-mini)</td>
+            <td class="px-4 py-3 text-emerald-700 font-mono">~50–80 tokens/sec</td>
             <td class="px-4 py-3">
-              <span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Fast</span>
+              <span class="inline-flex items-center bg-emerald-50 text-emerald-700 text-xs px-2 py-0.5 rounded-full border border-emerald-200">Fast</span>
             </td>
-            <td class="px-4 py-3 text-slate-400 text-xs">Low-latency classification, NER</td>
+            <td class="px-4 py-3 text-slate-500 text-xs">Low-latency classification, NER</td>
           </tr>
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-semibold text-slate-100">13B Q4 (DeepSeek / Llama)</td>
-            <td class="px-4 py-3 text-sky-400 font-mono">~15–25 tokens/sec</td>
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-semibold text-slate-800">13B Q4 (DeepSeek / Llama)</td>
+            <td class="px-4 py-3 text-sky-600 font-mono">~15–25 tokens/sec</td>
             <td class="px-4 py-3">
-              <span class="inline-flex items-center bg-sky-900/30 text-sky-400 text-xs px-2 py-0.5 rounded-full border border-sky-700/40">Good</span>
+              <span class="inline-flex items-center bg-sky-50 text-sky-600 text-xs px-2 py-0.5 rounded-full border border-sky-200">Good</span>
             </td>
-            <td class="px-4 py-3 text-slate-400 text-xs">Acceptable latency for complex reasoning</td>
+            <td class="px-4 py-3 text-slate-500 text-xs">Acceptable latency for complex reasoning</td>
           </tr>
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-semibold text-slate-100">70B Q4 (via CPU offload)</td>
-            <td class="px-4 py-3 text-amber-400 font-mono">~3–5 tokens/sec</td>
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-semibold text-slate-800">70B Q4 (via CPU offload)</td>
+            <td class="px-4 py-3 text-amber-600 font-mono">~3–5 tokens/sec</td>
             <td class="px-4 py-3">
-              <span class="inline-flex items-center bg-amber-900/30 text-amber-400 text-xs px-2 py-0.5 rounded-full border border-amber-700/40">Slow</span>
+              <span class="inline-flex items-center bg-amber-50 text-amber-600 text-xs px-2 py-0.5 rounded-full border border-amber-200">Slow</span>
             </td>
-            <td class="px-4 py-3 text-slate-400 text-xs">Batch only, prefer cloud for 70B+</td>
+            <td class="px-4 py-3 text-slate-500 text-xs">Batch only, prefer cloud for 70B+</td>
           </tr>
         </tbody>
       </table>
@@ -250,16 +250,16 @@
 
   <!-- Ollama Workflow (kept as primary local example) -->
   <section>
-    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-      <lucide-icon [img]="Terminal" class="text-emerald-400" [size]="18"></lucide-icon>
+    <h2 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Terminal" class="text-emerald-700" [size]="18"></lucide-icon>
       Ollama Local Workflow (Primary)
     </h2>
     <div class="space-y-3">
-      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
-        <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-emerald-700 flex items-center justify-center text-xs font-bold text-white">1</span>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 flex gap-4">
+        <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-emerald-700 flex items-center justify-center text-xs font-bold text-slate-800">1</span>
         <div>
-          <p class="text-slate-200 text-sm font-medium mb-1">Create a Modelfile</p>
-          <pre class="bg-slate-900 rounded-lg px-4 py-3 text-xs text-emerald-300 leading-relaxed overflow-x-auto">FROM ./ecommerce-assistant-q4_k_m.gguf
+          <p class="text-slate-700 text-sm font-medium mb-1">Create a Modelfile</p>
+          <pre class="bg-slate-50 rounded-lg px-4 py-3 text-xs text-emerald-700 leading-relaxed overflow-x-auto">FROM ./ecommerce-assistant-q4_k_m.gguf
 PARAMETER temperature 0.3
 SYSTEM """
 You are an ecommerce assistant. Help users find products,
@@ -267,19 +267,19 @@ answer order questions, and provide support.
 """</pre>
         </div>
       </div>
-      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
-        <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-emerald-700 flex items-center justify-center text-xs font-bold text-white">2</span>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 flex gap-4">
+        <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-emerald-700 flex items-center justify-center text-xs font-bold text-slate-800">2</span>
         <div>
-          <p class="text-slate-200 text-sm font-medium mb-1">Register and run</p>
-          <pre class="bg-slate-900 rounded-lg px-4 py-3 text-xs text-emerald-300 leading-relaxed overflow-x-auto">ollama create ecommerce-assistant -f Modelfile
+          <p class="text-slate-700 text-sm font-medium mb-1">Register and run</p>
+          <pre class="bg-slate-50 rounded-lg px-4 py-3 text-xs text-emerald-700 leading-relaxed overflow-x-auto">ollama create ecommerce-assistant -f Modelfile
 ollama run ecommerce-assistant</pre>
         </div>
       </div>
-      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
-        <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-emerald-700 flex items-center justify-center text-xs font-bold text-white">3</span>
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 flex gap-4">
+        <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-emerald-700 flex items-center justify-center text-xs font-bold text-slate-800">3</span>
         <div>
-          <p class="text-slate-200 text-sm font-medium mb-1">Integrate with FastAPI via LangChain (swappable backend)</p>
-          <pre class="bg-slate-900 rounded-lg px-4 py-3 text-xs text-emerald-300 leading-relaxed overflow-x-auto"># Local — Ollama
+          <p class="text-slate-700 text-sm font-medium mb-1">Integrate with FastAPI via LangChain (swappable backend)</p>
+          <pre class="bg-slate-50 rounded-lg px-4 py-3 text-xs text-emerald-700 leading-relaxed overflow-x-auto"># Local — Ollama
 from langchain_community.llms import Ollama
 llm = Ollama(model="ecommerce-assistant")
 
@@ -302,43 +302,43 @@ llm = ChatAnthropic(model="claude-sonnet-4-20250514")</pre>
   <!-- When to Use Cloud vs Local -->
   <section>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="rounded-2xl border border-emerald-600/40 bg-emerald-900/10 p-5">
-        <h3 class="text-base font-semibold text-emerald-300 mb-3">Use Local Inference When</h3>
+      <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+        <h3 class="text-base font-semibold text-emerald-700 mb-3">Use Local Inference When</h3>
         <ul class="space-y-2">
-          <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <li class="flex items-start gap-2 text-slate-600 text-sm">
             <span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
             Development and rapid iteration (zero API cost)
           </li>
-          <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <li class="flex items-start gap-2 text-slate-600 text-sm">
             <span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
             Models fit in 12 GB VRAM (7B–8B at Q4)
           </li>
-          <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <li class="flex items-start gap-2 text-slate-600 text-sm">
             <span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
             Data privacy — sensitive customer data stays on device
           </li>
-          <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <li class="flex items-start gap-2 text-slate-600 text-sm">
             <span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
             Fine-tuned domain-specific models (eCommerce assistant)
           </li>
         </ul>
       </div>
-      <div class="rounded-2xl border border-sky-600/40 bg-sky-900/10 p-5">
-        <h3 class="text-base font-semibold text-sky-300 mb-3">Use Cloud Inference When</h3>
+      <div class="rounded-2xl border border-sky-200 bg-sky-50 p-5">
+        <h3 class="text-base font-semibold text-sky-700 mb-3">Use Cloud Inference When</h3>
         <ul class="space-y-2">
-          <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <li class="flex items-start gap-2 text-slate-600 text-sm">
             <span class="mt-1 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span>
             Model exceeds 12 GB VRAM (70B+, Claude, GPT-4o)
           </li>
-          <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <li class="flex items-start gap-2 text-slate-600 text-sm">
             <span class="mt-1 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span>
             Production-grade reliability and SLA requirements
           </li>
-          <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <li class="flex items-start gap-2 text-slate-600 text-sm">
             <span class="mt-1 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span>
             A/B testing local fine-tuned vs cloud frontier models
           </li>
-          <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <li class="flex items-start gap-2 text-slate-600 text-sm">
             <span class="mt-1 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span>
             Complex multi-step reasoning that needs Claude/GPT-4o class
           </li>
@@ -349,38 +349,38 @@ llm = ChatAnthropic(model="claude-sonnet-4-20250514")</pre>
 
   <!-- Anti-Patterns -->
   <section>
-    <div class="rounded-2xl border border-amber-600/40 bg-amber-900/10 p-5">
-      <h2 class="text-base font-semibold text-amber-300 mb-3 flex items-center gap-2">
-        <span class="text-amber-400 text-lg leading-none">&#9888;</span>
+    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+      <h2 class="text-base font-semibold text-amber-700 mb-3 flex items-center gap-2">
+        <span class="text-amber-600 text-lg leading-none">&#9888;</span>
         What NOT to Use LLM Inference For
       </h2>
       <ul class="space-y-2.5">
         <li class="flex items-start gap-3">
           <span class="mt-0.5 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
           <div>
-            <span class="text-slate-200 text-sm font-medium">Payment processing</span>
-            <span class="text-slate-400 text-xs ml-2">— use rule-based systems instead.</span>
+            <span class="text-slate-700 text-sm font-medium">Payment processing</span>
+            <span class="text-slate-500 text-xs ml-2">— use rule-based systems instead.</span>
           </div>
         </li>
         <li class="flex items-start gap-3">
           <span class="mt-0.5 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
           <div>
-            <span class="text-slate-200 text-sm font-medium">Real-time personalization at &lt;50 ms</span>
-            <span class="text-slate-400 text-xs ml-2">— LLM latency is too high for sub-50 ms requirements.</span>
+            <span class="text-slate-700 text-sm font-medium">Real-time personalization at &lt;50 ms</span>
+            <span class="text-slate-500 text-xs ml-2">— LLM latency is too high for sub-50 ms requirements.</span>
           </div>
         </li>
         <li class="flex items-start gap-3">
           <span class="mt-0.5 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
           <div>
-            <span class="text-slate-200 text-sm font-medium">Fraud detection</span>
-            <span class="text-slate-400 text-xs ml-2">— use dedicated anomaly detection ML models instead.</span>
+            <span class="text-slate-700 text-sm font-medium">Fraud detection</span>
+            <span class="text-slate-500 text-xs ml-2">— use dedicated anomaly detection ML models instead.</span>
           </div>
         </li>
         <li class="flex items-start gap-3">
           <span class="mt-0.5 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
           <div>
-            <span class="text-slate-200 text-sm font-medium">Demand forecasting</span>
-            <span class="text-slate-400 text-xs ml-2">— use Prophet or ARIMA for time-series forecasting.</span>
+            <span class="text-slate-700 text-sm font-medium">Demand forecasting</span>
+            <span class="text-slate-500 text-xs ml-2">— use Prophet or ARIMA for time-series forecasting.</span>
           </div>
         </li>
       </ul>

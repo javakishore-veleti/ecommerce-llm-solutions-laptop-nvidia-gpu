@@ -2,20 +2,20 @@
 
   <!-- Header -->
   <div>
-    <h1 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
-      <lucide-icon [img]="Brain" class="text-purple-400" [size]="26"></lucide-icon>
+    <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+      <lucide-icon [img]="Brain" class="text-purple-600" [size]="26"></lucide-icon>
       LLM From Scratch
     </h1>
-    <p class="mt-1 text-slate-400 text-sm">Training small language models from scratch on 12 GB VRAM — educational scale</p>
+    <p class="mt-1 text-slate-500 text-sm">Training small language models from scratch on 12 GB VRAM — educational scale</p>
   </div>
 
   <!-- Warning Callout -->
   <section>
-    <div class="rounded-2xl border border-amber-600/40 bg-amber-900/10 p-5 flex gap-4">
-      <lucide-icon [img]="AlertTriangle" class="text-amber-400 shrink-0 mt-0.5" [size]="22"></lucide-icon>
+    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5 flex gap-4">
+      <lucide-icon [img]="AlertTriangle" class="text-amber-600 shrink-0 mt-0.5" [size]="22"></lucide-icon>
       <div>
-        <p class="font-semibold text-amber-300 mb-1">Educational Scale Only</p>
-        <p class="text-slate-400 text-sm leading-relaxed">
+        <p class="font-semibold text-amber-700 mb-1">Educational Scale Only</p>
+        <p class="text-slate-500 text-sm leading-relaxed">
           Training from scratch on a laptop GPU is limited to ~200M parameters. For production eCommerce use cases,
           fine-tuning pre-trained 7B–8B models (Mistral, DeepSeek, Llama, Phi, Gemma, Qwen) with QLoRA is far more
           practical and effective. Cloud providers (AWS Bedrock, GCP Vertex) can handle larger-scale training.
@@ -26,36 +26,36 @@
 
   <!-- What You Can Train From Scratch -->
   <section>
-    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-      <lucide-icon [img]="Cpu" class="text-indigo-400" [size]="18"></lucide-icon>
+    <h2 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Cpu" class="text-indigo-600" [size]="18"></lucide-icon>
       What You Can Train From Scratch
     </h2>
     <div class="space-y-2.5">
       <div class="flex items-start gap-3">
-        <lucide-icon [img]="ArrowRight" class="text-indigo-400 mt-0.5 shrink-0" [size]="16"></lucide-icon>
-        <span class="text-slate-300 text-sm">Up to <span class="font-medium text-indigo-300">~200M parameters</span> on 12 GB VRAM</span>
+        <lucide-icon [img]="ArrowRight" class="text-indigo-600 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+        <span class="text-slate-600 text-sm">Up to <span class="font-medium text-indigo-700">~200M parameters</span> on 12 GB VRAM</span>
       </div>
       <div class="flex items-start gap-3">
-        <lucide-icon [img]="ArrowRight" class="text-indigo-400 mt-0.5 shrink-0" [size]="16"></lucide-icon>
-        <span class="text-slate-300 text-sm">Useful for understanding transformer architecture hands-on</span>
+        <lucide-icon [img]="ArrowRight" class="text-indigo-600 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+        <span class="text-slate-600 text-sm">Useful for understanding transformer architecture hands-on</span>
       </div>
       <div class="flex items-start gap-3">
-        <lucide-icon [img]="ArrowRight" class="text-indigo-400 mt-0.5 shrink-0" [size]="16"></lucide-icon>
-        <span class="text-slate-300 text-sm">Good for learning tokenization, attention mechanisms, and training dynamics</span>
+        <lucide-icon [img]="ArrowRight" class="text-indigo-600 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+        <span class="text-slate-600 text-sm">Good for learning tokenization, attention mechanisms, and training dynamics</span>
       </div>
       <div class="flex items-start gap-3">
-        <lucide-icon [img]="ArrowRight" class="text-amber-400 mt-0.5 shrink-0" [size]="16"></lucide-icon>
-        <span class="text-slate-300 text-sm"><span class="font-medium text-amber-300">NOT suitable</span> for production eCommerce applications — use fine-tuning or cloud inference instead</span>
+        <lucide-icon [img]="ArrowRight" class="text-amber-600 mt-0.5 shrink-0" [size]="16"></lucide-icon>
+        <span class="text-slate-600 text-sm"><span class="font-medium text-amber-700">NOT suitable</span> for production eCommerce applications — use fine-tuning or cloud inference instead</span>
       </div>
     </div>
   </section>
 
   <!-- Comparison Table -->
   <section>
-    <h2 class="text-lg font-semibold text-slate-200 mb-4">When to Train From Scratch vs Fine-Tune vs Cloud</h2>
-    <div class="rounded-2xl border border-slate-700 overflow-hidden">
+    <h2 class="text-lg font-semibold text-slate-700 mb-4">When to Train From Scratch vs Fine-Tune vs Cloud</h2>
+    <div class="rounded-2xl border border-slate-200 overflow-hidden">
       <table class="w-full text-sm">
-        <thead class="bg-slate-800 text-slate-400 text-xs uppercase tracking-wide">
+        <thead class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wide">
           <tr>
             <th class="px-4 py-3 text-left">Approach</th>
             <th class="px-4 py-3 text-left">Parameters</th>
@@ -65,38 +65,38 @@
             <th class="px-4 py-3 text-left">Best For</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-700/60">
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-semibold text-slate-100">From Scratch (Local)</td>
-            <td class="px-4 py-3 text-slate-300">~200M</td>
-            <td class="px-4 py-3 text-slate-300">Days to weeks</td>
-            <td class="px-4 py-3 text-slate-300">Millions of tokens</td>
-            <td class="px-4 py-3"><span class="inline-flex items-center bg-amber-900/30 text-amber-400 text-xs px-2 py-0.5 rounded-full border border-amber-700/40">Poor for real tasks</span></td>
-            <td class="px-4 py-3 text-slate-400 text-xs">Learning / Research</td>
+        <tbody class="divide-y divide-slate-200">
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-semibold text-slate-800">From Scratch (Local)</td>
+            <td class="px-4 py-3 text-slate-600">~200M</td>
+            <td class="px-4 py-3 text-slate-600">Days to weeks</td>
+            <td class="px-4 py-3 text-slate-600">Millions of tokens</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-amber-100 text-amber-600 text-xs px-2 py-0.5 rounded-full border border-amber-200">Poor for real tasks</span></td>
+            <td class="px-4 py-3 text-slate-500 text-xs">Learning / Research</td>
           </tr>
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-semibold text-slate-100">QLoRA Fine-Tune (Local)</td>
-            <td class="px-4 py-3 text-slate-300">7B–8B</td>
-            <td class="px-4 py-3 text-slate-300">Hours</td>
-            <td class="px-4 py-3 text-slate-300">1K–50K examples</td>
-            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Excellent</span></td>
-            <td class="px-4 py-3 text-slate-400 text-xs">Production eCommerce</td>
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-semibold text-slate-800">QLoRA Fine-Tune (Local)</td>
+            <td class="px-4 py-3 text-slate-600">7B–8B</td>
+            <td class="px-4 py-3 text-slate-600">Hours</td>
+            <td class="px-4 py-3 text-slate-600">1K–50K examples</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-100 text-emerald-700 text-xs px-2 py-0.5 rounded-full border border-emerald-200">Excellent</span></td>
+            <td class="px-4 py-3 text-slate-500 text-xs">Production eCommerce</td>
           </tr>
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-semibold text-slate-100">Cloud Fine-Tune (SageMaker/Vertex)</td>
-            <td class="px-4 py-3 text-slate-300">7B–70B+</td>
-            <td class="px-4 py-3 text-slate-300">Hours</td>
-            <td class="px-4 py-3 text-slate-300">1K–100K examples</td>
-            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Excellent</span></td>
-            <td class="px-4 py-3 text-slate-400 text-xs">Large-scale production</td>
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-semibold text-slate-800">Cloud Fine-Tune (SageMaker/Vertex)</td>
+            <td class="px-4 py-3 text-slate-600">7B–70B+</td>
+            <td class="px-4 py-3 text-slate-600">Hours</td>
+            <td class="px-4 py-3 text-slate-600">1K–100K examples</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-100 text-emerald-700 text-xs px-2 py-0.5 rounded-full border border-emerald-200">Excellent</span></td>
+            <td class="px-4 py-3 text-slate-500 text-xs">Large-scale production</td>
           </tr>
-          <tr class="bg-slate-800/40">
-            <td class="px-4 py-3 font-semibold text-slate-100">Cloud API (Bedrock/Claude/GPT-4o)</td>
-            <td class="px-4 py-3 text-slate-300">N/A</td>
-            <td class="px-4 py-3 text-slate-300">None</td>
-            <td class="px-4 py-3 text-slate-300">Prompt-only</td>
-            <td class="px-4 py-3"><span class="inline-flex items-center bg-indigo-900/30 text-indigo-400 text-xs px-2 py-0.5 rounded-full border border-indigo-700/40">Very Good (zero-shot)</span></td>
-            <td class="px-4 py-3 text-slate-400 text-xs">Quick start, complex reasoning</td>
+          <tr class="bg-white">
+            <td class="px-4 py-3 font-semibold text-slate-800">Cloud API (Bedrock/Claude/GPT-4o)</td>
+            <td class="px-4 py-3 text-slate-600">N/A</td>
+            <td class="px-4 py-3 text-slate-600">None</td>
+            <td class="px-4 py-3 text-slate-600">Prompt-only</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-indigo-50 text-indigo-600 text-xs px-2 py-0.5 rounded-full border border-indigo-200">Very Good (zero-shot)</span></td>
+            <td class="px-4 py-3 text-slate-500 text-xs">Quick start, complex reasoning</td>
           </tr>
         </tbody>
       </table>
@@ -105,28 +105,28 @@
 
   <!-- Recommended Approach -->
   <section>
-    <div class="rounded-2xl border border-indigo-600/40 bg-indigo-900/15 p-5">
-      <h2 class="text-base font-semibold text-indigo-300 mb-3 flex items-center gap-2">
-        <lucide-icon [img]="Brain" class="text-indigo-400" [size]="18"></lucide-icon>
+    <div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-5">
+      <h2 class="text-base font-semibold text-indigo-700 mb-3 flex items-center gap-2">
+        <lucide-icon [img]="Brain" class="text-indigo-600" [size]="18"></lucide-icon>
         Recommended Approach for This Project
       </h2>
-      <p class="text-slate-400 text-sm mb-3">Instead of training from scratch, follow the local-first + cloud-augmented production path:</p>
+      <p class="text-slate-500 text-sm mb-3">Instead of training from scratch, follow the local-first + cloud-augmented production path:</p>
       <ol class="space-y-3 list-none">
         <li class="flex items-start gap-3">
-          <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-800/50 text-indigo-300 font-bold text-xs w-6 h-6 border border-indigo-700/40">1</span>
-          <span class="text-sm text-slate-300">Use pre-trained base models — <span class="font-medium text-slate-100">Mistral 7B, DeepSeek 7B, Llama 3.1 8B, Phi-3, Gemma 2, Qwen 2.5</span></span>
+          <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs w-6 h-6 border border-indigo-200">1</span>
+          <span class="text-sm text-slate-600">Use pre-trained base models — <span class="font-medium text-slate-800">Mistral 7B, DeepSeek 7B, Llama 3.1 8B, Phi-3, Gemma 2, Qwen 2.5</span></span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-800/50 text-indigo-300 font-bold text-xs w-6 h-6 border border-indigo-700/40">2</span>
-          <span class="text-sm text-slate-300">Fine-tune with <span class="font-medium text-slate-100">QLoRA + Unsloth</span> locally (or via AWS SageMaker / GCP Vertex for larger models)</span>
+          <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs w-6 h-6 border border-indigo-200">2</span>
+          <span class="text-sm text-slate-600">Fine-tune with <span class="font-medium text-slate-800">QLoRA + Unsloth</span> locally (or via AWS SageMaker / GCP Vertex for larger models)</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-800/50 text-indigo-300 font-bold text-xs w-6 h-6 border border-indigo-700/40">3</span>
-          <span class="text-sm text-slate-300">Export to GGUF and serve locally via <span class="font-medium text-slate-100">Ollama / vLLM</span>, or deploy to <span class="font-medium text-slate-100">AWS Bedrock / HuggingFace</span></span>
+          <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs w-6 h-6 border border-indigo-200">3</span>
+          <span class="text-sm text-slate-600">Export to GGUF and serve locally via <span class="font-medium text-slate-800">Ollama / vLLM</span>, or deploy to <span class="font-medium text-slate-800">AWS Bedrock / HuggingFace</span></span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-800/50 text-indigo-300 font-bold text-xs w-6 h-6 border border-indigo-700/40">4</span>
-          <span class="text-sm text-slate-300">Wrap in agents using <span class="font-medium text-slate-100">LangChain, AWS Strands, Claude SDK, or Gemini ADK</span> with swappable LLM backends</span>
+          <span class="shrink-0 flex items-center justify-center rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs w-6 h-6 border border-indigo-200">4</span>
+          <span class="text-sm text-slate-600">Wrap in agents using <span class="font-medium text-slate-800">LangChain, AWS Strands, Claude SDK, or Gemini ADK</span> with swappable LLM backends</span>
         </li>
       </ol>
     </div>
@@ -134,27 +134,27 @@
 
   <!-- Educational Resources -->
   <section>
-    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
-      <lucide-icon [img]="BookOpen" class="text-teal-400" [size]="18"></lucide-icon>
+    <h2 class="text-lg font-semibold text-slate-700 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="BookOpen" class="text-teal-600" [size]="18"></lucide-icon>
       Educational Resources
     </h2>
-    <p class="text-slate-400 text-sm mb-4">Training from scratch is valuable for learning these foundational concepts:</p>
+    <p class="text-slate-500 text-sm mb-4">Training from scratch is valuable for learning these foundational concepts:</p>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div class="rounded-2xl border border-teal-700/40 bg-teal-900/15 p-4">
-        <p class="font-medium text-teal-300 text-sm mb-1">Tokenizer Training</p>
-        <p class="text-xs text-slate-400">BPE (Byte-Pair Encoding) and SentencePiece — how raw text becomes token IDs</p>
+      <div class="rounded-2xl border border-teal-200 bg-teal-50 p-4">
+        <p class="font-medium text-teal-700 text-sm mb-1">Tokenizer Training</p>
+        <p class="text-xs text-slate-500">BPE (Byte-Pair Encoding) and SentencePiece — how raw text becomes token IDs</p>
       </div>
-      <div class="rounded-2xl border border-teal-700/40 bg-teal-900/15 p-4">
-        <p class="font-medium text-teal-300 text-sm mb-1">Transformer Architecture</p>
-        <p class="text-xs text-slate-400">Self-attention, multi-head attention, feed-forward layers, and layer normalization</p>
+      <div class="rounded-2xl border border-teal-200 bg-teal-50 p-4">
+        <p class="font-medium text-teal-700 text-sm mb-1">Transformer Architecture</p>
+        <p class="text-xs text-slate-500">Self-attention, multi-head attention, feed-forward layers, and layer normalization</p>
       </div>
-      <div class="rounded-2xl border border-teal-700/40 bg-teal-900/15 p-4">
-        <p class="font-medium text-teal-300 text-sm mb-1">Training Dynamics</p>
-        <p class="text-xs text-slate-400">Loss curves, learning rate scheduling, gradient clipping, and overfitting signals</p>
+      <div class="rounded-2xl border border-teal-200 bg-teal-50 p-4">
+        <p class="font-medium text-teal-700 text-sm mb-1">Training Dynamics</p>
+        <p class="text-xs text-slate-500">Loss curves, learning rate scheduling, gradient clipping, and overfitting signals</p>
       </div>
-      <div class="rounded-2xl border border-teal-700/40 bg-teal-900/15 p-4">
-        <p class="font-medium text-teal-300 text-sm mb-1">Evaluation Metrics</p>
-        <p class="text-xs text-slate-400">Perplexity, BLEU score, and ROUGE — measuring how well a language model generates text</p>
+      <div class="rounded-2xl border border-teal-200 bg-teal-50 p-4">
+        <p class="font-medium text-teal-700 text-sm mb-1">Evaluation Metrics</p>
+        <p class="text-xs text-slate-500">Perplexity, BLEU score, and ROUGE — measuring how well a language model generates text</p>
       </div>
     </div>
   </section>
