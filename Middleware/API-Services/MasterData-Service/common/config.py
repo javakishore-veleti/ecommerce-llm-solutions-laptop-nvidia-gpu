@@ -14,6 +14,11 @@ class AppConfig:
     POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "postgres")
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 
+    # Dataset schemas (PostgreSQL only)
+    POSTGRES_SCHEMA_NIKE_PRODUCTS_66K = os.getenv(
+        "POSTGRES_SCHEMA_NIKE_PRODUCTS_66K", "nike_products_66k"
+    )
+
     @classmethod
     def get_db_url(cls) -> str:
         if cls.DB_TYPE == "postgres":
