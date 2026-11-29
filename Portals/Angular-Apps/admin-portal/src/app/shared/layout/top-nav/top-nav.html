@@ -1,33 +1,33 @@
-<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0">
+<header class="h-16 bg-gradient-to-r from-indigo-900 to-indigo-950 border-b border-indigo-800/50 flex items-center justify-between px-6 shrink-0">
   <!-- Search -->
   <div class="relative w-96">
-    <lucide-icon [img]="SearchIcon" [size]="18" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></lucide-icon>
+    <lucide-icon [img]="SearchIcon" [size]="18" class="absolute left-3 top-1/2 -translate-y-1/2 text-indigo-300"></lucide-icon>
     <input type="text" placeholder="Search anything..."
-      class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition">
+      class="w-full pl-10 pr-4 py-2.5 bg-indigo-900/50 border border-indigo-800 rounded-xl text-sm text-indigo-100 placeholder-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/30 focus:border-indigo-500 transition">
   </div>
 
   <!-- Right side -->
   <div class="flex items-center gap-4">
     <!-- Notification bell -->
-    <button class="relative p-2.5 text-slate-500 hover:bg-slate-100 rounded-xl transition">
+    <button class="relative p-2.5 text-indigo-300 hover:bg-indigo-900 rounded-xl transition">
       <lucide-icon [img]="BellIcon" [size]="20"></lucide-icon>
-      <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white"></span>
+      <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full ring-2 ring-indigo-950"></span>
     </button>
 
     <!-- Divider -->
-    <div class="w-px h-8 bg-slate-200"></div>
+    <div class="w-px h-8 bg-indigo-800"></div>
 
     <!-- User -->
     <div class="relative">
-      <button (click)="toggleUserMenu()" class="flex items-center gap-3 hover:bg-slate-50 rounded-xl px-3 py-2 transition">
+      <button (click)="toggleUserMenu()" class="flex items-center gap-3 hover:bg-indigo-900 rounded-xl px-3 py-2 transition">
         <div class="w-9 h-9 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white text-sm font-bold">
           {{ initials }}
         </div>
         <div class="text-left hidden sm:block">
-          <div class="text-sm font-semibold text-slate-700">{{ username }}</div>
-          <div class="text-[11px] text-slate-400">Administrator</div>
+          <div class="text-sm font-semibold text-indigo-100">{{ username }}</div>
+          <div class="text-[11px] text-indigo-400">Administrator</div>
         </div>
-        <lucide-icon [img]="ChevronDownIcon" [size]="16" class="text-slate-400 hidden sm:block"></lucide-icon>
+        <lucide-icon [img]="ChevronDownIcon" [size]="16" class="text-indigo-400 hidden sm:block"></lucide-icon>
       </button>
 
       @if (showUserMenu) {
