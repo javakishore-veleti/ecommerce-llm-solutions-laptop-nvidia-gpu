@@ -79,12 +79,12 @@ export class NikeLlmInferencesComponent {
     {
       title: 'Size Availability Summarization',
       icon: this.Tag,
-      description: 'Given a style_color, summarize the stock_level snapshot across all 42 countries — "Nike Air Max 90 shows available in US/UK/DE but OOS in JP/KR for sizes 10–12 as of collection date."',
+      description: 'A SQL GROUP BY can tell you counts, but not a human-readable narrative. Given a style_color, the LLM reads the 42-country stock_level rows and produces: "Nike Air Max 90 (HQ4307-001) is listed on nike.com as available in US/UK/DE but shows OOS in JP/KR for sizes 10–12 as of Nov 13." The LLM adds context a raw query cannot.',
     },
     {
       title: 'Cross-Country Price Comparison',
       icon: this.Globe,
-      description: 'Ask "What is the cheapest country to buy style IB1873-001?" — LLM converts currencies, compares prices, and returns a ranked answer.',
+      description: 'The dataset has prices in 25 local currencies (USD, EUR, GBP, JPY, etc.) but no common-currency column. The LLM normalizes prices to a single currency (e.g., USD) using exchange rates, ranks the 42 countries, and answers: "Style IB1873-001 is cheapest in Turkiye at ~$68 USD equivalent vs $130 in US."',
     },
     {
       title: 'OOS Rate by Country Report',
@@ -97,14 +97,14 @@ export class NikeLlmInferencesComponent {
       description: 'Users search in plain English: "lightweight black running shoe under $120 in men\'s size 10." SQL alone can\'t match against free-text descriptions. The LLM + ChromaDB approach embeds product descriptions for semantic matching, then filters on structured fields (price, size, gender, availability) to return ranked results.',
     },
     {
-      title: 'GTIN/SKU Lookup Agent',
+      title: 'GTIN-to-Product Q&A',
       icon: this.ShoppingBag,
-      description: 'Given a barcode (GTIN), retrieve product details, pricing, and availability across all countries using the sizes dataset.',
+      description: 'A retailer scans a barcode (14-digit GTIN) and asks "What is this product and where is it sold?" A SQL lookup returns raw rows, but the LLM joins the sizes table to the products table, aggregates across countries, and responds: "This is Nike Air Force 1 Low, Men\'s size US 10, sold in 38 countries, priced $110–$145 depending on market."',
     },
     {
-      title: 'Availability Change Detection',
+      title: 'Availability Change Detection (Multi-Snapshot)',
       icon: this.Zap,
-      description: 'When multiple dataset snapshots are collected over time, LLM compares them and reports changes: "3 styles in France changed from HIGH to OOS between Nov 1 and Nov 13 collections."',
+      description: 'Requires collecting the Nike dataset at regular intervals (e.g., weekly). With two or more snapshots, the LLM diffs the stock_level values and reports: "Between Nov 6 and Nov 13, 3 styles in France changed from HIGH to OOS across all sizes." Not possible with the single Nov 13 snapshot alone — this is a future capability once periodic Airflow collection is set up.',
     },
   ];
 
