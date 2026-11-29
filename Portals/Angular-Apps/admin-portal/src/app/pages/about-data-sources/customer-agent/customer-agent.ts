@@ -80,4 +80,11 @@ export class CustomerAgentComponent {
     'LLM generates natural language response',
     'Returns to customer',
   ];
+
+  agentVersions = [
+    { name: 'LangChain / LangGraph', description: 'ReAct agent with tool calling, LangGraph for multi-step support workflows and conditional routing', status: 'Primary', color: 'indigo' },
+    { name: 'AWS Strands SDK', description: 'AWS-native agent framework with built-in tool use, model routing, and observability', status: 'Planned', color: 'amber' },
+    { name: 'Anthropic Claude SDK', description: 'Claude agent SDK with native tool use, computer use, and structured outputs', status: 'Planned', color: 'purple' },
+    { name: 'Google Gemini ADK', description: 'Gemini Agent Development Kit with grounding, function calling, and multimodal support', status: 'Planned', color: 'emerald' },
+  ];
 }

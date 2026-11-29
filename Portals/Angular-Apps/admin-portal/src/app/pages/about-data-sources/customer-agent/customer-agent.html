@@ -218,6 +218,31 @@
     </div>
   </div>
 
+  <!-- Agent Framework Versions -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Workflow" class="text-purple-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Agent Framework Versions</h2>
+    </div>
+    <div class="p-6">
+      <p class="text-xs text-slate-500 mb-4">Same customer agent architecture, implemented across multiple agent frameworks for comparison</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        @for (version of agentVersions; track version.name) {
+          <div class="border border-slate-200 rounded-xl p-4 hover:shadow-sm transition">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-semibold text-slate-800">{{ version.name }}</h3>
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                [class]="version.status === 'Primary' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-amber-50 text-amber-700 border border-amber-200'">
+                {{ version.status }}
+              </span>
+            </div>
+            <p class="text-xs text-slate-500">{{ version.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
   <!-- Data Flow -->
   <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
     <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">

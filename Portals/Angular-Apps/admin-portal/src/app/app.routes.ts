@@ -8,7 +8,13 @@ import { ProductCategories } from './pages/catalog/product-categories/product-ca
 import { WorkflowDefinitions } from './pages/data-management/workflow-definitions/workflow-definitions';
 import { WorkflowExecutions } from './pages/data-management/workflow-executions/workflow-executions';
 import { InitialDatasets } from './pages/data-management/initial-datasets/initial-datasets';
-import { DataSources } from './pages/data-management/data-sources/data-sources';
+import { Introduction } from './pages/about-data-sources/introduction/introduction';
+import { LlmFineTuning } from './pages/about-data-sources/llm-fine-tuning/llm-fine-tuning';
+import { LlmInferenceComponent } from './pages/about-data-sources/llm-inference/llm-inference';
+import { LlmFromScratch } from './pages/about-data-sources/llm-from-scratch/llm-from-scratch';
+import { DownloadingDatasetsComponent } from './pages/about-data-sources/downloading-datasets/downloading-datasets';
+import { CustomerAgentComponent } from './pages/about-data-sources/customer-agent/customer-agent';
+import { IntelligentSearch } from './pages/about-data-sources/intelligent-search/intelligent-search';
 import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -22,5 +28,11 @@ export const routes: Routes = [
   { path: 'data-management/workflow-definitions', component: WorkflowDefinitions, canActivate: [authGuard] },
   { path: 'data-management/workflow-executions', component: WorkflowExecutions, canActivate: [authGuard] },
   { path: 'data-management/initial-datasets', component: InitialDatasets, canActivate: [authGuard] },
-  { path: 'data-management/data-sources', component: DataSources, canActivate: [authGuard] },
+  { path: 'about-data-sources/introduction', component: Introduction, canActivate: [authGuard] },
+  { path: 'about-data-sources/llm-fine-tuning', component: LlmFineTuning, canActivate: [authGuard] },
+  { path: 'about-data-sources/llm-inference', component: LlmInferenceComponent, canActivate: [authGuard] },
+  { path: 'about-data-sources/llm-from-scratch', component: LlmFromScratch, canActivate: [authGuard] },
+  { path: 'about-data-sources/downloading-datasets', component: DownloadingDatasetsComponent, canActivate: [authGuard] },
+  { path: 'about-data-sources/customer-agent', component: CustomerAgentComponent, canActivate: [authGuard] },
+  { path: 'about-data-sources/intelligent-search', component: IntelligentSearch, canActivate: [authGuard] },
 ];

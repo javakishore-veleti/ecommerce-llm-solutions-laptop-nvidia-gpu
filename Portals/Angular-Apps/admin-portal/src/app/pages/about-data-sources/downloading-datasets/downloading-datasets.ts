@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import {
   Download,
@@ -44,7 +45,7 @@ export interface FreeApi {
 @Component({
   selector: 'app-ds-downloading-datasets',
   standalone: true,
-  imports: [LucideAngularModule],
+  imports: [NgClass, LucideAngularModule],
   templateUrl: './downloading-datasets.html',
   styleUrl: './downloading-datasets.scss',
 })

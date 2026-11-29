@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { LucideAngularModule, Home, Users, ShoppingBag, Database, Search, LayoutGrid, Workflow, Play, HardDrive, Download } from 'lucide-angular';
+import { LucideAngularModule, Home, Users, ShoppingBag, Database, Search, LayoutGrid, Workflow, Play, HardDrive, Download, BookOpen, Brain, Cpu, Server, Bot, Zap } from 'lucide-angular';
 
 interface NavItem {
   label: string;
@@ -30,6 +30,12 @@ export class LeftNav {
   readonly PlayIcon = Play;
   readonly HardDriveIcon = HardDrive;
   readonly DownloadIcon = Download;
+  readonly BookOpenIcon = BookOpen;
+  readonly BrainIcon = Brain;
+  readonly CpuIcon = Cpu;
+  readonly ServerIcon = Server;
+  readonly BotIcon = Bot;
+  readonly ZapIcon = Zap;
 
   navGroups: NavGroup[] = [
     {
@@ -58,7 +64,18 @@ export class LeftNav {
         { label: 'Workflows', route: '/data-management/workflow-definitions', icon: this.WorkflowIcon },
         { label: 'Executions', route: '/data-management/workflow-executions', icon: this.PlayIcon },
         { label: 'Datasets', route: '/data-management/initial-datasets', icon: this.HardDriveIcon },
-        { label: 'Data Sources', route: '/data-management/data-sources', icon: this.DownloadIcon },
+      ],
+    },
+    {
+      title: 'About Data Sources',
+      items: [
+        { label: 'Introduction', route: '/about-data-sources/introduction', icon: this.BookOpenIcon },
+        { label: 'LLM Fine-Tuning', route: '/about-data-sources/llm-fine-tuning', icon: this.BrainIcon },
+        { label: 'LLM Inference', route: '/about-data-sources/llm-inference', icon: this.CpuIcon },
+        { label: 'LLM From Scratch', route: '/about-data-sources/llm-from-scratch', icon: this.ZapIcon },
+        { label: 'Downloading Datasets', route: '/about-data-sources/downloading-datasets', icon: this.DownloadIcon },
+        { label: 'Customer Agent', route: '/about-data-sources/customer-agent', icon: this.BotIcon },
+        { label: 'Intelligent Search', route: '/about-data-sources/intelligent-search', icon: this.SearchIcon },
       ],
     },
   ];
