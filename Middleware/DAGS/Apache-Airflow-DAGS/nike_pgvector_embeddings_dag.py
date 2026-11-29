@@ -47,23 +47,25 @@ def task_log_wf_start(**context):
 
 @non_fatal_task
 def task_create_embeddings_table(**context):
-    """Create the nike_product_embeddings table with pgvector extension."""
+    """Create the nike_products_66k.product_embeddings table with pgvector extension."""
     import psycopg2
 
-    pg_host = Variable.get("POSTGRES_HOST", default_var="localhost")
-    pg_port = Variable.get("POSTGRES_PORT", default_var="5432")
-    pg_db = Variable.get("POSTGRES_DB", default_var="ecommerce_llm")
-    pg_user = Variable.get("POSTGRES_USER", default_var="postgres")
-    pg_password = Variable.get("POSTGRES_PASSWORD", default_var="postgres")
+    pg_host = Variable.get("PGVECTOR_HOST", default_var=Variable.get("POSTGRES_HOST", default_var="localhost"))
+    pg_port = Variable.get("PGVECTOR_PORT", default_var=Variable.get("POSTGRES_PORT", default_var="5432"))
+    pg_db = Variable.get("PGVECTOR_DB", default_var=Variable.get("POSTGRES_DB", default_var="ecommerce_llm"))
+    pg_user = Variable.get("PGVECTOR_USER", default_var=Variable.get("POSTGRES_USER", default_var="postgres"))
+    pg_password = Variable.get("PGVECTOR_PASSWORD", default_var=Variable.get("POSTGRES_PASSWORD", default_var="postgres"))
+    pg_schema = Variable.get("PGVECTOR_SCHEMA", default_var="nike_products_66k")
 
     embedding_dim = int(Variable.get("EMBEDDING_DIMENSION", default_var="768"))
 
     conn = psycopg2.connect(host=pg_host, port=pg_port, dbname=pg_db, user=pg_user, password=pg_password)
     cur = conn.cursor()
 
+    cur.execute(f"CREATE SCHEMA IF NOT EXISTS {pg_schema};")
     cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
     cur.execute(f"""
-        CREATE TABLE IF NOT EXISTS nike_product_embeddings (
+        CREATE TABLE IF NOT EXISTS {pg_schema}.product_embeddings (
             id SERIAL PRIMARY KEY,
             style_color VARCHAR(50),
             country_code VARCHAR(10),
@@ -73,18 +75,18 @@ def task_create_embeddings_table(**context):
             metadata JSONB,
             created_at TIMESTAMP DEFAULT NOW()
         );
-        CREATE INDEX IF NOT EXISTS idx_nike_embeddings_style ON nike_product_embeddings(style_color);
-        CREATE INDEX IF NOT EXISTS idx_nike_embeddings_country ON nike_product_embeddings(country_code);
+        CREATE INDEX IF NOT EXISTS idx_np66k_emb_style ON {pg_schema}.product_embeddings(style_color);
+        CREATE INDEX IF NOT EXISTS idx_np66k_emb_country ON {pg_schema}.product_embeddings(country_code);
     """)
     conn.commit()
     cur.close()
     conn.close()
-    logger.info("nike_product_embeddings table created/verified (dim=%d)", embedding_dim)
+    logger.info("%s.product_embeddings table created/verified (dim=%d)", pg_schema, embedding_dim)
 
 
 @non_fatal_task
 def task_fetch_products(**context):
-    """Fetch distinct products from nike_sizes for embedding."""
+    """Fetch distinct products from nike_products_66k.sizes for embedding."""
     import psycopg2
 
     pg_host = Variable.get("POSTGRES_HOST", default_var="localhost")
@@ -92,13 +94,14 @@ def task_fetch_products(**context):
     pg_db = Variable.get("POSTGRES_DB", default_var="ecommerce_llm")
     pg_user = Variable.get("POSTGRES_USER", default_var="postgres")
     pg_password = Variable.get("POSTGRES_PASSWORD", default_var="postgres")
+    pg_schema = Variable.get("POSTGRES_SCHEMA_NIKE_PRODUCTS_66K", default_var="nike_products_66k")
 
     conn = psycopg2.connect(host=pg_host, port=pg_port, dbname=pg_db, user=pg_user, password=pg_password)
     cur = conn.cursor()
-    cur.execute("""
+    cur.execute(f"""
         SELECT DISTINCT style_color, product_name, country_code, country_name,
                         stock_level, price, currency
-        FROM nike_sizes
+        FROM {pg_schema}.sizes
         ORDER BY style_color, country_code
     """)
     rows = cur.fetchall()
@@ -124,11 +127,12 @@ def task_generate_and_store_embeddings(**context):
         logger.warning("No products to embed")
         return 0
 
-    pg_host = Variable.get("POSTGRES_HOST", default_var="localhost")
-    pg_port = Variable.get("POSTGRES_PORT", default_var="5432")
-    pg_db = Variable.get("POSTGRES_DB", default_var="ecommerce_llm")
-    pg_user = Variable.get("POSTGRES_USER", default_var="postgres")
-    pg_password = Variable.get("POSTGRES_PASSWORD", default_var="postgres")
+    pg_host = Variable.get("PGVECTOR_HOST", default_var=Variable.get("POSTGRES_HOST", default_var="localhost"))
+    pg_port = Variable.get("PGVECTOR_PORT", default_var=Variable.get("POSTGRES_PORT", default_var="5432"))
+    pg_db = Variable.get("PGVECTOR_DB", default_var=Variable.get("POSTGRES_DB", default_var="ecommerce_llm"))
+    pg_user = Variable.get("PGVECTOR_USER", default_var=Variable.get("POSTGRES_USER", default_var="postgres"))
+    pg_password = Variable.get("PGVECTOR_PASSWORD", default_var=Variable.get("POSTGRES_PASSWORD", default_var="postgres"))
+    pg_schema = Variable.get("PGVECTOR_SCHEMA", default_var="nike_products_66k")
 
     embedding_server = Variable.get("EMBEDDING_SERVER", default_var="ollama")
     embedding_model = Variable.get("EMBEDDING_MODEL", default_var="nomic-embed-text")
@@ -137,8 +141,8 @@ def task_generate_and_store_embeddings(**context):
     conn = psycopg2.connect(host=pg_host, port=pg_port, dbname=pg_db, user=pg_user, password=pg_password)
     cur = conn.cursor()
 
-    insert_sql = """
-        INSERT INTO nike_product_embeddings
+    insert_sql = f"""
+        INSERT INTO {pg_schema}.product_embeddings
             (style_color, country_code, product_name, document_text, embedding, metadata)
         VALUES (%s, %s, %s, %s, %s::vector, %s::jsonb)
     """

@@ -2,7 +2,7 @@
 
 Reads product data from PostgreSQL, generates embeddings via the configured
 inference server (Ollama, vLLM, llama.cpp — set in Airflow Variables),
-and stores vectors in the ChromaDB "nike_products" collection.
+and stores vectors in the ChromaDB "nike_products_66k_products" collection.
 """
 import json
 import logging
@@ -48,7 +48,7 @@ def task_log_wf_start(**context):
 
 @non_fatal_task
 def task_fetch_products_from_postgres(**context):
-    """Fetch distinct products from nike_sizes table for embedding."""
+    """Fetch distinct products from nike_products_66k.sizes table for embedding."""
     import psycopg2
 
     pg_host = Variable.get("POSTGRES_HOST", default_var="localhost")
@@ -56,13 +56,14 @@ def task_fetch_products_from_postgres(**context):
     pg_db = Variable.get("POSTGRES_DB", default_var="ecommerce_llm")
     pg_user = Variable.get("POSTGRES_USER", default_var="postgres")
     pg_password = Variable.get("POSTGRES_PASSWORD", default_var="postgres")
+    pg_schema = Variable.get("POSTGRES_SCHEMA_NIKE_PRODUCTS_66K", default_var="nike_products_66k")
 
     conn = psycopg2.connect(host=pg_host, port=pg_port, dbname=pg_db, user=pg_user, password=pg_password)
     cur = conn.cursor()
-    cur.execute("""
+    cur.execute(f"""
         SELECT DISTINCT style_color, product_name, country_code, country_name,
                         stock_level, price, currency
-        FROM nike_sizes
+        FROM {pg_schema}.sizes
         ORDER BY style_color, country_code
     """)
     rows = cur.fetchall()
@@ -89,7 +90,7 @@ def task_generate_embeddings(**context):
 
     chroma_host = Variable.get("CHROMADB_HOST", default_var="localhost")
     chroma_port = int(Variable.get("CHROMADB_PORT", default_var="8000"))
-    collection_name = Variable.get("NIKE_CHROMADB_COLLECTION", default_var="nike_products")
+    collection_name = Variable.get("NIKE_CHROMADB_COLLECTION", default_var="nike_products_66k_products")
 
     embedding_server = Variable.get("EMBEDDING_SERVER", default_var="ollama")
     embedding_model = Variable.get("EMBEDDING_MODEL", default_var="nomic-embed-text")

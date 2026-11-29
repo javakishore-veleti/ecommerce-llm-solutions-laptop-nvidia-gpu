@@ -52,7 +52,7 @@ def task_create_collection(**context):
 
     chroma_host = Variable.get("CHROMADB_HOST", default_var="localhost")
     chroma_port = int(Variable.get("CHROMADB_PORT", default_var="8000"))
-    collection_name = Variable.get("NIKE_CHROMADB_COLLECTION", default_var="nike_products")
+    collection_name = Variable.get("NIKE_CHROMADB_COLLECTION", default_var="nike_products_66k_products")
 
     client = chromadb.HttpClient(host=chroma_host, port=chroma_port)
 

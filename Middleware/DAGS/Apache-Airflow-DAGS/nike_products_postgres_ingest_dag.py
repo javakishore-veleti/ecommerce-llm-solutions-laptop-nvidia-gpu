@@ -1,7 +1,7 @@
 """DAG #2 — Ingest Nike Products 66K CSV into PostgreSQL.
 
-Parses the downloaded CSV, creates the nike_sizes table,
-and inserts 66,431 rows into the MasterData PostgreSQL DB.
+Parses the downloaded CSV, creates the nike_products_66k.sizes table
+in PostgreSQL, and inserts 66,431 rows.
 """
 import csv
 import logging
@@ -60,8 +60,8 @@ def task_resolve_csv_path(**context):
 
 
 @non_fatal_task
-def task_create_nike_sizes_table(**context):
-    """Create the nike_sizes table in PostgreSQL if it doesn't exist."""
+def task_create_schema_and_table(**context):
+    """Create the nike_products_66k schema and sizes table in PostgreSQL."""
     import psycopg2
 
     pg_host = Variable.get("POSTGRES_HOST", default_var="localhost")
@@ -69,11 +69,13 @@ def task_create_nike_sizes_table(**context):
     pg_db = Variable.get("POSTGRES_DB", default_var="ecommerce_llm")
     pg_user = Variable.get("POSTGRES_USER", default_var="postgres")
     pg_password = Variable.get("POSTGRES_PASSWORD", default_var="postgres")
+    pg_schema = Variable.get("POSTGRES_SCHEMA_NIKE_PRODUCTS_66K", default_var="nike_products_66k")
 
     conn = psycopg2.connect(host=pg_host, port=pg_port, dbname=pg_db, user=pg_user, password=pg_password)
     cur = conn.cursor()
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS nike_sizes (
+    cur.execute(f"CREATE SCHEMA IF NOT EXISTS {pg_schema};")
+    cur.execute(f"""
+        CREATE TABLE IF NOT EXISTS {pg_schema}.sizes (
             id SERIAL PRIMARY KEY,
             style_color VARCHAR(50),
             product_name TEXT,
@@ -88,19 +90,19 @@ def task_create_nike_sizes_table(**context):
             scraped_at TIMESTAMP,
             inserted_at TIMESTAMP DEFAULT NOW()
         );
-        CREATE INDEX IF NOT EXISTS idx_nike_sizes_style_color ON nike_sizes(style_color);
-        CREATE INDEX IF NOT EXISTS idx_nike_sizes_country_code ON nike_sizes(country_code);
-        CREATE INDEX IF NOT EXISTS idx_nike_sizes_gtin ON nike_sizes(gtin);
+        CREATE INDEX IF NOT EXISTS idx_np66k_sizes_style_color ON {pg_schema}.sizes(style_color);
+        CREATE INDEX IF NOT EXISTS idx_np66k_sizes_country_code ON {pg_schema}.sizes(country_code);
+        CREATE INDEX IF NOT EXISTS idx_np66k_sizes_gtin ON {pg_schema}.sizes(gtin);
     """)
     conn.commit()
     cur.close()
     conn.close()
-    logger.info("nike_sizes table created/verified")
+    logger.info("%s.sizes table created/verified", pg_schema)
 
 
 @non_fatal_task
 def task_ingest_csv(**context):
-    """Parse CSV and insert rows into the nike_sizes table."""
+    """Parse CSV and insert rows into the nike_products_66k.sizes table."""
     import psycopg2
 
     csv_path = context["ti"].xcom_pull(task_ids="resolve_csv_path", key="csv_path")
@@ -112,6 +114,7 @@ def task_ingest_csv(**context):
     pg_db = Variable.get("POSTGRES_DB", default_var="ecommerce_llm")
     pg_user = Variable.get("POSTGRES_USER", default_var="postgres")
     pg_password = Variable.get("POSTGRES_PASSWORD", default_var="postgres")
+    pg_schema = Variable.get("POSTGRES_SCHEMA_NIKE_PRODUCTS_66K", default_var="nike_products_66k")
 
     conn = psycopg2.connect(host=pg_host, port=pg_port, dbname=pg_db, user=pg_user, password=pg_password)
     cur = conn.cursor()
@@ -120,8 +123,8 @@ def task_ingest_csv(**context):
     batch_size = 1000
     batch = []
 
-    insert_sql = """
-        INSERT INTO nike_sizes (style_color, product_name, country_code, country_name,
+    insert_sql = f"""
+        INSERT INTO {pg_schema}.sizes (style_color, product_name, country_code, country_name,
                                 gtin, nike_size, stock_level, price, currency, url, scraped_at)
         VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
     """
@@ -155,7 +158,7 @@ def task_ingest_csv(**context):
 
     cur.close()
     conn.close()
-    logger.info("Ingested %d rows into nike_sizes", row_count)
+    logger.info("Ingested %d rows into %s.sizes", row_count, pg_schema)
     context["ti"].xcom_push(key="row_count", value=row_count)
     return row_count
 
@@ -192,8 +195,9 @@ with DAG(
 
     t_log_start = PythonOperator(task_id="log_wf_start", python_callable=task_log_wf_start)
     t_resolve_csv = PythonOperator(task_id="resolve_csv_path", python_callable=task_resolve_csv_path)
-    t_create_table = PythonOperator(task_id="create_nike_sizes_table", python_callable=task_create_nike_sizes_table)
+    t_create_table = PythonOperator(task_id="create_schema_and_table", python_callable=task_create_schema_and_table)
     t_ingest = PythonOperator(task_id="ingest_csv", python_callable=task_ingest_csv)
     t_log_complete = PythonOperator(task_id="log_wf_complete", python_callable=task_log_wf_complete)
 
     wait_for_download >> t_log_start >> t_resolve_csv >> t_create_table >> t_ingest >> t_log_complete
+
