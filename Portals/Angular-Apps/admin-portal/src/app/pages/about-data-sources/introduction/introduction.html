@@ -1,266 +1,224 @@
-<!-- Page Header -->
-<div class="mb-6">
-  <h1 class="text-xl font-bold text-slate-800">About Data Sources — Introduction</h1>
-  <p class="text-sm text-slate-500 mt-1">Understanding LLM data sources for eCommerce on NVIDIA RTX 5070 Ti</p>
-</div>
+<div class="p-6 space-y-8">
 
-<!-- Hardware Info Card -->
-<div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 mb-6">
-  <div class="flex items-start gap-3">
-    <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-      <lucide-icon [img]="CpuIcon" [size]="20" class="text-indigo-600"></lucide-icon>
-    </div>
-    <div>
-      <h3 class="text-sm font-semibold text-indigo-900">Local Hardware — Lenovo Legion Pro 7</h3>
-      <div class="mt-2 flex flex-wrap gap-3">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-lg">
-          <lucide-icon [img]="ZapIcon" [size]="12" class="text-indigo-600"></lucide-icon>
+  <!-- Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="BookOpenIcon" class="text-indigo-400" [size]="26"></lucide-icon>
+      About Data Sources — Introduction
+    </h1>
+    <p class="mt-1 text-slate-400 text-sm">Understanding LLM data sources for eCommerce — local-first, cloud-augmented</p>
+  </div>
+
+  <!-- Hardware Info -->
+  <section>
+    <div class="rounded-2xl border border-indigo-600/40 bg-indigo-900/15 p-5">
+      <h3 class="text-sm font-semibold text-indigo-300 mb-3 flex items-center gap-2">
+        <lucide-icon [img]="CpuIcon" [size]="18" class="text-indigo-400"></lucide-icon>
+        Local Hardware — Lenovo Legion Pro 7
+      </h3>
+      <div class="flex flex-wrap gap-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-900/40 text-indigo-300 text-xs font-medium rounded-lg border border-indigo-700/40">
+          <lucide-icon [img]="ZapIcon" [size]="12" class="text-indigo-400"></lucide-icon>
           NVIDIA RTX 5070 Ti · 12 GB VRAM
         </span>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-lg">
-          <lucide-icon [img]="ServerIcon" [size]="12" class="text-indigo-600"></lucide-icon>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-900/40 text-indigo-300 text-xs font-medium rounded-lg border border-indigo-700/40">
+          <lucide-icon [img]="ServerIcon" [size]="12" class="text-indigo-400"></lucide-icon>
           32 GB RAM
         </span>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-medium rounded-lg">
-          <lucide-icon [img]="CpuIcon" [size]="12" class="text-indigo-600"></lucide-icon>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-900/40 text-indigo-300 text-xs font-medium rounded-lg border border-indigo-700/40">
+          <lucide-icon [img]="CpuIcon" [size]="12" class="text-indigo-400"></lucide-icon>
           Intel Core Ultra 7 255HX
         </span>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<!-- What Can You Run on 12GB VRAM? -->
-<div class="bg-white rounded-2xl border border-slate-200 p-6 mb-6">
-  <div class="flex items-center gap-3 mb-4">
-    <div class="w-9 h-9 bg-purple-50 rounded-xl flex items-center justify-center shrink-0">
-      <lucide-icon [img]="ZapIcon" [size]="18" class="text-purple-600"></lucide-icon>
+  <!-- Strategy Overview -->
+  <section>
+    <div class="rounded-2xl border border-violet-600/40 bg-violet-900/10 p-5">
+      <h3 class="text-base font-semibold text-violet-300 mb-2">Local-First, Cloud-Augmented Strategy</h3>
+      <p class="text-slate-400 text-sm leading-relaxed">
+        All development, fine-tuning, and initial inference happen <span class="text-violet-300 font-medium">on this laptop GPU</span>.
+        Cloud providers (AWS Bedrock, Azure AI, GCP Vertex, HuggingFace, Claude API) are used for
+        production deployment, A/B testing against frontier models, and handling models that exceed 12 GB VRAM.
+        Agents are built with <span class="text-violet-300 font-medium">swappable backends</span> — same code, different LLM provider.
+      </p>
     </div>
-    <h2 class="text-sm font-semibold text-slate-800">What Can You Run on 12 GB VRAM?</h2>
-  </div>
-  <div class="overflow-x-auto">
-    <table class="w-full text-sm">
-      <thead>
-        <tr class="bg-slate-50 border border-slate-100 rounded-xl">
-          <th class="text-left px-4 py-3 text-xs font-semibold text-slate-600 rounded-l-xl">Task</th>
-          <th class="text-left px-4 py-3 text-xs font-semibold text-slate-600">Model Size</th>
-          <th class="text-left px-4 py-3 text-xs font-semibold text-slate-600 rounded-r-xl">Feasibility</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-100">
-        <tr class="hover:bg-slate-50/60 transition">
-          <td class="px-4 py-3 text-slate-700">Inference (full precision)</td>
-          <td class="px-4 py-3 text-slate-600">7B parameters</td>
-          <td class="px-4 py-3">
-            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Comfortable</span>
-          </td>
-        </tr>
-        <tr class="hover:bg-slate-50/60 transition">
-          <td class="px-4 py-3 text-slate-700">Inference (4-bit quantized)</td>
-          <td class="px-4 py-3 text-slate-600">13B parameters</td>
-          <td class="px-4 py-3">
-            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">Comfortable</span>
-          </td>
-        </tr>
-        <tr class="hover:bg-slate-50/60 transition">
-          <td class="px-4 py-3 text-slate-700">Inference (4-bit quantized)</td>
-          <td class="px-4 py-3 text-slate-600">70B parameters</td>
-          <td class="px-4 py-3">
-            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Slow, CPU offloading</span>
-          </td>
-        </tr>
-        <tr class="hover:bg-slate-50/60 transition">
-          <td class="px-4 py-3 text-slate-700">QLoRA Fine-tuning</td>
-          <td class="px-4 py-3 text-slate-600">7B–8B parameters</td>
-          <td class="px-4 py-3">
-            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700">Sweet spot</span>
-          </td>
-        </tr>
-        <tr class="hover:bg-slate-50/60 transition">
-          <td class="px-4 py-3 text-slate-700">QLoRA Fine-tuning</td>
-          <td class="px-4 py-3 text-slate-600">13B parameters</td>
-          <td class="px-4 py-3">
-            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Tight but possible</span>
-          </td>
-        </tr>
-        <tr class="hover:bg-slate-50/60 transition">
-          <td class="px-4 py-3 text-slate-700">Training from scratch</td>
-          <td class="px-4 py-3 text-slate-600">Up to ~200M parameters</td>
-          <td class="px-4 py-3">
-            <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Educational scale</span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
+  </section>
 
-<!-- Three Types of eCommerce Data -->
-<div class="mb-6">
-  <div class="flex items-center gap-3 mb-4">
-    <div class="w-9 h-9 bg-emerald-50 rounded-xl flex items-center justify-center shrink-0">
-      <lucide-icon [img]="DatabaseIcon" [size]="18" class="text-emerald-600"></lucide-icon>
+  <!-- What Can You Run on 12GB VRAM? -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="ZapIcon" class="text-purple-400" [size]="18"></lucide-icon>
+      What Can You Run on 12 GB VRAM?
+    </h2>
+    <div class="rounded-2xl border border-slate-700 overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-800 text-slate-400 text-xs uppercase tracking-wide">
+          <tr>
+            <th class="px-4 py-3 text-left">Task</th>
+            <th class="px-4 py-3 text-left">Model Size</th>
+            <th class="px-4 py-3 text-left">Feasibility</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-700/60">
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 text-slate-200">Inference (full precision)</td>
+            <td class="px-4 py-3 text-slate-300">7B parameters</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Comfortable</span></td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 text-slate-200">Inference (4-bit Q4_K_M)</td>
+            <td class="px-4 py-3 text-slate-300">13B parameters</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Comfortable</span></td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 text-slate-200">Inference (4-bit, CPU offload)</td>
+            <td class="px-4 py-3 text-slate-300">70B parameters</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-amber-900/30 text-amber-400 text-xs px-2 py-0.5 rounded-full border border-amber-700/40">Slow — prefer cloud</span></td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 text-slate-200">QLoRA Fine-tuning</td>
+            <td class="px-4 py-3 text-slate-300">7B–8B parameters</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-indigo-900/30 text-indigo-400 text-xs px-2 py-0.5 rounded-full border border-indigo-700/40">Sweet spot</span></td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 text-slate-200">QLoRA Fine-tuning</td>
+            <td class="px-4 py-3 text-slate-300">13B parameters</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-amber-900/30 text-amber-400 text-xs px-2 py-0.5 rounded-full border border-amber-700/40">Tight but possible</span></td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 text-slate-200">Training from scratch</td>
+            <td class="px-4 py-3 text-slate-300">Up to ~200M parameters</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-slate-700/30 text-slate-400 text-xs px-2 py-0.5 rounded-full border border-slate-600/40">Educational scale</span></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <h2 class="text-sm font-semibold text-slate-800">Three Types of eCommerce Data for LLMs</h2>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  </section>
 
-    <!-- Product Data -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-5">
-      <div class="flex items-center gap-2.5 mb-3">
-        <div class="w-8 h-8 bg-indigo-50 rounded-lg flex items-center justify-center shrink-0">
-          <lucide-icon [img]="DatabaseIcon" [size]="16" class="text-indigo-600"></lucide-icon>
+  <!-- Three Types of eCommerce Data -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="DatabaseIcon" class="text-emerald-400" [size]="18"></lucide-icon>
+      Three Types of eCommerce Data for LLMs
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="rounded-2xl border border-indigo-700/40 bg-indigo-900/15 p-5">
+        <div class="flex items-center gap-2 mb-3">
+          <lucide-icon [img]="DatabaseIcon" [size]="16" class="text-indigo-400"></lucide-icon>
+          <span class="text-sm font-semibold text-indigo-300">Product Data</span>
         </div>
+        <ul class="space-y-1.5">
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>Titles &amp; descriptions</li>
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>Categories &amp; attributes</li>
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>Brand &amp; pricing</li>
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0"></span>SEO tags</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-emerald-700/40 bg-emerald-900/15 p-5">
+        <div class="flex items-center gap-2 mb-3">
+          <lucide-icon [img]="BrainIcon" [size]="16" class="text-emerald-400"></lucide-icon>
+          <span class="text-sm font-semibold text-emerald-300">Customer Interaction Data</span>
+        </div>
+        <ul class="space-y-1.5">
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>Support tickets</li>
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>Reviews (English only)</li>
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>Search queries</li>
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>FAQ &amp; return reasons</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-amber-700/40 bg-amber-900/15 p-5">
+        <div class="flex items-center gap-2 mb-3">
+          <lucide-icon [img]="BookOpenIcon" [size]="16" class="text-amber-400"></lucide-icon>
+          <span class="text-sm font-semibold text-amber-300">Business Knowledge Data</span>
+        </div>
+        <ul class="space-y-1.5">
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Return &amp; refund policies</li>
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Shipping policies</li>
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Size guides &amp; brand voice</li>
+          <li class="flex items-center gap-2 text-xs text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>Promotional rules</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="ServerIcon" class="text-sky-400" [size]="18"></lucide-icon>
+      Tech Stack
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 px-4 py-3">
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Base Models</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2 py-0.5 bg-indigo-900/40 text-indigo-300 text-xs rounded-md font-medium border border-indigo-700/40">Mistral 7B</span>
+          <span class="px-2 py-0.5 bg-indigo-900/40 text-indigo-300 text-xs rounded-md font-medium border border-indigo-700/40">DeepSeek 7B</span>
+          <span class="px-2 py-0.5 bg-indigo-900/40 text-indigo-300 text-xs rounded-md font-medium border border-indigo-700/40">Llama 3.1 8B</span>
+          <span class="px-2 py-0.5 bg-indigo-900/40 text-indigo-300 text-xs rounded-md font-medium border border-indigo-700/40">Phi-3</span>
+          <span class="px-2 py-0.5 bg-indigo-900/40 text-indigo-300 text-xs rounded-md font-medium border border-indigo-700/40">Gemma 2</span>
+          <span class="px-2 py-0.5 bg-indigo-900/40 text-indigo-300 text-xs rounded-md font-medium border border-indigo-700/40">Qwen 2.5</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 px-4 py-3">
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Fine-Tuning</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2 py-0.5 bg-purple-900/40 text-purple-300 text-xs rounded-md font-medium border border-purple-700/40">Unsloth + QLoRA</span>
+          <span class="px-2 py-0.5 bg-purple-900/40 text-purple-300 text-xs rounded-md font-medium border border-purple-700/40">PEFT</span>
+          <span class="px-2 py-0.5 bg-purple-900/40 text-purple-300 text-xs rounded-md font-medium border border-purple-700/40">AWS SageMaker</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 px-4 py-3">
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Local Inference</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2 py-0.5 bg-emerald-900/40 text-emerald-300 text-xs rounded-md font-medium border border-emerald-700/40">Ollama</span>
+          <span class="px-2 py-0.5 bg-emerald-900/40 text-emerald-300 text-xs rounded-md font-medium border border-emerald-700/40">vLLM</span>
+          <span class="px-2 py-0.5 bg-emerald-900/40 text-emerald-300 text-xs rounded-md font-medium border border-emerald-700/40">llama.cpp</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 px-4 py-3">
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Cloud Inference</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2 py-0.5 bg-sky-900/40 text-sky-300 text-xs rounded-md font-medium border border-sky-700/40">AWS Bedrock</span>
+          <span class="px-2 py-0.5 bg-sky-900/40 text-sky-300 text-xs rounded-md font-medium border border-sky-700/40">Azure AI</span>
+          <span class="px-2 py-0.5 bg-sky-900/40 text-sky-300 text-xs rounded-md font-medium border border-sky-700/40">GCP Vertex</span>
+          <span class="px-2 py-0.5 bg-sky-900/40 text-sky-300 text-xs rounded-md font-medium border border-sky-700/40">Claude API</span>
+          <span class="px-2 py-0.5 bg-sky-900/40 text-sky-300 text-xs rounded-md font-medium border border-sky-700/40">HuggingFace</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 px-4 py-3">
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Vector DB / RAG</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2 py-0.5 bg-blue-900/40 text-blue-300 text-xs rounded-md font-medium border border-blue-700/40">ChromaDB</span>
+          <span class="px-2 py-0.5 bg-blue-900/40 text-blue-300 text-xs rounded-md font-medium border border-blue-700/40">Qdrant</span>
+          <span class="px-2 py-0.5 bg-blue-900/40 text-blue-300 text-xs rounded-md font-medium border border-blue-700/40">Neo4j (GraphRAG)</span>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 px-4 py-3">
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Agent Frameworks</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2 py-0.5 bg-amber-900/40 text-amber-300 text-xs rounded-md font-medium border border-amber-700/40">LangChain / LangGraph</span>
+          <span class="px-2 py-0.5 bg-amber-900/40 text-amber-300 text-xs rounded-md font-medium border border-amber-700/40">AWS Strands</span>
+          <span class="px-2 py-0.5 bg-amber-900/40 text-amber-300 text-xs rounded-md font-medium border border-amber-700/40">Claude SDK</span>
+          <span class="px-2 py-0.5 bg-amber-900/40 text-amber-300 text-xs rounded-md font-medium border border-amber-700/40">Gemini ADK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Golden Rule -->
+  <section>
+    <div class="rounded-2xl border border-amber-600/40 bg-amber-900/10 p-5">
+      <div class="flex items-start gap-3">
+        <lucide-icon [img]="BookOpenIcon" [size]="20" class="text-amber-400 mt-0.5 shrink-0"></lucide-icon>
         <div>
-          <p class="text-sm font-semibold text-slate-800">Product Data</p>
-          <p class="text-xs text-indigo-600 font-medium">Foundation</p>
+          <p class="text-xs font-semibold text-amber-400 uppercase tracking-wide mb-1">Golden Rule of Training Data</p>
+          <p class="text-sm font-semibold text-amber-200">"1,000 excellent examples will outperform 50,000 noisy ones"</p>
+          <p class="text-xs text-slate-400 mt-1">Data quality is the single biggest lever on fine-tuned model performance. Curate ruthlessly before you train. Filter to English for all multilingual datasets unless specifically building multilingual support.</p>
         </div>
       </div>
-      <ul class="space-y-1.5">
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>Titles &amp; descriptions
-        </li>
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>Categories &amp; attributes
-        </li>
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>Brand &amp; pricing
-        </li>
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>SEO tags
-        </li>
-      </ul>
     </div>
+  </section>
 
-    <!-- Customer Interaction Data -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-5">
-      <div class="flex items-center gap-2.5 mb-3">
-        <div class="w-8 h-8 bg-emerald-50 rounded-lg flex items-center justify-center shrink-0">
-          <lucide-icon [img]="BrainIcon" [size]="16" class="text-emerald-600"></lucide-icon>
-        </div>
-        <div>
-          <p class="text-sm font-semibold text-slate-800">Customer Interaction Data</p>
-          <p class="text-xs text-emerald-600 font-medium">Behavioral signals</p>
-        </div>
-      </div>
-      <ul class="space-y-1.5">
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>Support tickets
-        </li>
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>Reviews
-        </li>
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>Search queries
-        </li>
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>FAQ &amp; return reasons
-        </li>
-      </ul>
-    </div>
-
-    <!-- Business Knowledge Data -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-5">
-      <div class="flex items-center gap-2.5 mb-3">
-        <div class="w-8 h-8 bg-amber-50 rounded-lg flex items-center justify-center shrink-0">
-          <lucide-icon [img]="BookOpenIcon" [size]="16" class="text-amber-600"></lucide-icon>
-        </div>
-        <div>
-          <p class="text-sm font-semibold text-slate-800">Business Knowledge Data</p>
-          <p class="text-xs text-amber-600 font-medium">Policies &amp; rules</p>
-        </div>
-      </div>
-      <ul class="space-y-1.5">
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>Return &amp; refund policies
-        </li>
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>Shipping policies
-        </li>
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>Size guides &amp; brand voice
-        </li>
-        <li class="flex items-center gap-2 text-xs text-slate-600">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>Promotional rules
-        </li>
-      </ul>
-    </div>
-
-  </div>
-</div>
-
-<!-- Tech Stack -->
-<div class="bg-white rounded-2xl border border-slate-200 p-6 mb-6">
-  <div class="flex items-center gap-3 mb-4">
-    <div class="w-9 h-9 bg-blue-50 rounded-xl flex items-center justify-center shrink-0">
-      <lucide-icon [img]="ServerIcon" [size]="18" class="text-blue-600"></lucide-icon>
-    </div>
-    <h2 class="text-sm font-semibold text-slate-800">Tech Stack</h2>
-  </div>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-
-    <div class="bg-slate-50 rounded-xl px-4 py-3 border border-slate-100">
-      <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Base Models</p>
-      <div class="flex flex-wrap gap-1.5">
-        <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 text-xs rounded-md font-medium">Llama 3.1 8B</span>
-        <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 text-xs rounded-md font-medium">Mistral 7B</span>
-        <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 text-xs rounded-md font-medium">Qwen 2.5 7B</span>
-      </div>
-    </div>
-
-    <div class="bg-slate-50 rounded-xl px-4 py-3 border border-slate-100">
-      <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Fine-tuning</p>
-      <div class="flex flex-wrap gap-1.5">
-        <span class="px-2 py-0.5 bg-purple-100 text-purple-700 text-xs rounded-md font-medium">Unsloth</span>
-        <span class="px-2 py-0.5 bg-purple-100 text-purple-700 text-xs rounded-md font-medium">QLoRA</span>
-        <span class="px-2 py-0.5 bg-purple-100 text-purple-700 text-xs rounded-md font-medium">PEFT</span>
-      </div>
-    </div>
-
-    <div class="bg-slate-50 rounded-xl px-4 py-3 border border-slate-100">
-      <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Local Inference</p>
-      <div class="flex flex-wrap gap-1.5">
-        <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs rounded-md font-medium">Ollama</span>
-        <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs rounded-md font-medium">llama.cpp</span>
-      </div>
-    </div>
-
-    <div class="bg-slate-50 rounded-xl px-4 py-3 border border-slate-100">
-      <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Vector DB</p>
-      <div class="flex flex-wrap gap-1.5">
-        <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-md font-medium">ChromaDB</span>
-        <span class="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-md font-medium">Qdrant</span>
-      </div>
-    </div>
-
-    <div class="bg-slate-50 rounded-xl px-4 py-3 border border-slate-100">
-      <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Agent Framework</p>
-      <div class="flex flex-wrap gap-1.5">
-        <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs rounded-md font-medium">LangChain</span>
-        <span class="px-2 py-0.5 bg-amber-100 text-amber-700 text-xs rounded-md font-medium">CrewAI</span>
-      </div>
-    </div>
-
-    <div class="bg-slate-50 rounded-xl px-4 py-3 border border-slate-100">
-      <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1.5">API Serving</p>
-      <div class="flex flex-wrap gap-1.5">
-        <span class="px-2 py-0.5 bg-rose-100 text-rose-700 text-xs rounded-md font-medium">FastAPI</span>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- Golden Rule Callout -->
-<div class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
-  <div class="flex items-start gap-3">
-    <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-      <lucide-icon [img]="BookOpenIcon" [size]="20" class="text-amber-600"></lucide-icon>
-    </div>
-    <div>
-      <p class="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-1">Golden Rule of Training Data</p>
-      <p class="text-sm font-semibold text-amber-900">"1,000 excellent examples will outperform 50,000 noisy ones"</p>
-      <p class="text-xs text-amber-700 mt-1">Data quality is the single biggest lever on fine-tuned model performance. Curate ruthlessly before you train.</p>
-    </div>
-  </div>
 </div>
