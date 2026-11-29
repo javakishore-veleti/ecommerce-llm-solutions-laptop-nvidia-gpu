@@ -1,43 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "Bash(git *)",
-      "Bash(GIT_*)",
-      "Bash(cd *)",
-      "Bash(ls *)",
-      "Bash(cat *)",
-      "Bash(find *)",
-      "Bash(mkdir *)",
-      "Bash(rm *)",
-      "Bash(mv *)",
-      "Bash(cp *)",
-      "Bash(npx *)",
-      "Bash(npm *)",
-      "Bash(node *)",
-      "Bash(ng *)",
-      "Bash(curl *)",
-      "Bash(docker *)",
-      "Bash(python *)",
-      "Bash(uv *)",
-      "Bash(pip *)",
-      "Bash(bash *)",
-      "Bash(sleep *)",
-      "Bash(start *)",
-      "Bash(netstat *)",
-      "Bash(taskkill *)",
-      "Bash(which *)",
-      "Bash(wc *)",
-      "Bash(head *)",
-      "Bash(tail *)",
-      "Bash(grep *)",
-      "Bash(sed *)",
-      "Bash(echo *)",
-      "Bash(for *)",
-      "Bash(powershell *)",
-      "Bash(nvidia-smi*)",
-      "Bash(gh *)",
-      "Bash(sqlite3 *)",
-      "WebFetch(domain:productcognizant.com)"
+      "Bash(*)"
     ]
   }
 }
