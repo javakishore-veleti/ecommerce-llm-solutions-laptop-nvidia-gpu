@@ -1,0 +1,260 @@
+<div class="p-6 space-y-8">
+
+  <!-- Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Cpu" class="text-violet-400" [size]="26"></lucide-icon>
+      LLM Inference
+    </h1>
+    <p class="mt-1 text-slate-400 text-sm">Running fine-tuned models locally via Ollama on RTX 5070 Ti</p>
+  </div>
+
+  <!-- Inference Pipeline -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Play" class="text-violet-400" [size]="18"></lucide-icon>
+      Inference Pipeline
+    </h2>
+    <div class="flex flex-col sm:flex-row items-stretch gap-3">
+
+      <!-- Step 1 -->
+      <div class="flex-1 rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold text-white">1</span>
+          <span class="font-semibold text-slate-100 text-sm">Fine-tuned Model</span>
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">LoRA adapter merged into base model weights after training is complete.</p>
+      </div>
+
+      <!-- Arrow -->
+      <div class="flex items-center justify-center text-slate-500">
+        <lucide-icon [img]="ArrowRight" [size]="20" class="rotate-90 sm:rotate-0"></lucide-icon>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="flex-1 rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white">2</span>
+          <span class="font-semibold text-slate-100 text-sm">Export to GGUF</span>
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">Convert to GGUF format using <code class="bg-slate-700 px-1 rounded text-violet-300">llama.cpp</code> with Q4_K_M quantization for optimal GPU fit.</p>
+      </div>
+
+      <!-- Arrow -->
+      <div class="flex items-center justify-center text-slate-500">
+        <lucide-icon [img]="ArrowRight" [size]="20" class="rotate-90 sm:rotate-0"></lucide-icon>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="flex-1 rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-7 h-7 rounded-full bg-sky-600 flex items-center justify-center text-xs font-bold text-white">3</span>
+          <span class="font-semibold text-slate-100 text-sm">Serve via Ollama</span>
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">Load the GGUF model into Ollama and expose a local REST endpoint for downstream services.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GGUF Quantization Options -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Server" class="text-indigo-400" [size]="18"></lucide-icon>
+      GGUF Quantization Options
+    </h2>
+    <div class="rounded-2xl border border-slate-700 overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-800 text-slate-400 text-xs uppercase tracking-wide">
+          <tr>
+            <th class="px-4 py-3 text-left">Format</th>
+            <th class="px-4 py-3 text-left">Bits</th>
+            <th class="px-4 py-3 text-left">Size (7B)</th>
+            <th class="px-4 py-3 text-left">Quality</th>
+            <th class="px-4 py-3 text-left">Notes</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-700/60">
+          <tr class="bg-violet-900/20">
+            <td class="px-4 py-3 font-mono font-semibold text-violet-300">Q4_K_M</td>
+            <td class="px-4 py-3 text-slate-300">4-bit</td>
+            <td class="px-4 py-3 text-slate-300">~4.5 GB</td>
+            <td class="px-4 py-3 text-slate-300">Best balance of speed and quality</td>
+            <td class="px-4 py-3">
+              <span class="inline-flex items-center gap-1 bg-violet-600/30 text-violet-300 text-xs px-2 py-0.5 rounded-full border border-violet-500/40">
+                Recommended
+              </span>
+            </td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-mono font-semibold text-indigo-300">Q5_K_M</td>
+            <td class="px-4 py-3 text-slate-300">5-bit</td>
+            <td class="px-4 py-3 text-slate-300">~5.5 GB</td>
+            <td class="px-4 py-3 text-slate-300">Slightly better quality</td>
+            <td class="px-4 py-3 text-slate-400 text-xs">Good for 12 GB VRAM</td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-mono font-semibold text-sky-300">Q8_0</td>
+            <td class="px-4 py-3 text-slate-300">8-bit</td>
+            <td class="px-4 py-3 text-slate-300">~7.5 GB</td>
+            <td class="px-4 py-3 text-slate-300">Near full quality</td>
+            <td class="px-4 py-3 text-slate-400 text-xs">Fits but tight</td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-mono font-semibold text-slate-400">F16</td>
+            <td class="px-4 py-3 text-slate-300">16-bit</td>
+            <td class="px-4 py-3 text-slate-300">~14 GB</td>
+            <td class="px-4 py-3 text-slate-300">Full quality</td>
+            <td class="px-4 py-3">
+              <span class="inline-flex items-center gap-1 bg-red-900/30 text-red-400 text-xs px-2 py-0.5 rounded-full border border-red-700/40">
+                Won't fit 12 GB
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Inference Performance -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Gauge" class="text-sky-400" [size]="18"></lucide-icon>
+      Inference Performance on RTX 5070 Ti
+    </h2>
+    <div class="rounded-2xl border border-slate-700 overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-800 text-slate-400 text-xs uppercase tracking-wide">
+          <tr>
+            <th class="px-4 py-3 text-left">Model</th>
+            <th class="px-4 py-3 text-left">Speed</th>
+            <th class="px-4 py-3 text-left">Rating</th>
+            <th class="px-4 py-3 text-left">Use Case</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-700/60">
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">7B Q4</td>
+            <td class="px-4 py-3 text-emerald-400 font-mono">~30–50 tokens/sec</td>
+            <td class="px-4 py-3">
+              <span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Comfortable</span>
+            </td>
+            <td class="px-4 py-3 text-slate-400 text-xs">Real-time chat</td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">13B Q4</td>
+            <td class="px-4 py-3 text-sky-400 font-mono">~15–25 tokens/sec</td>
+            <td class="px-4 py-3">
+              <span class="inline-flex items-center bg-sky-900/30 text-sky-400 text-xs px-2 py-0.5 rounded-full border border-sky-700/40">Good</span>
+            </td>
+            <td class="px-4 py-3 text-slate-400 text-xs">Acceptable latency</td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">70B Q4</td>
+            <td class="px-4 py-3 text-amber-400 font-mono">~3–5 tokens/sec</td>
+            <td class="px-4 py-3">
+              <span class="inline-flex items-center bg-amber-900/30 text-amber-400 text-xs px-2 py-0.5 rounded-full border border-amber-700/40">Slow (CPU offload)</span>
+            </td>
+            <td class="px-4 py-3 text-slate-400 text-xs">Batch only</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Ollama Workflow -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="Terminal" class="text-emerald-400" [size]="18"></lucide-icon>
+      Ollama Workflow
+    </h2>
+    <div class="space-y-3">
+
+      <!-- Step 1 -->
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
+        <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-emerald-700 flex items-center justify-center text-xs font-bold text-white">1</span>
+        <div>
+          <p class="text-slate-200 text-sm font-medium mb-1">Create a Modelfile</p>
+          <pre class="bg-slate-900 rounded-lg px-4 py-3 text-xs text-emerald-300 leading-relaxed overflow-x-auto">FROM ./ecommerce-assistant-q4_k_m.gguf
+PARAMETER temperature 0.3
+SYSTEM """
+You are an ecommerce assistant. Help users find products,
+answer order questions, and provide support.
+"""</pre>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
+        <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-emerald-700 flex items-center justify-center text-xs font-bold text-white">2</span>
+        <div>
+          <p class="text-slate-200 text-sm font-medium mb-1">Register the model with Ollama</p>
+          <pre class="bg-slate-900 rounded-lg px-4 py-3 text-xs text-emerald-300 leading-relaxed overflow-x-auto">ollama create ecommerce-assistant -f Modelfile</pre>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
+        <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-emerald-700 flex items-center justify-center text-xs font-bold text-white">3</span>
+        <div>
+          <p class="text-slate-200 text-sm font-medium mb-1">Run interactively</p>
+          <pre class="bg-slate-900 rounded-lg px-4 py-3 text-xs text-emerald-300 leading-relaxed overflow-x-auto">ollama run ecommerce-assistant</pre>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
+        <span class="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-emerald-700 flex items-center justify-center text-xs font-bold text-white">4</span>
+        <div>
+          <p class="text-slate-200 text-sm font-medium mb-1">Integrate with FastAPI via LangChain</p>
+          <pre class="bg-slate-900 rounded-lg px-4 py-3 text-xs text-emerald-300 leading-relaxed overflow-x-auto">from langchain_community.llms import Ollama
+
+llm = Ollama(model="ecommerce-assistant", base_url="http://localhost:11434")
+response = llm.invoke("What are your return policies?")</pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- What NOT to Use LLM Inference For -->
+  <section>
+    <div class="rounded-2xl border border-amber-600/40 bg-amber-900/10 p-5">
+      <h2 class="text-base font-semibold text-amber-300 mb-3 flex items-center gap-2">
+        <span class="text-amber-400 text-lg leading-none">&#9888;</span>
+        What NOT to Use LLM Inference For
+      </h2>
+      <ul class="space-y-2.5">
+        <li class="flex items-start gap-3">
+          <span class="mt-0.5 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <div>
+            <span class="text-slate-200 text-sm font-medium">Payment processing</span>
+            <span class="text-slate-400 text-xs ml-2">— use rule-based systems instead.</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-0.5 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <div>
+            <span class="text-slate-200 text-sm font-medium">Real-time personalization at &lt;50 ms</span>
+            <span class="text-slate-400 text-xs ml-2">— LLM latency is too high for sub-50 ms requirements.</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-0.5 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <div>
+            <span class="text-slate-200 text-sm font-medium">Fraud detection</span>
+            <span class="text-slate-400 text-xs ml-2">— use dedicated anomaly detection ML models instead.</span>
+          </div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-0.5 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <div>
+            <span class="text-slate-200 text-sm font-medium">Demand forecasting</span>
+            <span class="text-slate-400 text-xs ml-2">— use Prophet or ARIMA for time-series forecasting.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</div>
