@@ -87,7 +87,7 @@ export class NikeLlmInferencesComponent {
       description: 'Ask "What is the cheapest country to buy style IB1873-001?" — LLM converts currencies, compares prices, and returns a ranked answer.',
     },
     {
-      title: 'Stock Level Prediction Narrative',
+      title: 'Inventory Level Narrative',
       icon: this.BarChart3,
       description: 'Generate natural language reports: "60% of sizes in Australia are HIGH stock, while Singapore has 35% OOS — consider restocking SG."',
     },
@@ -165,7 +165,7 @@ export class NikeLlmInferencesComponent {
       quantization: 'GGUF Q4_K_M (~2.4 GB)',
       vramUsage: '~3.5 GB',
       color: 'purple',
-      useCases: ['Fast size lookups', 'Simple stock checks', 'Edge/low-latency queries'],
+      useCases: ['Fast size lookups', 'Simple inventory checks', 'Edge/low-latency queries'],
       approach: 'Smallest model — leaves VRAM headroom for large ChromaDB indices. Use for simple, fast queries: "Is style X available in size 10 in US?" Ideal for high-throughput, low-complexity inference where speed matters over depth.',
     },
     {
