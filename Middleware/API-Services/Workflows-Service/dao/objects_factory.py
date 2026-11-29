@@ -2,6 +2,8 @@ from dao.workflow.interface import WorkflowDao
 from dao.workflow.impl import WorkflowDaoImpl
 from dao.wf_exec_log.interface import WfExecLogDao
 from dao.wf_exec_log.impl import WfExecLogDaoImpl
+from dao.airflow_sync.interface import AirflowSyncDao
+from dao.airflow_sync.impl import AirflowSyncDaoImpl
 
 
 class DaoObjectsFactory:
@@ -18,6 +20,7 @@ class DaoObjectsFactory:
         self._registry = {
             WorkflowDao: WorkflowDaoImpl(),
             WfExecLogDao: WfExecLogDaoImpl(),
+            AirflowSyncDao: AirflowSyncDaoImpl(),
         }
 
     def lookup(self, interface_cls):

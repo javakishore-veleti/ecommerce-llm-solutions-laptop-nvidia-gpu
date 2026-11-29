@@ -2,6 +2,8 @@ from facades.workflow.interface import WorkflowFacade
 from facades.workflow.impl import WorkflowFacadeImpl
 from facades.wf_exec_log.interface import WfExecLogFacade
 from facades.wf_exec_log.impl import WfExecLogFacadeImpl
+from facades.airflow_sync.interface import AirflowSyncFacade
+from facades.airflow_sync.impl import AirflowSyncFacadeImpl
 
 
 class FacadeObjectsFactory:
@@ -18,6 +20,7 @@ class FacadeObjectsFactory:
         self._registry = {
             WorkflowFacade: WorkflowFacadeImpl(),
             WfExecLogFacade: WfExecLogFacadeImpl(),
+            AirflowSyncFacade: AirflowSyncFacadeImpl(),
         }
 
     def lookup(self, interface_cls):

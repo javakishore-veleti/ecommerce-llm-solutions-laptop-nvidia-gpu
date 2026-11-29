@@ -6,10 +6,11 @@ from datetime import datetime
 from typing import Optional, Dict, Any
 
 import requests
+from airflow.models import Variable
 
 logger = logging.getLogger(__name__)
 
-WORKFLOWS_SERVICE_URL = os.getenv("WORKFLOWS_SERVICE_URL", "http://localhost:8002")
+WORKFLOWS_SERVICE_URL = Variable.get("WORKFLOWS_SERVICE_URL", default_var=os.getenv("WORKFLOWS_SERVICE_URL", "http://host.docker.internal:8004"))
 
 
 def log_wf_start(
