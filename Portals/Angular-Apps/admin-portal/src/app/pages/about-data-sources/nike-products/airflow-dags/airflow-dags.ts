@@ -39,12 +39,33 @@ export class NikeAirflowDagsComponent {
   readonly Layers = Layers;
   readonly Cpu = Cpu;
 
-  dagPipeline = [
+  sharedPipeline = [
     { label: '#1 Download', color: 'amber' },
     { label: '#2 PostgreSQL Ingest', color: 'blue' },
-    { label: '#3 ChromaDB Collection', color: 'teal' },
-    { label: '#4 ChromaDB Embeddings', color: 'emerald' },
-    { label: '#5 PgVector Embeddings', color: 'purple' },
+  ];
+
+  vectorStorePaths = [
+    {
+      name: 'ChromaDB (local)',
+      dags: [
+        { label: '#3 Create Collection', color: 'teal' },
+        { label: '#4 Generate Embeddings', color: 'emerald' },
+      ],
+    },
+    {
+      name: 'PgVector (PostgreSQL)',
+      dags: [
+        { label: '#5 Generate Embeddings', color: 'purple' },
+      ],
+    },
+  ];
+
+  futureVectorStores = [
+    'OpenSearch / AWS OpenSearch Serverless',
+    'AWS Bedrock Knowledge Bases',
+    'MongoDB Atlas Vector Search',
+    'Pinecone',
+    'Weaviate',
   ];
 
   nikeDags: NikeDag[] = [
@@ -75,7 +96,7 @@ export class NikeAirflowDagsComponent {
       name: '#3 — Create ChromaDB Collection',
       dagId: 'nike_chromadb_collection_dag',
       description: 'Creates (or verifies) the ChromaDB collection "nike_products" with the required metadata schema — fields for style_color, product_name, country, price, currency, and stock_level. Does not generate embeddings; only sets up the collection so that DAG #4 can write vectors into it. Idempotent: skips creation if the collection already exists.',
-      trigger: 'Triggered after DAG #2 (nike_sizes_postgres_ingest_dag) succeeds via sensor',
+      trigger: 'Triggered after DAG #2 succeeds (parallel path A — runs alongside DAG #5)',
       inputs: 'ChromaDB host/port from .env, collection name, metadata field definitions',
       outputs: 'ChromaDB collection "nike_products" (empty, schema-ready)',
       tags: ['nike', 'chromadb', 'schema', 'vector-store'],
@@ -96,8 +117,8 @@ export class NikeAirflowDagsComponent {
       seq: 5,
       name: '#5 — Generate PgVector Embeddings',
       dagId: 'nike_pgvector_embeddings_dag',
-      description: 'Generates the same embeddings as DAG #4 but stores them in PgVector extension within PostgreSQL. Creates the nike_product_embeddings table with vector column if it does not exist. Supports local, AWS RDS, Azure Database for PostgreSQL, or GCP Cloud SQL — configured via .env connection string.',
-      trigger: 'Triggered after DAG #2 (nike_sizes_postgres_ingest_dag) succeeds (runs in parallel with DAGs #3–#4)',
+      description: 'An alternative vector store path to ChromaDB. Generates the same embeddings but stores them in PgVector extension within PostgreSQL. Creates the nike_product_embeddings table with vector column if it does not exist. Supports local, AWS RDS, Azure Database for PostgreSQL, or GCP Cloud SQL — configured via .env connection string.',
+      trigger: 'Triggered after DAG #2 succeeds (parallel path B — runs alongside DAGs #3–#4)',
       inputs: 'nike_sizes + nike_products tables from PostgreSQL',
       outputs: 'nike_product_embeddings table with vector column in PostgreSQL (PgVector)',
       tags: ['nike', 'pgvector', 'embeddings', 'postgresql', 'cloud-compatible'],

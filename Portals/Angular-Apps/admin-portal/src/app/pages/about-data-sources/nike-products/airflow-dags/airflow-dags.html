@@ -15,30 +15,58 @@
       <lucide-icon [img]="ArrowRight" class="text-indigo-600" [size]="18"></lucide-icon>
       <h2 class="text-base font-semibold text-slate-800">Pipeline Sequence</h2>
     </div>
-    <div class="p-6">
-      <p class="text-sm text-slate-500 mb-4">#1 Download → #2 PostgreSQL Ingest → #3 Create ChromaDB Collection → #4 Generate ChromaDB Embeddings. #5 PgVector Embeddings runs in parallel with #3–#4 after #2.</p>
+    <div class="p-6 space-y-4">
+      <p class="text-sm text-slate-500">#1 Download → #2 PostgreSQL Ingest → then parallel vector store paths. ChromaDB and PgVector are independent vector store flavors that run simultaneously. More vector stores (OpenSearch, AWS Bedrock, MongoDB, etc.) can be added as additional parallel paths.</p>
+
+      <!-- Shared pipeline -->
       <div class="flex flex-wrap items-center gap-2">
-        @for (dag of dagPipeline; track dag.label; let last = $last) {
+        @for (dag of sharedPipeline; track dag.label; let last = $last) {
           <div class="rounded-lg px-3 py-2 text-xs font-medium border" [ngClass]="{
             'bg-amber-50 border-amber-200 text-amber-700': dag.color === 'amber',
-            'bg-blue-50 border-blue-200 text-blue-700': dag.color === 'blue',
-            'bg-teal-50 border-teal-200 text-teal-700': dag.color === 'teal',
-            'bg-emerald-50 border-emerald-200 text-emerald-700': dag.color === 'emerald',
-            'bg-purple-50 border-purple-200 text-purple-700': dag.color === 'purple'
+            'bg-blue-50 border-blue-200 text-blue-700': dag.color === 'blue'
           }">
             {{ dag.label }}
           </div>
           @if (!last) {
-            @if (dag.color === 'blue') {
-              <div class="flex flex-col items-center gap-0.5">
-                <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
-                <span class="text-[9px] text-slate-400">parallel</span>
-              </div>
-            } @else {
-              <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
-            }
+            <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
           }
         }
+        <div class="flex flex-col items-center gap-0.5 mx-1">
+          <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
+          <span class="text-[9px] text-slate-400">parallel</span>
+        </div>
+      </div>
+
+      <!-- Parallel vector store paths -->
+      <div class="ml-4 border-l-2 border-slate-200 pl-4 space-y-3">
+        @for (path of vectorStorePaths; track path.name) {
+          <div>
+            <p class="text-xs font-semibold text-slate-500 mb-1.5">{{ path.name }}</p>
+            <div class="flex flex-wrap items-center gap-2">
+              @for (dag of path.dags; track dag.label; let last = $last) {
+                <div class="rounded-lg px-3 py-2 text-xs font-medium border" [ngClass]="{
+                  'bg-teal-50 border-teal-200 text-teal-700': dag.color === 'teal',
+                  'bg-emerald-50 border-emerald-200 text-emerald-700': dag.color === 'emerald',
+                  'bg-purple-50 border-purple-200 text-purple-700': dag.color === 'purple'
+                }">
+                  {{ dag.label }}
+                </div>
+                @if (!last) {
+                  <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
+                }
+              }
+            </div>
+          </div>
+        }
+        <!-- Future paths -->
+        <div>
+          <p class="text-xs font-semibold text-slate-400 mb-1.5">Future vector stores (planned)</p>
+          <div class="flex flex-wrap gap-2">
+            @for (vs of futureVectorStores; track vs) {
+              <span class="rounded-lg px-3 py-2 text-xs font-medium border border-dashed border-slate-300 text-slate-400 bg-slate-50">{{ vs }}</span>
+            }
+          </div>
+        </div>
       </div>
     </div>
   </div>
