@@ -58,6 +58,52 @@
         <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3.5">
           <p class="text-indigo-700 text-sm"><span class="font-semibold">Best for:</span> Quick experimentation, prototyping enrichment pipelines, testing LLM prompts on real product data.</p>
         </div>
+
+        <!-- HuggingFace Dataset Files -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3 mt-3">
+          <p class="text-xs font-semibold text-slate-600 uppercase tracking-wide">HuggingFace Dataset Files (snapshot 2026-11-13)</p>
+          <table class="w-full text-xs text-slate-600">
+            <thead>
+              <tr class="border-b border-slate-200">
+                <th class="text-left py-1.5 font-semibold text-slate-500">File</th>
+                <th class="text-left py-1.5 font-semibold text-slate-500">Format</th>
+                <th class="text-right py-1.5 font-semibold text-slate-500">Rows</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-slate-100">
+                <td class="py-1.5 font-mono text-[11px]">nike_sample_2026-11-13.csv</td>
+                <td class="py-1.5">CSV (UTF-8, header; lists separated by |)</td>
+                <td class="py-1.5 text-right font-medium">7,455</td>
+              </tr>
+              <tr class="border-b border-slate-100">
+                <td class="py-1.5 font-mono text-[11px]">nike_sample_2026-11-13.parquet</td>
+                <td class="py-1.5">Parquet (zstd)</td>
+                <td class="py-1.5 text-right font-medium">7,455</td>
+              </tr>
+              <tr class="border-b border-slate-100">
+                <td class="py-1.5 font-mono text-[11px]">nike_sample_sizes_2026-11-13.csv</td>
+                <td class="py-1.5">CSV, one row per size per country</td>
+                <td class="py-1.5 text-right font-medium">66,431</td>
+              </tr>
+              <tr class="border-b border-slate-100">
+                <td class="py-1.5 font-mono text-[11px]">nike_sample_sizes_2026-11-13.parquet</td>
+                <td class="py-1.5">Parquet (zstd)</td>
+                <td class="py-1.5 text-right font-medium">66,431</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 font-mono text-[11px]">schema.json</td>
+                <td class="py-1.5">Field names, types and descriptions</td>
+                <td class="py-1.5 text-right font-medium">—</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="rounded-lg bg-amber-50 border border-amber-200 p-2.5 space-y-1">
+            <p class="text-xs text-amber-700"><span class="font-semibold">What does "66K" mean?</span> The <span class="font-mono">nike_sample_sizes_2026-11-13.csv</span> file contains <strong>66,431 rows</strong> — one row per product size per country. This is the file our Airflow DAGs ingest. The "66K" label refers to this ~66 thousand row dataset.</p>
+            <p class="text-xs text-amber-700"><span class="font-semibold">Reference product:</span> Nike Pegasus 42 Men's Road Running Shoes, style-colour <span class="font-mono">IB1873-001</span> — one shoe available in every country.</p>
+            <p class="text-xs text-amber-700"><span class="font-semibold">Date-versioned:</span> The "2026-11-13" in file names is the dataset snapshot date. As new snapshots are published on HuggingFace, future versions may have different dates and row counts.</p>
+          </div>
+        </div>
       </div>
     </div>
 

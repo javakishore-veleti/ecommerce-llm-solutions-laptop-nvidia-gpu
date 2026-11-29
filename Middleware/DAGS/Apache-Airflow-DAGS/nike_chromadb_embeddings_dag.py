@@ -18,9 +18,9 @@ from common.wf_exec_log_client import log_wf_start, log_wf_complete
 
 logger = logging.getLogger(__name__)
 
-DAG_ID = "nike_sizes_66k_chromadb_embeddings_dag"
+DAG_ID = "nike_products_66k_04_chromadb_embeddings_dag"
 DATASET_CATEGORY = "Nike Products"
-DATASET_SUB_CATEGORY = "Nike Sizes 66K"
+DATASET_SUB_CATEGORY = "Nike Products 66K"
 
 default_args = {
     "owner": "ecommerce-llm",
@@ -40,7 +40,7 @@ def task_log_wf_start(**context):
         wf_engine="airflow",
         dataset_category=DATASET_CATEGORY,
         dataset_sub_category=DATASET_SUB_CATEGORY,
-        purpose="generate_chromadb_embeddings_nike_sizes_66k",
+        purpose="generate_chromadb_embeddings_nike_products_66k",
     )
     context["ti"].xcom_push(key="wf_exec_log_id", value=log_id)
     return log_id
@@ -164,15 +164,15 @@ def task_log_wf_complete(**context):
 with DAG(
     dag_id=DAG_ID,
     default_args=default_args,
-    description="Generate ChromaDB embeddings for Nike Sizes 66K products",
+    description="Generate ChromaDB embeddings for Nike Products 66K products",
     schedule_interval=None,
     start_date=datetime(2026, 11, 13),
     catchup=False,
-    tags=["nike", "chromadb", "embeddings", "ollama", "vllm", "rag", "nike-sizes-66k"],
+    tags=["nike", "chromadb", "embeddings", "ollama", "vllm", "rag", "nike-products-66k"],
 ) as dag:
     wait_for_collection = ExternalTaskSensor(
         task_id="wait_for_chromadb_collection",
-        external_dag_id="nike_sizes_66k_chromadb_collection_dag",
+        external_dag_id="nike_products_66k_03_chromadb_collection_dag",
         external_task_id="log_wf_complete",
         mode="poke",
         timeout=600,

@@ -1,4 +1,4 @@
-"""DAG #2 — Ingest Nike Sizes 66K CSV into PostgreSQL.
+"""DAG #2 — Ingest Nike Products 66K CSV into PostgreSQL.
 
 Parses the downloaded CSV, creates the nike_sizes table,
 and inserts 66,431 rows into the MasterData PostgreSQL DB.
@@ -18,9 +18,9 @@ from common.wf_exec_log_client import log_wf_start, log_wf_complete
 
 logger = logging.getLogger(__name__)
 
-DAG_ID = "nike_sizes_66k_postgres_ingest_dag"
+DAG_ID = "nike_products_66k_02_postgres_ingest_dag"
 DATASET_CATEGORY = "Nike Products"
-DATASET_SUB_CATEGORY = "Nike Sizes 66K"
+DATASET_SUB_CATEGORY = "Nike Products 66K"
 
 default_args = {
     "owner": "ecommerce-llm",
@@ -40,7 +40,7 @@ def task_log_wf_start(**context):
         wf_engine="airflow",
         dataset_category=DATASET_CATEGORY,
         dataset_sub_category=DATASET_SUB_CATEGORY,
-        purpose="ingest_nike_sizes_66k_postgres",
+        purpose="ingest_nike_products_66k_postgres",
     )
     context["ti"].xcom_push(key="wf_exec_log_id", value=log_id)
     return log_id
@@ -175,15 +175,15 @@ def task_log_wf_complete(**context):
 with DAG(
     dag_id=DAG_ID,
     default_args=default_args,
-    description="Ingest Nike Sizes 66K CSV into PostgreSQL",
+    description="Ingest Nike Products 66K CSV into PostgreSQL",
     schedule_interval=None,
     start_date=datetime(2026, 11, 13),
     catchup=False,
-    tags=["nike", "postgresql", "ingest", "structured-data", "nike-sizes-66k"],
+    tags=["nike", "postgresql", "ingest", "structured-data", "nike-products-66k"],
 ) as dag:
     wait_for_download = ExternalTaskSensor(
         task_id="wait_for_download",
-        external_dag_id="nike_sizes_66k_download_dag",
+        external_dag_id="nike_products_66k_01_download_dag",
         external_task_id="log_wf_complete",
         mode="poke",
         timeout=600,

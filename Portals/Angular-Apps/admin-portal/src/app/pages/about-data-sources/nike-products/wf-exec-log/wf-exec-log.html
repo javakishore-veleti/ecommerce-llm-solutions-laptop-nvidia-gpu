@@ -7,7 +7,7 @@
       WF Exec Log — Nike Products
     </h1>
     <p class="mt-1 text-slate-500 text-sm">Workflow execution logs filtered to dataset_category = "Nike Products"</p>
-    <p class="text-slate-400 text-xs mt-1">Shows latest 100 entries from the wf_exec_log table. Supports sub-categories like "Nike Sizes 66K" for different Nike datasets.</p>
+    <p class="text-slate-400 text-xs mt-1">Shows latest 100 entries from the wf_exec_log table. Supports sub-categories like "Nike Products 66K" for different Nike datasets.</p>
   </div>
 
   <!-- Search Criteria Accordion -->
@@ -31,7 +31,7 @@
               type="text"
               [value]="searchWfId"
               (input)="searchWfId = $any($event.target).value"
-              placeholder="e.g. nike_sizes_66k"
+              placeholder="e.g. nike_products_66k"
               class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400" />
           </div>
           <div>
@@ -52,7 +52,7 @@
               type="text"
               [value]="searchSubCategory"
               (input)="searchSubCategory = $any($event.target).value"
-              placeholder="e.g. Nike Sizes 66K"
+              placeholder="e.g. Nike Products 66K"
               class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400" />
           </div>
           <div>
@@ -201,7 +201,7 @@
   <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-5">
     <p class="text-xs text-slate-500 leading-relaxed">
       This page shows only <span class="font-semibold">Nike Products</span> workflow executions (dataset_category = "Nike Products").
-      Sub-categories like "Nike Sizes 66K" differentiate between different Nike datasets.
+      Sub-categories like "Nike Products 66K" differentiate between different Nike datasets.
       Data is sourced from the <span class="font-mono">wf_exec_log</span> table via the Workflows-Service API
       (<span class="font-mono">GET /wf-exec-log?dataset_category=Nike Products</span>).
     </p>

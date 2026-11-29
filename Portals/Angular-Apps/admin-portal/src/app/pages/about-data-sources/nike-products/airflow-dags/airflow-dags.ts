@@ -72,7 +72,7 @@ export class NikeAirflowDagsComponent {
     {
       seq: 1,
       name: '#1 — Download Nike Dataset',
-      dagId: 'nike_sizes_66k_download_dag',
+      dagId: 'nike_products_66k_01_download_dag',
       description: 'Downloads nike_sample_sizes_2026-11-13.csv from HuggingFace to local storage. Creates dataset and dataset_ingest rows in MasterData DB. Verifies file integrity with SHA-256 hash.',
       trigger: 'Manual or scheduled (on new dataset version)',
       inputs: 'HuggingFace dataset URL, target local path from .env',
@@ -83,9 +83,9 @@ export class NikeAirflowDagsComponent {
     {
       seq: 2,
       name: '#2 — Ingest into PostgreSQL',
-      dagId: 'nike_sizes_66k_postgres_ingest_dag',
+      dagId: 'nike_products_66k_02_postgres_ingest_dag',
       description: 'Parses the downloaded CSV, creates the nike_sizes table in MasterData PostgreSQL DB, and inserts 66,431 rows. Updates dataset_ingest status to "completed" and creates dataset_wf_exec record with purpose = "ingest_postgres".',
-      trigger: 'Triggered after DAG #1 (nike_sizes_download_dag) succeeds via sensor',
+      trigger: 'Triggered after DAG #1 (nike_products_66k_01_download_dag) succeeds via sensor',
       inputs: 'Local CSV path from dataset_ingest table',
       outputs: 'nike_sizes table in MasterData PostgreSQL (66,431 rows)',
       tags: ['nike', 'postgresql', 'ingest', 'structured-data'],
@@ -94,7 +94,7 @@ export class NikeAirflowDagsComponent {
     {
       seq: 3,
       name: '#3 — Create ChromaDB Collection',
-      dagId: 'nike_sizes_66k_chromadb_collection_dag',
+      dagId: 'nike_products_66k_03_chromadb_collection_dag',
       description: 'Creates (or verifies) the ChromaDB collection "nike_products" with the required metadata schema — fields for style_color, product_name, country, price, currency, and stock_level. Does not generate embeddings; only sets up the collection so that DAG #4 can write vectors into it. Idempotent: skips creation if the collection already exists.',
       trigger: 'Triggered after DAG #2 succeeds (parallel path A — runs alongside DAG #5)',
       inputs: 'ChromaDB host/port from .env, collection name, metadata field definitions',
@@ -105,9 +105,9 @@ export class NikeAirflowDagsComponent {
     {
       seq: 4,
       name: '#4 — Generate ChromaDB Embeddings',
-      dagId: 'nike_sizes_66k_chromadb_embeddings_dag',
+      dagId: 'nike_products_66k_04_chromadb_embeddings_dag',
       description: 'Reads product data from PostgreSQL, generates embeddings via the configured embedding model and inference server (Ollama, vLLM, or llama.cpp — set in .env), and stores vectors in the ChromaDB "nike_products" collection created by DAG #3. Used for local semantic search and RAG pipelines.',
-      trigger: 'Triggered after DAG #3 (nike_chromadb_collection_dag) succeeds via sensor',
+      trigger: 'Triggered after DAG #3 (nike_products_66k_03_chromadb_collection_dag) succeeds via sensor',
       inputs: 'nike_sizes + nike_products tables from PostgreSQL, ChromaDB collection from DAG #3',
       outputs: 'ChromaDB collection "nike_products" populated with product description embeddings',
       tags: ['nike', 'chromadb', 'embeddings', 'ollama', 'vllm', 'rag'],
@@ -116,7 +116,7 @@ export class NikeAirflowDagsComponent {
     {
       seq: 5,
       name: '#5 — Generate PgVector Embeddings',
-      dagId: 'nike_sizes_66k_pgvector_embeddings_dag',
+      dagId: 'nike_products_66k_05_pgvector_embeddings_dag',
       description: 'An alternative vector store path to ChromaDB. Generates the same embeddings but stores them in PgVector extension within PostgreSQL. Creates the nike_product_embeddings table with vector column if it does not exist. Supports local, AWS RDS, Azure Database for PostgreSQL, or GCP Cloud SQL — configured via .env connection string.',
       trigger: 'Triggered after DAG #2 succeeds (parallel path B — runs alongside DAGs #3–#4)',
       inputs: 'nike_sizes + nike_products tables from PostgreSQL',

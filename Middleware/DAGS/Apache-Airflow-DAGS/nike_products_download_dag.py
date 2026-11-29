@@ -1,4 +1,4 @@
-"""DAG #1 — Download Nike Sizes 66K Dataset from HuggingFace.
+"""DAG #1 — Download Nike Products 66K Dataset from HuggingFace.
 
 Downloads nike_sample_sizes_2026-11-13.csv to local storage.
 Verifies file integrity with SHA-256 hash.
@@ -17,9 +17,9 @@ from common.wf_exec_log_client import log_wf_start, log_wf_complete
 
 logger = logging.getLogger(__name__)
 
-DAG_ID = "nike_sizes_66k_download_dag"
+DAG_ID = "nike_products_66k_01_download_dag"
 DATASET_CATEGORY = "Nike Products"
-DATASET_SUB_CATEGORY = "Nike Sizes 66K"
+DATASET_SUB_CATEGORY = "Nike Products 66K"
 
 default_args = {
     "owner": "ecommerce-llm",
@@ -39,7 +39,7 @@ def task_log_wf_start(**context):
         wf_engine="airflow",
         dataset_category=DATASET_CATEGORY,
         dataset_sub_category=DATASET_SUB_CATEGORY,
-        purpose="download_nike_sizes_66k_csv",
+        purpose="download_nike_products_66k_csv",
         input_data={
             "source": "huggingface",
             "dataset": "nike_sample_sizes_2026-11-13.csv",
@@ -121,11 +121,11 @@ def task_log_wf_complete(**context):
 with DAG(
     dag_id=DAG_ID,
     default_args=default_args,
-    description="Download Nike Sizes 66K dataset from HuggingFace",
+    description="Download Nike Products 66K dataset from HuggingFace",
     schedule_interval=None,
     start_date=datetime(2026, 11, 13),
     catchup=False,
-    tags=["nike", "download", "huggingface", "dataset-ingestion", "nike-sizes-66k"],
+    tags=["nike", "download", "huggingface", "dataset-ingestion", "nike-products-66k"],
 ) as dag:
     t_log_start = PythonOperator(task_id="log_wf_start", python_callable=task_log_wf_start)
     t_download = PythonOperator(task_id="download_dataset", python_callable=task_download_dataset)
