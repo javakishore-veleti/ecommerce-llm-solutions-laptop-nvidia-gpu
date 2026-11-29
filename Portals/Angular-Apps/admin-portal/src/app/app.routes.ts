@@ -18,6 +18,7 @@ import { ProductAgentComponent } from './pages/about-data-sources/product-agent/
 import { ReviewsAgentComponent } from './pages/about-data-sources/reviews-agent/reviews-agent';
 import { FineTunedAgentsComponent } from './pages/about-data-sources/fine-tuned-agents/fine-tuned-agents';
 import { IntelligentSearch } from './pages/about-data-sources/intelligent-search/intelligent-search';
+import { DbTablesComponent } from './pages/data-management/db-tables/db-tables';
 import { NikeProductsAboutComponent } from './pages/about-data-sources/nike-products/about/about';
 import { NikeLlmInferencesComponent } from './pages/about-data-sources/nike-products/llm-inferences/llm-inferences';
 import { authGuard } from './guards/auth.guard';
@@ -33,6 +34,7 @@ export const routes: Routes = [
   { path: 'data-management/workflow-definitions', component: WorkflowDefinitions, canActivate: [authGuard] },
   { path: 'data-management/workflow-executions', component: WorkflowExecutions, canActivate: [authGuard] },
   { path: 'data-management/initial-datasets', component: InitialDatasets, canActivate: [authGuard] },
+  { path: 'data-management/db-tables', component: DbTablesComponent, canActivate: [authGuard] },
   { path: 'about-data-sources/introduction', component: Introduction, canActivate: [authGuard] },
   { path: 'about-data-sources/llm-fine-tuning', component: LlmFineTuning, canActivate: [authGuard] },
   { path: 'about-data-sources/llm-inference', component: LlmInferenceComponent, canActivate: [authGuard] },

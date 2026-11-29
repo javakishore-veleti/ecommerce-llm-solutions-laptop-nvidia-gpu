@@ -66,6 +66,7 @@ export class LeftNav {
         { label: 'Workflows', route: '/data-management/workflow-definitions', icon: this.WorkflowIcon },
         { label: 'Executions', route: '/data-management/workflow-executions', icon: this.PlayIcon },
         { label: 'Datasets', route: '/data-management/initial-datasets', icon: this.HardDriveIcon },
+        { label: 'DB Tables', route: '/data-management/db-tables', icon: this.DatabaseIcon },
       ],
     },
     {

@@ -1,0 +1,103 @@
+import { Component } from '@angular/core';
+import { LucideAngularModule } from 'lucide-angular';
+import {
+  Database,
+  Table,
+  ArrowRight,
+  FileText,
+  HardDrive,
+  Workflow,
+} from 'lucide-angular';
+
+interface DbColumn {
+  name: string;
+  type: string;
+  description: string;
+}
+
+interface DbTable {
+  name: string;
+  schema: string;
+  description: string;
+  columns: DbColumn[];
+}
+
+@Component({
+  selector: 'app-dm-db-tables',
+  standalone: true,
+  imports: [LucideAngularModule],
+  templateUrl: './db-tables.html',
+  styleUrl: './db-tables.scss',
+})
+export class DbTablesComponent {
+  readonly Database = Database;
+  readonly Table = Table;
+  readonly ArrowRight = ArrowRight;
+  readonly FileText = FileText;
+  readonly HardDrive = HardDrive;
+  readonly Workflow = Workflow;
+
+  tables: DbTable[] = [
+    {
+      name: 'dataset',
+      schema: 'master_data',
+      description: 'Master registry of all datasets — Nike products, AWS reviews, or any future dataset. One row per dataset version.',
+      columns: [
+        { name: 'id', type: 'UUID', description: 'Primary key' },
+        { name: 'name', type: 'VARCHAR', description: 'Dataset name (e.g., "Nike Products Sizes Sample")' },
+        { name: 'source', type: 'VARCHAR', description: 'Source provider (HuggingFace, CartPie, AWS, Kaggle)' },
+        { name: 'source_url', type: 'VARCHAR', description: 'Original download URL' },
+        { name: 'version', type: 'VARCHAR', description: 'Dataset version (e.g., "2026-11-13")' },
+        { name: 'file_name', type: 'VARCHAR', description: 'Original file name (e.g., "nike_sample_sizes_2026-11-13.csv")' },
+        { name: 'file_format', type: 'VARCHAR', description: 'CSV, Parquet, JSON, etc.' },
+        { name: 'row_count', type: 'INTEGER', description: 'Number of rows in the dataset (e.g., 66431)' },
+        { name: 'category', type: 'VARCHAR', description: 'Dataset category (product-catalog, reviews, pricing)' },
+        { name: 'description', type: 'TEXT', description: 'Human-readable dataset description' },
+        { name: 'status', type: 'VARCHAR', description: 'active, archived, superseded' },
+        { name: 'created_at', type: 'TIMESTAMP', description: 'Row creation timestamp' },
+        { name: 'updated_at', type: 'TIMESTAMP', description: 'Last update timestamp' },
+      ],
+    },
+    {
+      name: 'dataset_ingest',
+      schema: 'master_data',
+      description: 'Tracks where each dataset is stored — local disk, AWS S3, Azure Blob, GCP Cloud Storage, file server, or any other location. Multiple rows per dataset if stored in multiple locations.',
+      columns: [
+        { name: 'id', type: 'UUID', description: 'Primary key' },
+        { name: 'dataset_id', type: 'UUID (FK)', description: 'References dataset.id' },
+        { name: 'storage_type', type: 'VARCHAR', description: 'local, aws_s3, azure_blob, gcp_storage, file_server, other' },
+        { name: 'storage_path', type: 'VARCHAR', description: 'Full path or URI (e.g., ~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/)' },
+        { name: 'bucket_name', type: 'VARCHAR', description: 'S3 bucket / Azure container / GCS bucket (nullable for local)' },
+        { name: 'file_hash', type: 'VARCHAR', description: 'SHA-256 hash of the downloaded file for integrity verification' },
+        { name: 'file_size_bytes', type: 'BIGINT', description: 'File size in bytes' },
+        { name: 'ingested_at', type: 'TIMESTAMP', description: 'When the ingestion completed' },
+        { name: 'status', type: 'VARCHAR', description: 'pending, downloading, completed, failed, deleted' },
+        { name: 'error_message', type: 'TEXT', description: 'Error details if status = failed' },
+        { name: 'created_at', type: 'TIMESTAMP', description: 'Row creation timestamp' },
+      ],
+    },
+    {
+      name: 'dataset_wf_exec',
+      schema: 'master_data',
+      description: 'Links workflow executions to datasets — tracks which Airflow DAG run processed which dataset, and for what purpose (download, transform, llm_inference, llm_fine_tuning, embedding_generation).',
+      columns: [
+        { name: 'id', type: 'UUID', description: 'Primary key' },
+        { name: 'dataset_id', type: 'UUID (FK)', description: 'References dataset.id' },
+        { name: 'dataset_ingest_id', type: 'UUID (FK)', description: 'References dataset_ingest.id (nullable)' },
+        { name: 'workflow_name', type: 'VARCHAR', description: 'Airflow DAG name (e.g., "nike_sizes_download_dag")' },
+        { name: 'workflow_run_id', type: 'VARCHAR', description: 'Airflow DAG run ID' },
+        { name: 'purpose', type: 'VARCHAR', description: 'download, transform, llm_inference, llm_fine_tuning, embedding_generation, validation' },
+        { name: 'started_at', type: 'TIMESTAMP', description: 'Workflow execution start time' },
+        { name: 'completed_at', type: 'TIMESTAMP', description: 'Workflow execution end time (nullable if running)' },
+        { name: 'status', type: 'VARCHAR', description: 'queued, running, success, failed, cancelled' },
+        { name: 'output_summary', type: 'TEXT', description: 'Summary of what the workflow produced (e.g., "Downloaded 66431 rows, loaded into nike_sizes table")' },
+        { name: 'error_message', type: 'TEXT', description: 'Error details if status = failed' },
+        { name: 'created_at', type: 'TIMESTAMP', description: 'Row creation timestamp' },
+      ],
+    },
+  ];
+
+  scrollToTable(name: string): void {
+    document.getElementById('table-' + name)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
