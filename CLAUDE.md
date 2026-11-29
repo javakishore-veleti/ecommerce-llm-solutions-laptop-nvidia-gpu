@@ -43,7 +43,21 @@ Airflow DAGs → Local GPU (Unsloth/QLoRA/Ollama)
 
 ## Commands
 
-### FastAPI Service Setup & Run
+### Manage All Services (from repo root)
+
+```bash
+npm run local:middleware:apis:stop     # stop all 4 FastAPI services
+npm run local:middleware:apis:start    # start all 4 FastAPI services
+npm run local:middleware:apis:status   # check status
+
+npm run local:portals:all:stop        # stop Angular portal(s)
+npm run local:portals:all:start       # start Angular portal(s)
+npm run local:portals:all:status      # check status
+```
+
+Logs: `.middleware-logs/` and `.portal-logs/`
+
+### FastAPI Service Setup & Run (individual)
 
 ```bash
 # Set up and start any service (runs migrations then uvicorn with --reload)
