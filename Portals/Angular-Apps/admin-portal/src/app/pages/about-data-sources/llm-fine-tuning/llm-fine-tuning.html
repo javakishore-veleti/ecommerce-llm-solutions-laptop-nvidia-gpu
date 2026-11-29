@@ -1,326 +1,379 @@
-<!-- Page Header -->
-<div class="mb-6">
-  <h1 class="text-xl font-bold text-slate-800">LLM Fine-Tuning</h1>
-  <p class="text-sm text-slate-500 mt-1">QLoRA + Unsloth fine-tuning on 12GB VRAM laptop GPU</p>
-</div>
+<div class="p-6 space-y-8">
 
-<!-- What is QLoRA Fine-Tuning? -->
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6">
-  <div class="flex items-start gap-3 mb-4">
-    <div class="w-10 h-10 bg-indigo-50 rounded-xl flex items-center justify-center shrink-0">
-      <lucide-icon [img]="BrainIcon" [size]="20" class="text-indigo-600"></lucide-icon>
-    </div>
-    <div>
-      <h2 class="text-base font-semibold text-slate-800">What is QLoRA Fine-Tuning?</h2>
-      <p class="text-sm text-slate-500 mt-0.5">A memory-efficient approach combining quantization and low-rank adaptation</p>
-    </div>
+  <!-- Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="BrainIcon" class="text-indigo-400" [size]="26"></lucide-icon>
+      LLM Fine-Tuning
+    </h1>
+    <p class="mt-1 text-slate-400 text-sm">QLoRA + Unsloth fine-tuning on 12 GB VRAM laptop GPU — with community models and cloud options</p>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4">
-      <div class="flex items-center gap-2 mb-2">
-        <div class="w-6 h-6 bg-indigo-100 rounded-lg flex items-center justify-center">
-          <lucide-icon [img]="LayersIcon" [size]="14" class="text-indigo-600"></lucide-icon>
+  <!-- What is QLoRA Fine-Tuning? -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="BrainIcon" class="text-indigo-400" [size]="18"></lucide-icon>
+      What is QLoRA Fine-Tuning?
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl border border-indigo-700/40 bg-indigo-900/20 p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <lucide-icon [img]="LayersIcon" [size]="16" class="text-indigo-400"></lucide-icon>
+          <h3 class="text-sm font-semibold text-indigo-300">4-bit Quantization</h3>
         </div>
-        <h3 class="text-sm font-semibold text-indigo-900">4-bit Quantization</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Base model weights compressed to 4-bit integers. A 7B–8B model that would need ~28 GB fits in 12 GB VRAM.
+        </p>
       </div>
-      <p class="text-sm text-indigo-800 leading-relaxed">
-        The base model weights are compressed to 4-bit integers, drastically reducing memory footprint.
-        A 7B–8B parameter model that would normally require ~28 GB fits comfortably in 12 GB VRAM.
+      <div class="rounded-2xl border border-purple-700/40 bg-purple-900/20 p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <lucide-icon [img]="SettingsIcon" [size]="16" class="text-purple-400"></lucide-icon>
+          <h3 class="text-sm font-semibold text-purple-300">Low-Rank Adaptation (LoRA)</h3>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Only small adapter matrices are trained. The base model stays frozen — only lightweight adapters learn domain knowledge.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-emerald-700/40 bg-emerald-900/20 p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <lucide-icon [img]="ZapIcon" [size]="16" class="text-emerald-400"></lucide-icon>
+          <h3 class="text-sm font-semibold text-emerald-300">Unsloth Acceleration</h3>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Custom CUDA kernels deliver <strong class="text-emerald-300">2x faster training</strong> and <strong class="text-emerald-300">60% less memory</strong> vs standard HuggingFace.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-amber-700/40 bg-amber-900/20 p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <lucide-icon [img]="CheckCircleIcon" [size]="16" class="text-amber-400"></lucide-icon>
+          <h3 class="text-sm font-semibold text-amber-300">12 GB VRAM Feasibility</h3>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          QLoRA + Unsloth enables fine-tuning 7B–8B models on a single 12 GB GPU. Full training cycles run overnight, no cloud required.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Base Model Families for Fine-Tuning -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="LayersIcon" class="text-violet-400" [size]="18"></lucide-icon>
+      Base Model Families for Fine-Tuning
+    </h2>
+    <div class="rounded-2xl border border-slate-700 overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-800 text-slate-400 text-xs uppercase tracking-wide">
+          <tr>
+            <th class="px-4 py-3 text-left">Model Family</th>
+            <th class="px-4 py-3 text-left">Best For</th>
+            <th class="px-4 py-3 text-left">QLoRA on 12 GB</th>
+            <th class="px-4 py-3 text-left">Notes</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-700/60">
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">Mistral 7B / Mixtral</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">General instruction, chat, code</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Fits well</span></td>
+            <td class="px-4 py-3 text-slate-400 text-xs">Top choice for eCommerce assistant fine-tuning</td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">DeepSeek V2 / Coder</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">Reasoning, code, MoE efficiency</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Fits well</span></td>
+            <td class="px-4 py-3 text-slate-400 text-xs">MoE architecture — trains efficiently on limited VRAM</td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">Meta Llama 3 / 3.1 (8B)</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">General purpose, multilingual</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Fits well</span></td>
+            <td class="px-4 py-3 text-slate-400 text-xs">Largest open-weight ecosystem, most community fine-tunes</td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">Microsoft Phi-3 (3.8B–14B)</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">Small model, fast iteration</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Fits well</span></td>
+            <td class="px-4 py-3 text-slate-400 text-xs">Best for rapid prototyping and resource-constrained fine-tuning</td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">Google Gemma 2 (9B)</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">Benchmarks, structured output</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Fits well</span></td>
+            <td class="px-4 py-3 text-slate-400 text-xs">Strong for classification and NER tasks</td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">Qwen 2.5 (7B)</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">Multilingual, coding</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Fits well</span></td>
+            <td class="px-4 py-3 text-slate-400 text-xs">Excellent for multilingual eCommerce use cases</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Community Starting Points -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="ZapIcon" class="text-amber-400" [size]="18"></lucide-icon>
+      Community Fine-Tuned Models as Starting Points
+    </h2>
+    <div class="rounded-2xl border border-amber-600/40 bg-amber-900/10 p-5 mb-4">
+      <p class="text-slate-300 text-sm leading-relaxed">
+        Instead of fine-tuning from a raw base model, start from a <span class="text-amber-300 font-medium">community-fine-tuned checkpoint</span>
+        already trained on similar data. This gives you a head start and often requires fewer training examples to reach production quality.
+        We modify and further fine-tune these with our eCommerce-specific datasets.
       </p>
     </div>
-
-    <div class="bg-purple-50 border border-purple-100 rounded-xl p-4">
-      <div class="flex items-center gap-2 mb-2">
-        <div class="w-6 h-6 bg-purple-100 rounded-lg flex items-center justify-center">
-          <lucide-icon [img]="SettingsIcon" [size]="14" class="text-purple-600"></lucide-icon>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-semibold text-slate-100 text-sm">NousResearch/Hermes-2-Pro-Mistral-7B</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-900/30 text-emerald-400 border border-emerald-700/40">Reference</span>
         </div>
-        <h3 class="text-sm font-semibold text-purple-900">Low-Rank Adaptation (LoRA)</h3>
-      </div>
-      <p class="text-sm text-purple-800 leading-relaxed">
-        Instead of updating all billions of base model weights, only small adapter matrices are trained.
-        The base model stays completely frozen — only the lightweight adapters learn domain knowledge.
-      </p>
-    </div>
-
-    <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
-      <div class="flex items-center gap-2 mb-2">
-        <div class="w-6 h-6 bg-emerald-100 rounded-lg flex items-center justify-center">
-          <lucide-icon [img]="ZapIcon" [size]="14" class="text-emerald-600"></lucide-icon>
-        </div>
-        <h3 class="text-sm font-semibold text-emerald-900">Unsloth Acceleration</h3>
-      </div>
-      <p class="text-sm text-emerald-800 leading-relaxed">
-        Unsloth provides custom CUDA kernels that deliver <strong>2x faster training</strong> and
-        <strong>60% less memory</strong> usage compared to standard Hugging Face implementations,
-        making it ideal for laptop GPU constraints.
-      </p>
-    </div>
-
-    <div class="bg-amber-50 border border-amber-100 rounded-xl p-4">
-      <div class="flex items-center gap-2 mb-2">
-        <div class="w-6 h-6 bg-amber-100 rounded-lg flex items-center justify-center">
-          <lucide-icon [img]="CheckCircleIcon" [size]="14" class="text-amber-600"></lucide-icon>
-        </div>
-        <h3 class="text-sm font-semibold text-amber-900">12 GB VRAM Feasibility</h3>
-      </div>
-      <p class="text-sm text-amber-800 leading-relaxed">
-        Combined, QLoRA + Unsloth enables fine-tuning of 7B–8B models on a single 12 GB GPU.
-        The RTX 5070 Ti handles full training cycles overnight, with no cloud dependency required.
-      </p>
-    </div>
-  </div>
-</div>
-
-<!-- Fine-Tuning Pipeline -->
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6">
-  <div class="flex items-start gap-3 mb-5">
-    <div class="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center shrink-0">
-      <lucide-icon [img]="LayersIcon" [size]="20" class="text-purple-600"></lucide-icon>
-    </div>
-    <div>
-      <h2 class="text-base font-semibold text-slate-800">Fine-Tuning Pipeline</h2>
-      <p class="text-sm text-slate-500 mt-0.5">End-to-end steps from raw data to a production-ready GGUF model</p>
-    </div>
-  </div>
-
-  <div class="flex flex-col gap-3">
-
-    <!-- Step 1 -->
-    <div class="flex items-start gap-4">
-      <div class="flex flex-col items-center shrink-0">
-        <div class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center">
-          <span class="text-xs font-bold text-white">1</span>
-        </div>
-        <div class="w-0.5 h-6 bg-slate-200 mt-1"></div>
-      </div>
-      <div class="flex-1 bg-slate-50 border border-slate-200 rounded-xl p-4 pb-5">
-        <div class="flex items-center gap-2 mb-1">
-          <h3 class="text-sm font-semibold text-slate-800">Data Preparation</h3>
-          <span class="text-[10px] font-semibold uppercase tracking-wider bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">Input</span>
-        </div>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Convert raw eCommerce data into instruction format. Each row becomes an
-          <code class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">instruction / input / output</code> triple.
-          Clean, deduplicate, and split 90/10 for train and validation sets.
+        <p class="text-slate-400 text-xs leading-relaxed mb-2">
+          Already fine-tuned on function-calling and structured JSON outputs. Excellent starting point for
+          our eCommerce agent that needs to call tools (SearchProducts, CheckInventory, etc.).
         </p>
+        <p class="text-slate-500 text-xs">Further fine-tune with our customer support intent-response pairs.</p>
       </div>
-    </div>
-
-    <!-- Step 2 -->
-    <div class="flex items-start gap-4">
-      <div class="flex flex-col items-center shrink-0">
-        <div class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center">
-          <span class="text-xs font-bold text-white">2</span>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-semibold text-slate-100 text-sm">meta-llama/Llama-3.1-8B-Instruct</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-900/30 text-emerald-400 border border-emerald-700/40">Reference</span>
         </div>
-        <div class="w-0.5 h-6 bg-slate-200 mt-1"></div>
-      </div>
-      <div class="flex-1 bg-slate-50 border border-slate-200 rounded-xl p-4 pb-5">
-        <div class="flex items-center gap-2 mb-1">
-          <h3 class="text-sm font-semibold text-slate-800">Load Base Model</h3>
-          <span class="text-[10px] font-semibold uppercase tracking-wider bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">Unsloth</span>
-        </div>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Load <strong>Llama 3.1 8B</strong> or <strong>Mistral 7B</strong> using Unsloth with 4-bit quantization
-          (<code class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">load_in_4bit=True</code>).
-          The quantized model occupies ~5–6 GB VRAM, leaving room for activations and adapter gradients.
+        <p class="text-slate-400 text-xs leading-relaxed mb-2">
+          Official Meta instruction-tuned checkpoint. Strong baseline for review summarization and product description generation.
+          Many community adapters build on this.
         </p>
+        <p class="text-slate-500 text-xs">Further fine-tune with Amazon/Nike product review datasets.</p>
       </div>
-    </div>
-
-    <!-- Step 3 -->
-    <div class="flex items-start gap-4">
-      <div class="flex flex-col items-center shrink-0">
-        <div class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center">
-          <span class="text-xs font-bold text-white">3</span>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-semibold text-slate-100 text-sm">deepseek-ai/DeepSeek-Coder-7B-Instruct</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-sky-900/30 text-sky-400 border border-sky-700/40">Planned</span>
         </div>
-        <div class="w-0.5 h-6 bg-slate-200 mt-1"></div>
-      </div>
-      <div class="flex-1 bg-slate-50 border border-slate-200 rounded-xl p-4 pb-5">
-        <div class="flex items-center gap-2 mb-1">
-          <h3 class="text-sm font-semibold text-slate-800">Add LoRA Adapters</h3>
-          <span class="text-[10px] font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Config</span>
-        </div>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Inject LoRA adapters with <code class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">r=16</code> targeting
-          all key projection layers: <code class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj</code>.
-          Only these adapter weights are trainable — the frozen base model is never modified.
+        <p class="text-slate-400 text-xs leading-relaxed mb-2">
+          Code-specialized model. Useful for structured data extraction, JSON generation, and building the product catalog enrichment pipeline.
         </p>
+        <p class="text-slate-500 text-xs">Fine-tune on product spec → structured JSON conversion tasks.</p>
       </div>
-    </div>
-
-    <!-- Step 4 -->
-    <div class="flex items-start gap-4">
-      <div class="flex flex-col items-center shrink-0">
-        <div class="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center">
-          <span class="text-xs font-bold text-white">4</span>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-semibold text-slate-100 text-sm">mistralai/Mistral-7B-Instruct-v0.3</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-sky-900/30 text-sky-400 border border-sky-700/40">Planned</span>
         </div>
-        <div class="w-0.5 h-6 bg-slate-200 mt-1"></div>
-      </div>
-      <div class="flex-1 bg-slate-50 border border-slate-200 rounded-xl p-4 pb-5">
-        <div class="flex items-center gap-2 mb-1">
-          <h3 class="text-sm font-semibold text-slate-800">Train with SFTTrainer</h3>
-          <span class="text-[10px] font-semibold uppercase tracking-wider bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Training</span>
-        </div>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Run supervised fine-tuning using TRL's
-          <code class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">SFTTrainer</code> with:
-          <code class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">batch_size=2</code>,
-          <code class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">gradient_accumulation=4</code>,
-          <code class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">epochs=3</code>,
-          <code class="text-xs bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded">lr=2e-4</code>.
-          Effective batch size of 8 keeps gradients stable without exceeding VRAM limits.
+        <p class="text-slate-400 text-xs leading-relaxed mb-2">
+          Latest Mistral instruct model with function-calling support baked in. Strong for building the customer agent and search agent.
         </p>
+        <p class="text-slate-500 text-xs">Fine-tune on eCommerce tool-calling conversations.</p>
       </div>
     </div>
+  </section>
 
-    <!-- Step 5 -->
-    <div class="flex items-start gap-4">
-      <div class="flex flex-col items-center shrink-0">
-        <div class="w-9 h-9 bg-emerald-600 rounded-xl flex items-center justify-center">
-          <span class="text-xs font-bold text-white">5</span>
+  <!-- Fine-Tuning Pipeline -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="LayersIcon" class="text-purple-400" [size]="18"></lucide-icon>
+      Fine-Tuning Pipeline
+    </h2>
+    <p class="text-slate-400 text-sm mb-4">End-to-end steps from raw data to a production-ready GGUF model</p>
+    <div class="space-y-3">
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
+        <span class="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white">1</span>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-sm font-semibold text-slate-100">Data Preparation</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider bg-indigo-900/40 text-indigo-300 px-2 py-0.5 rounded-full border border-indigo-700/40">Input</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Convert raw eCommerce data into instruction format. Each row becomes an
+            <code class="text-xs bg-slate-700 text-violet-300 px-1.5 py-0.5 rounded">instruction / input / output</code> triple.
+            Clean, deduplicate, filter to <span class="text-slate-300 font-medium">English only</span>, and split 90/10 for train/validation.
+          </p>
         </div>
       </div>
-      <div class="flex-1 bg-emerald-50 border border-emerald-200 rounded-xl p-4">
-        <div class="flex items-center gap-2 mb-1">
-          <h3 class="text-sm font-semibold text-emerald-900">Export to GGUF</h3>
-          <span class="text-[10px] font-semibold uppercase tracking-wider bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded-full">Output</span>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
+        <span class="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white">2</span>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-sm font-semibold text-slate-100">Load Base Model (or Community Checkpoint)</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider bg-purple-900/40 text-purple-300 px-2 py-0.5 rounded-full border border-purple-700/40">Unsloth</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Load <strong class="text-slate-200">Mistral 7B, DeepSeek 7B, Llama 3.1 8B, Phi-3, Gemma 2, or Qwen 2.5</strong>
+            (or a community fine-tuned checkpoint) using Unsloth with
+            <code class="text-xs bg-slate-700 text-violet-300 px-1.5 py-0.5 rounded">load_in_4bit=True</code>.
+            ~5–6 GB VRAM, leaving room for activations.
+          </p>
         </div>
-        <p class="text-sm text-emerald-800 leading-relaxed">
-          Merge the LoRA adapters back into the base model, then export to GGUF format using
-          <code class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">Q4_K_M</code> quantization.
-          The resulting file is loaded directly into <strong>Ollama</strong> for local inference serving.
-        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
+        <span class="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white">3</span>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-sm font-semibold text-slate-100">Add LoRA Adapters</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider bg-emerald-900/40 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-700/40">Config</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Inject LoRA adapters with <code class="text-xs bg-slate-700 text-violet-300 px-1.5 py-0.5 rounded">r=16</code> targeting
+            <code class="text-xs bg-slate-700 text-violet-300 px-1.5 py-0.5 rounded">q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj</code>.
+            Only adapters are trainable.
+          </p>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-4 flex gap-4">
+        <span class="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white">4</span>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-sm font-semibold text-slate-100">Train with SFTTrainer</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider bg-amber-900/40 text-amber-300 px-2 py-0.5 rounded-full border border-amber-700/40">Training</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Run supervised fine-tuning:
+            <code class="text-xs bg-slate-700 text-violet-300 px-1.5 py-0.5 rounded">batch_size=2, grad_accum=4, epochs=3, lr=2e-4</code>.
+            Effective batch size 8 keeps gradients stable within VRAM limits.
+          </p>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-emerald-700/40 bg-emerald-900/15 p-4 flex gap-4">
+        <span class="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-emerald-600 flex items-center justify-center text-xs font-bold text-white">5</span>
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-sm font-semibold text-emerald-200">Export to GGUF</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider bg-emerald-800/40 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-600/40">Output</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Merge LoRA adapters into base model, export to GGUF with
+            <code class="text-xs bg-slate-700 text-violet-300 px-1.5 py-0.5 rounded">Q4_K_M</code> quantization.
+            Serve locally via <strong class="text-emerald-300">Ollama or vLLM</strong>, or upload to <strong class="text-emerald-300">HuggingFace Hub</strong> for cloud inference.
+          </p>
+        </div>
       </div>
     </div>
+  </section>
 
-  </div>
-</div>
-
-<!-- eCommerce Use Cases Table -->
-<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-6">
-  <div class="flex items-start gap-3 mb-5">
-    <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center shrink-0">
-      <lucide-icon [img]="ZapIcon" [size]="20" class="text-emerald-600"></lucide-icon>
+  <!-- Fine-Tuning Providers -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="SettingsIcon" class="text-sky-400" [size]="18"></lucide-icon>
+      Fine-Tuning Providers
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl border border-emerald-700/40 bg-emerald-900/10 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-semibold text-emerald-300 text-sm">Local — Unsloth + QLoRA</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-900/30 text-emerald-400 border border-emerald-700/40">Primary</span>
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">RTX 5070 Ti, 12 GB VRAM. Free, private, full control. 7B–8B models at 4-bit. Overnight training cycles.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-semibold text-slate-100 text-sm">AWS SageMaker / Bedrock Fine-Tuning</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-amber-900/30 text-amber-400 border border-amber-700/40">Planned</span>
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">Managed fine-tuning for Llama, Mistral on cloud GPUs. Scale beyond 12 GB VRAM for 70B+ models.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-semibold text-slate-100 text-sm">GCP Vertex AI Fine-Tuning</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-amber-900/30 text-amber-400 border border-amber-700/40">Planned</span>
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">Fine-tune Gemma and PaLM models on Vertex. Integrates with GCS for training data storage.</p>
+      </div>
+      <div class="rounded-2xl border border-slate-700 bg-slate-800/60 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-semibold text-slate-100 text-sm">HuggingFace AutoTrain</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-amber-900/30 text-amber-400 border border-amber-700/40">Planned</span>
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">No-code cloud fine-tuning. Upload dataset, pick model, get a fine-tuned endpoint. Great for quick experiments.</p>
+      </div>
     </div>
-    <div>
-      <h2 class="text-base font-semibold text-slate-800">eCommerce Use Cases for Fine-Tuning</h2>
-      <p class="text-sm text-slate-500 mt-0.5">Common tasks where domain-adapted LLMs outperform general-purpose models</p>
-    </div>
-  </div>
+  </section>
 
-  <div class="overflow-x-auto">
-    <table class="w-full text-sm">
-      <thead>
-        <tr class="border-b border-slate-200">
-          <th class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider pb-3 pr-4">Use Case</th>
-          <th class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider pb-3 pr-4">Training Signal</th>
-          <th class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider pb-3 pr-4">Data Needed</th>
-          <th class="text-left text-xs font-semibold text-slate-500 uppercase tracking-wider pb-3">Quality Fit</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-100">
-        <tr class="hover:bg-slate-50 transition">
-          <td class="py-3.5 pr-4">
-            <span class="font-medium text-slate-800">Product Description Generation</span>
-          </td>
-          <td class="py-3.5 pr-4 text-slate-600">Product attributes → engaging descriptions</td>
-          <td class="py-3.5 pr-4">
-            <span class="text-xs bg-slate-100 text-slate-600 font-mono px-2 py-0.5 rounded">1,000 – 10,000</span>
-            <span class="text-xs text-slate-400 ml-1">products</span>
-          </td>
-          <td class="py-3.5">
-            <span class="text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">Excellent</span>
-          </td>
-        </tr>
-        <tr class="hover:bg-slate-50 transition">
-          <td class="py-3.5 pr-4">
-            <span class="font-medium text-slate-800">Customer Support Chatbot</span>
-          </td>
-          <td class="py-3.5 pr-4 text-slate-600">Support tickets / chat logs → agent responses</td>
-          <td class="py-3.5 pr-4">
-            <span class="text-xs bg-slate-100 text-slate-600 font-mono px-2 py-0.5 rounded">2,000 – 20,000</span>
-            <span class="text-xs text-slate-400 ml-1">conversations</span>
-          </td>
-          <td class="py-3.5">
-            <span class="text-xs font-semibold bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-full">Very Good</span>
-          </td>
-        </tr>
-        <tr class="hover:bg-slate-50 transition">
-          <td class="py-3.5 pr-4">
-            <span class="font-medium text-slate-800">Review Summarization</span>
-          </td>
-          <td class="py-3.5 pr-4 text-slate-600">Reviews with ratings → pros/cons summaries</td>
-          <td class="py-3.5 pr-4">
-            <span class="text-xs bg-slate-100 text-slate-600 font-mono px-2 py-0.5 rounded">10,000+</span>
-            <span class="text-xs text-slate-400 ml-1">reviews</span>
-          </td>
-          <td class="py-3.5">
-            <span class="text-xs font-semibold bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-full">Very Good</span>
-          </td>
-        </tr>
-        <tr class="hover:bg-slate-50 transition">
-          <td class="py-3.5 pr-4">
-            <span class="font-medium text-slate-800">Email / SMS Marketing Copy</span>
-          </td>
-          <td class="py-3.5 pr-4 text-slate-600">Customer segments → personalized campaigns</td>
-          <td class="py-3.5 pr-4">
-            <span class="text-xs bg-slate-100 text-slate-600 font-mono px-2 py-0.5 rounded">1,000+</span>
-            <span class="text-xs text-slate-400 ml-1">profiles</span>
-          </td>
-          <td class="py-3.5">
-            <span class="text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">Excellent</span>
-          </td>
-        </tr>
-        <tr class="hover:bg-slate-50 transition">
-          <td class="py-3.5 pr-4">
-            <span class="font-medium text-slate-800">Subscription Churn Prevention</span>
-          </td>
-          <td class="py-3.5 pr-4 text-slate-600">Cancellation data → retention offers</td>
-          <td class="py-3.5 pr-4">
-            <span class="text-xs bg-slate-100 text-slate-600 font-mono px-2 py-0.5 rounded">2,000 – 15,000</span>
-            <span class="text-xs text-slate-400 ml-1">interactions</span>
-          </td>
-          <td class="py-3.5">
-            <span class="text-xs font-semibold bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-full">Good</span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<!-- Data Quality Guidelines -->
-<div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5">
-  <div class="flex items-start gap-3">
-    <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-      <lucide-icon [img]="CheckCircleIcon" [size]="20" class="text-indigo-600"></lucide-icon>
+  <!-- eCommerce Use Cases Table -->
+  <section>
+    <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+      <lucide-icon [img]="ZapIcon" class="text-emerald-400" [size]="18"></lucide-icon>
+      eCommerce Use Cases for Fine-Tuning
+    </h2>
+    <div class="rounded-2xl border border-slate-700 overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-800 text-slate-400 text-xs uppercase tracking-wide">
+          <tr>
+            <th class="px-4 py-3 text-left">Use Case</th>
+            <th class="px-4 py-3 text-left">Training Signal</th>
+            <th class="px-4 py-3 text-left">Data Needed</th>
+            <th class="px-4 py-3 text-left">Quality Fit</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-700/60">
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">Product Description Generation</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">Product attributes → engaging descriptions</td>
+            <td class="px-4 py-3 text-violet-300 text-xs font-mono">1K – 10K products</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Excellent</span></td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">Customer Support Chatbot</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">Support tickets → agent responses</td>
+            <td class="px-4 py-3 text-violet-300 text-xs font-mono">2K – 20K conversations</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-indigo-900/30 text-indigo-400 text-xs px-2 py-0.5 rounded-full border border-indigo-700/40">Very Good</span></td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">Review Summarization</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">Reviews with ratings → pros/cons summaries</td>
+            <td class="px-4 py-3 text-violet-300 text-xs font-mono">10K+ reviews</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-indigo-900/30 text-indigo-400 text-xs px-2 py-0.5 rounded-full border border-indigo-700/40">Very Good</span></td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">Email / SMS Marketing Copy</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">Segments → personalized campaigns</td>
+            <td class="px-4 py-3 text-violet-300 text-xs font-mono">1K+ profiles</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-emerald-900/30 text-emerald-400 text-xs px-2 py-0.5 rounded-full border border-emerald-700/40">Excellent</span></td>
+          </tr>
+          <tr class="bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold text-slate-100">Subscription Churn Prevention</td>
+            <td class="px-4 py-3 text-slate-300 text-xs">Cancellation data → retention offers</td>
+            <td class="px-4 py-3 text-violet-300 text-xs font-mono">2K – 15K interactions</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center bg-amber-900/30 text-amber-400 text-xs px-2 py-0.5 rounded-full border border-amber-700/40">Good</span></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <div>
-      <h3 class="text-sm font-semibold text-indigo-900">Data Quality Guidelines</h3>
-      <p class="text-sm text-indigo-700 mt-1 mb-3">Follow these rules to maximise fine-tuning outcomes on limited hardware.</p>
+  </section>
+
+  <!-- Data Quality Guidelines -->
+  <section>
+    <div class="rounded-2xl border border-indigo-600/40 bg-indigo-900/15 p-5">
+      <h3 class="text-base font-semibold text-indigo-300 mb-3 flex items-center gap-2">
+        <lucide-icon [img]="CheckCircleIcon" [size]="18" class="text-indigo-400"></lucide-icon>
+        Data Quality Guidelines
+      </h3>
       <ul class="space-y-2">
-        <li class="flex items-start gap-2">
-          <lucide-icon [img]="ArrowRightIcon" [size]="14" class="text-indigo-500 mt-0.5 shrink-0"></lucide-icon>
-          <span class="text-sm text-indigo-800">Target <strong>1,000 – 50,000 high-quality examples</strong> — quality always outweighs raw quantity.</span>
+        <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <lucide-icon [img]="ArrowRightIcon" [size]="14" class="text-indigo-400 mt-0.5 shrink-0"></lucide-icon>
+          Target <strong class="text-slate-100">1,000 – 50,000 high-quality examples</strong> — quality outweighs quantity.
         </li>
-        <li class="flex items-start gap-2">
-          <lucide-icon [img]="ArrowRightIcon" [size]="14" class="text-indigo-500 mt-0.5 shrink-0"></lucide-icon>
-          <span class="text-sm text-indigo-800">Each row must be a complete <strong>instruction-completion pair</strong> of 100 – 2,000 tokens.</span>
+        <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <lucide-icon [img]="ArrowRightIcon" [size]="14" class="text-indigo-400 mt-0.5 shrink-0"></lucide-icon>
+          Each row must be a complete <strong class="text-slate-100">instruction-completion pair</strong> of 100 – 2,000 tokens.
         </li>
-        <li class="flex items-start gap-2">
-          <lucide-icon [img]="ArrowRightIcon" [size]="14" class="text-indigo-500 mt-0.5 shrink-0"></lucide-icon>
-          <span class="text-sm text-indigo-800"><strong>Remove duplicates and low-quality entries</strong> before training — noise hurts more than it helps.</span>
+        <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <lucide-icon [img]="ArrowRightIcon" [size]="14" class="text-indigo-400 mt-0.5 shrink-0"></lucide-icon>
+          <strong class="text-slate-100">Filter to English only</strong> for multilingual datasets (unless building a multilingual model).
         </li>
-        <li class="flex items-start gap-2">
-          <lucide-icon [img]="ArrowRightIcon" [size]="14" class="text-indigo-500 mt-0.5 shrink-0"></lucide-icon>
-          <span class="text-sm text-indigo-800">Use a <strong>90 / 10 train / validation split</strong> to monitor overfitting throughout training.</span>
+        <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <lucide-icon [img]="ArrowRightIcon" [size]="14" class="text-indigo-400 mt-0.5 shrink-0"></lucide-icon>
+          Remove duplicates and low-quality entries — noise hurts more than it helps.
         </li>
-        <li class="flex items-start gap-2">
-          <lucide-icon [img]="ArrowRightIcon" [size]="14" class="text-indigo-500 mt-0.5 shrink-0"></lucide-icon>
-          <span class="text-sm text-indigo-800">Expect <strong>diminishing returns beyond ~10,000 high-quality examples</strong> — spend effort on curation, not collection.</span>
+        <li class="flex items-start gap-2 text-slate-300 text-sm">
+          <lucide-icon [img]="ArrowRightIcon" [size]="14" class="text-indigo-400 mt-0.5 shrink-0"></lucide-icon>
+          Use a <strong class="text-slate-100">90/10 train/validation split</strong> and monitor overfitting.
         </li>
       </ul>
     </div>
-  </div>
+  </section>
+
 </div>
