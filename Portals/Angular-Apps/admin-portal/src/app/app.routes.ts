@@ -21,6 +21,7 @@ import { IntelligentSearch } from './pages/about-data-sources/intelligent-search
 import { DbTablesComponent } from './pages/data-management/db-tables/db-tables';
 import { NikeProductsAboutComponent } from './pages/about-data-sources/nike-products/about/about';
 import { NikeLlmInferencesComponent } from './pages/about-data-sources/nike-products/llm-inferences/llm-inferences';
+import { ApacheAirflowComponent } from './pages/administration/apache-airflow/apache-airflow';
 import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -47,4 +48,5 @@ export const routes: Routes = [
   { path: 'about-data-sources/nike-products/about', component: NikeProductsAboutComponent, canActivate: [authGuard] },
   { path: 'about-data-sources/nike-products/llm-inferences', component: NikeLlmInferencesComponent, canActivate: [authGuard] },
   { path: 'about-data-sources/intelligent-search', component: IntelligentSearch, canActivate: [authGuard] },
+  { path: 'administration/apache-airflow', component: ApacheAirflowComponent, canActivate: [authGuard] },
 ];

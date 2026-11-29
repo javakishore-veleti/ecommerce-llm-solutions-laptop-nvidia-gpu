@@ -91,6 +91,12 @@ export class LeftNav {
         { label: 'LLM Inferences', route: '/about-data-sources/nike-products/llm-inferences', icon: this.CpuIcon },
       ],
     },
+    {
+      title: 'Administration',
+      items: [
+        { label: 'Apache Airflow', route: '/administration/apache-airflow', icon: this.WorkflowIcon },
+      ],
+    },
   ];
 
   constructor(private router: Router) {}

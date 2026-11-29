@@ -179,15 +179,11 @@ export class NikeLlmInferencesComponent {
     },
   ];
 
-  workflowSteps = [
-    { step: '1', label: 'Trigger Airflow DAG', description: 'Manual or scheduled trigger to download nike_sample_sizes_2026-11-13.csv from HuggingFace' },
-    { step: '2', label: 'Download to Local Storage', description: 'Save to ~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/ folder' },
-    { step: '3', label: 'Insert dataset Row', description: 'Create entry in dataset table in MasterData DB with metadata (name, source, version, row count)' },
-    { step: '4', label: 'Insert dataset_ingest Row', description: 'Record ingestion: storage location (local path), timestamp, file hash, status' },
-    { step: '5', label: 'Insert dataset_wf_exec Row', description: 'Link workflow execution ID to dataset, purpose = "download", status tracking' },
-    { step: '6', label: 'Load into PostgreSQL', description: 'Parse CSV, create nike_sizes table, insert 66,431 rows into MasterData DB' },
-    { step: '7', label: 'Generate Embeddings', description: 'Embed product descriptions via nomic-embed-text, store in ChromaDB for RAG' },
-    { step: '8', label: 'Mark Complete', description: 'Update dataset_ingest status to "completed", dataset_wf_exec to "success"' },
+  airflowDags = [
+    { dagId: 'nike_sizes_download_dag', label: 'Download CSV from HuggingFace', description: 'Downloads nike_sample_sizes_2026-11-13.csv to ~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/. Creates dataset and dataset_ingest rows in MasterData DB.', color: 'amber' },
+    { dagId: 'nike_sizes_postgres_ingest_dag', label: 'Ingest into PostgreSQL', description: 'Parses CSV, creates nike_sizes table, inserts 66,431 rows into MasterData PostgreSQL DB.', color: 'blue' },
+    { dagId: 'nike_chromadb_embeddings_dag', label: 'ChromaDB Embeddings (Local)', description: 'Generates embeddings via nomic-embed-text (Ollama), stores in local ChromaDB collection for semantic search and RAG.', color: 'emerald' },
+    { dagId: 'nike_pgvector_embeddings_dag', label: 'PgVector Embeddings (PostgreSQL)', description: 'Generates same embeddings, stores in PgVector extension in PostgreSQL. Supports local, AWS RDS, Azure, or GCP — configured via .env.', color: 'purple' },
   ];
 
   scrollToSection(id: string): void {
