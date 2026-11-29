@@ -87,9 +87,9 @@ export class NikeLlmInferencesComponent {
       description: 'Ask "What is the cheapest country to buy style IB1873-001?" — LLM converts currencies, compares prices, and returns a ranked answer.',
     },
     {
-      title: 'Availability Pattern Analysis',
+      title: 'OOS Rate by Country Report',
       icon: this.BarChart3,
-      description: 'Generate natural language reports from scraped availability snapshots: "At collection time, 60% of sizes in Australia showed HIGH availability, while Singapore had 35% OOS." Note: this is website availability data, not real warehouse inventory.',
+      description: 'Generate a per-country OOS breakdown from the scraped snapshot: "At collection time, Australia had 8% of sizes marked OOS, while Singapore had 35% OOS — largest gaps in sizes US 11–13." Based on website-listed stock_level, not warehouse data.',
     },
     {
       title: 'Product Search & Discovery',
