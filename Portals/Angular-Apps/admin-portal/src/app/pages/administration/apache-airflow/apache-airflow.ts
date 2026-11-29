@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { LucideAngularModule } from 'lucide-angular';
 import {
@@ -71,7 +71,7 @@ export class ApacheAirflowComponent implements OnInit {
 
   private apiBase = environment.workflowsServiceUrl;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.loadVariables();
@@ -87,46 +87,56 @@ export class ApacheAirflowComponent implements OnInit {
     return value.substring(0, 3) + '***';
   }
 
-  loadVariables(): void {
+  async loadVariables(): Promise<void> {
     this.checkingStatus = true;
-    this.http.get<AirflowVarsResp>(`${this.apiBase}/airflow/variables`).subscribe({
-      next: (resp) => {
-        this.airflowReachable = resp.airflow_reachable;
-        this.allVars = resp.variables;
-        this.checkingStatus = false;
-      },
-      error: () => {
-        this.airflowReachable = null;
-        this.checkingStatus = false;
-      },
-    });
+    this.cdr.detectChanges();
+    const url = `${this.apiBase}/airflow/variables`;
+    console.log('[Airflow] loadVariables GET', url);
+    try {
+      const response = await fetch(url);
+      const resp: AirflowVarsResp = await response.json();
+      console.log('[Airflow] loadVariables OK — vars:', resp.variables?.length, 'reachable:', resp.airflow_reachable);
+      this.airflowReachable = resp.airflow_reachable;
+      this.allVars = resp.variables || [];
+      this.checkingStatus = false;
+      this.cdr.detectChanges();
+    } catch (err) {
+      console.error('[Airflow] loadVariables ERROR', err);
+      this.airflowReachable = null;
+      this.checkingStatus = false;
+      this.cdr.detectChanges();
+    }
   }
 
-  syncNow(): void {
+  async syncNow(): Promise<void> {
     this.syncStatus = 'syncing';
     this.syncError = null;
     this.syncDetails = [];
+    this.cdr.detectChanges();
 
-    this.http.post<{
-      synced: number;
-      failed: number;
-      details: { key: string; status: string; error?: string }[];
-    }>(`${this.apiBase}/airflow/sync-variables`, {}).subscribe({
-      next: (resp) => {
-        this.syncDetails = resp.details;
-        if (resp.failed === 0) {
-          this.syncStatus = 'success';
-        } else {
-          this.syncStatus = 'error';
-          this.syncError = `${resp.failed} variable(s) failed to sync`;
-        }
-        this.lastSyncTime = new Date().toLocaleString();
-        this.loadVariables();
-      },
-      error: (err) => {
+    try {
+      const response = await fetch(`${this.apiBase}/airflow/sync-variables`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}',
+      });
+      const resp = await response.json();
+      console.log('[Airflow] syncNow OK — synced:', resp.synced, 'failed:', resp.failed);
+      this.syncDetails = resp.details;
+      if (resp.failed === 0) {
+        this.syncStatus = 'success';
+      } else {
         this.syncStatus = 'error';
-        this.syncError = err.message || 'Failed to reach Workflows Service';
-      },
-    });
+        this.syncError = `${resp.failed} variable(s) failed to sync`;
+      }
+      this.lastSyncTime = new Date().toLocaleString();
+      this.cdr.detectChanges();
+      await this.loadVariables();
+    } catch (err: any) {
+      console.error('[Airflow] syncNow ERROR', err);
+      this.syncStatus = 'error';
+      this.syncError = err.message || 'Failed to reach Workflows Service';
+      this.cdr.detectChanges();
+    }
   }
 }
