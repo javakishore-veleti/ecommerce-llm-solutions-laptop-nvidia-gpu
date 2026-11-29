@@ -142,13 +142,25 @@ export class DownloadingDatasetsComponent {
           name: 'Nike Products Sample',
           provider: 'HuggingFace',
           url: 'https://huggingface.co/datasets/votiakov/nike-products-sample',
-          description: 'Sample Nike product catalog with titles, descriptions, prices, images, and categories.',
+          description: 'Sample Nike product catalog with titles, descriptions, prices, images, and categories. Good for quick prototyping before scaling to the full dataset.',
           format: 'JSON / Parquet',
           size: '~5 MB',
           useCase: 'Product description generation, catalog enrichment, semantic search prototyping.',
           license: 'CC BY 4.0',
           llmApproach:
             'Ideal small dataset for rapid prototyping. QLoRA fine-tune Phi-3-mini or Mistral-7B with Unsloth on product title → description pairs. Build a ChromaDB vector store for semantic search. Test with Ollama locally, then compare against Claude API or AWS Bedrock for quality benchmarking.',
+        },
+        {
+          name: 'Nike Full Product Catalog (CartPie)',
+          provider: 'CartPie',
+          url: 'https://cartpie.com/datasets/nike',
+          description: '460,000+ listings of 57,000+ products across 42 countries with 3,900,000+ sizes. The most comprehensive Nike product dataset available.',
+          format: 'CSV / JSON',
+          size: 'Large (460K+ listings)',
+          useCase: 'Multi-country catalog enrichment, size/fit recommendation, pricing analysis, product description generation at scale.',
+          license: 'CartPie License',
+          llmApproach:
+            'Filter to English-language listings. QLoRA fine-tune Mistral-7B or Llama-3.1-8B with Unsloth on product title → description pairs across categories. Build a ChromaDB vector store with multi-country product embeddings for cross-market semantic search. Train a size recommendation model using the 3.9M+ size records. Serve via Ollama locally or deploy to AWS Bedrock for production.',
         },
         {
           name: 'Instacart Market Basket',
