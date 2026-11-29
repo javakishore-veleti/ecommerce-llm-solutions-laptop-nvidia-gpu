@@ -1,13 +1,13 @@
 <div class="p-6 space-y-8">
 
   <!-- Page Header -->
-  <div class="rounded-2xl bg-gradient-to-r from-indigo-600 to-indigo-500 border border-indigo-400 p-8">
-    <div class="flex items-center gap-3 mb-2">
-      <lucide-icon [img]="Cpu" class="text-slate-800 w-7 h-7"></lucide-icon>
-      <h1 class="text-3xl font-bold text-slate-800">LLM Inferences — Nike Products</h1>
-    </div>
-    <p class="text-indigo-100 text-lg mt-1">Running local LLM inference on 66,431 Nike size rows across 42 countries</p>
-    <p class="text-indigo-200 text-sm mt-2">Dataset: nike_sample_sizes_2026-11-13.csv — one row per size per country, with GTIN, SKU, stock levels, and pricing</p>
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+      <lucide-icon [img]="Cpu" class="text-indigo-600" [size]="26"></lucide-icon>
+      LLM Inferences — Nike Products
+    </h1>
+    <p class="mt-1 text-slate-500 text-sm">Running local LLM inference on 66,431 Nike size rows across 42 countries</p>
+    <p class="text-slate-400 text-xs mt-1">Dataset: nike_sample_sizes_2026-11-13.csv — one row per size per country, with GTIN, SKU, stock levels, and pricing</p>
   </div>
 
   <!-- Table of Contents -->

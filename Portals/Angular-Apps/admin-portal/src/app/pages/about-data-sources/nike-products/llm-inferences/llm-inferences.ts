@@ -99,7 +99,7 @@ export class NikeLlmInferencesComponent {
 
   techStack = [
     { category: 'Data Storage', tools: 'PostgreSQL (structured), ChromaDB (embeddings)', purpose: 'Store 66K size rows + product embeddings for RAG' },
-    { category: 'Local Inference', tools: 'Ollama, vLLM, llama.cpp', purpose: 'Serve GGUF quantized models on RTX 5070 Ti' },
+    { category: 'Local Inference', tools: 'Ollama, vLLM, llama.cpp, TGI', purpose: 'Serve GGUF/GPTQ quantized models on RTX 5070 Ti — inference server is configurable via .env' },
     { category: 'Agent Framework', tools: 'LangChain, LangGraph, Strands SDK', purpose: 'Orchestrate tool calls between LLM and data sources' },
     { category: 'Embedding Model', tools: 'nomic-embed-text, all-MiniLM-L6-v2', purpose: 'Generate product description vectors for semantic search' },
     { category: 'Workflow Orchestration', tools: 'Apache Airflow', purpose: 'Schedule dataset downloads, ingestion, and LLM batch jobs' },
@@ -125,7 +125,7 @@ export class NikeLlmInferencesComponent {
       vramUsage: '~5.5 GB',
       color: 'indigo',
       useCases: ['Price comparison queries', 'Size availability summaries', 'Structured JSON extraction'],
-      approach: 'Load via Ollama. Use system prompt with Nike schema context. RAG pipeline retrieves relevant size rows from ChromaDB, Mistral generates natural language answer. Best for instruction-following tasks with structured data.',
+      approach: 'Serve via Ollama, vLLM, or llama.cpp (configurable). Use system prompt with Nike schema context. RAG pipeline retrieves relevant size rows from ChromaDB, Mistral generates natural language answer. Best for instruction-following tasks with structured data.',
     },
     {
       family: 'DeepSeek 7B',
@@ -135,7 +135,7 @@ export class NikeLlmInferencesComponent {
       vramUsage: '~5.5 GB',
       color: 'emerald',
       useCases: ['SQL query generation from natural language', 'Data analysis scripts', 'Complex reasoning over pricing data'],
-      approach: 'Strong at generating SQL queries against the Nike sizes table. User asks "which country has cheapest price for style X?" → DeepSeek generates SQL → executes against PostgreSQL → LLM summarizes result. MoE architecture efficient on GPU.',
+      approach: 'Serve via Ollama, vLLM, or llama.cpp. Strong at generating SQL queries against the Nike sizes table. User asks "which country has cheapest price for style X?" → DeepSeek generates SQL → executes against PostgreSQL → LLM summarizes result. MoE architecture efficient on GPU.',
     },
     {
       family: 'Llama 3.1 8B',
@@ -145,7 +145,7 @@ export class NikeLlmInferencesComponent {
       vramUsage: '~6 GB',
       color: 'blue',
       useCases: ['General product Q&A', 'Multi-step reasoning', 'Report generation'],
-      approach: 'Best general-purpose model for the Nike dataset. Use as the primary agent LLM in LangChain. Handles multi-turn conversations about products, generates inventory reports, and supports tool calling for database lookups.',
+      approach: 'Serve via Ollama, vLLM, or llama.cpp. Best general-purpose model for the Nike dataset. Use as the primary agent LLM in LangChain. Handles multi-turn conversations about products, generates inventory reports, and supports tool calling for database lookups.',
     },
     {
       family: 'Phi-3 Mini',
@@ -155,7 +155,7 @@ export class NikeLlmInferencesComponent {
       vramUsage: '~3.5 GB',
       color: 'purple',
       useCases: ['Fast size lookups', 'Simple availability checks', 'Edge/low-latency queries'],
-      approach: 'Smallest model — leaves VRAM headroom for large ChromaDB indices. Use for simple, fast queries: "Is style X available in size 10 in US?" Ideal for high-throughput, low-complexity inference where speed matters over depth.',
+      approach: 'Serve via Ollama, vLLM, or llama.cpp. Smallest model — leaves VRAM headroom for large ChromaDB indices. Use for simple, fast queries: "Is style X available in size 10 in US?" Ideal for high-throughput, low-complexity inference where speed matters over depth.',
     },
     {
       family: 'Gemma 2 9B',
@@ -165,7 +165,7 @@ export class NikeLlmInferencesComponent {
       vramUsage: '~6.5 GB',
       color: 'rose',
       useCases: ['Multilingual product queries', 'Cross-country analysis', 'Embedding generation'],
-      approach: 'Strong multilingual capability — useful for Nike data that spans 42 countries with local-language descriptions. Generate embeddings for semantic search across languages. Good for "find similar products" across markets.',
+      approach: 'Serve via Ollama, vLLM, or llama.cpp. Strong multilingual capability — useful for Nike data that spans 42 countries with local-language descriptions. Generate embeddings for semantic search across languages. Good for "find similar products" across markets.',
     },
     {
       family: 'Qwen 2.5 7B',
@@ -175,7 +175,7 @@ export class NikeLlmInferencesComponent {
       vramUsage: '~5.5 GB',
       color: 'amber',
       useCases: ['Multilingual size queries', 'Asian market analysis', 'Code generation for data pipelines'],
-      approach: 'Excellent for Asian market analysis (JP, KR, CN, TW, TH, VN, SG, MY, PH, ID, IN). Strong at generating Python/SQL code for data processing. Use for "analyze Nike pricing trends across Asian markets" type queries.',
+      approach: 'Serve via Ollama, vLLM, or llama.cpp. Excellent for Asian market analysis (JP, KR, CN, TW, TH, VN, SG, MY, PH, ID, IN). Strong at generating Python/SQL code for data processing. Use for "analyze Nike pricing trends across Asian markets" type queries.',
     },
   ];
 
@@ -183,7 +183,7 @@ export class NikeLlmInferencesComponent {
     { dagId: 'nike_sizes_download_dag', label: '#1 — Download CSV from HuggingFace', description: 'Downloads nike_sample_sizes_2026-11-13.csv to ~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/. Creates dataset and dataset_ingest rows in MasterData DB.', color: 'amber' },
     { dagId: 'nike_sizes_postgres_ingest_dag', label: '#2 — Ingest into PostgreSQL', description: 'Parses CSV, creates nike_sizes table, inserts 66,431 rows into MasterData PostgreSQL DB.', color: 'blue' },
     { dagId: 'nike_chromadb_collection_dag', label: '#3 — Create ChromaDB Collection', description: 'Creates the ChromaDB collection "nike_products" with metadata schema (style_color, product_name, country, price, currency, stock_level). Idempotent — skips if collection exists.', color: 'teal' },
-    { dagId: 'nike_chromadb_embeddings_dag', label: '#4 — Generate ChromaDB Embeddings', description: 'Generates embeddings via nomic-embed-text (Ollama), stores vectors in the ChromaDB collection created by DAG #3. Used for semantic search and RAG.', color: 'emerald' },
+    { dagId: 'nike_chromadb_embeddings_dag', label: '#4 — Generate ChromaDB Embeddings', description: 'Generates embeddings via the configured embedding model and inference server (Ollama, vLLM, or llama.cpp — set in .env), stores vectors in the ChromaDB collection created by DAG #3. Used for semantic search and RAG.', color: 'emerald' },
     { dagId: 'nike_pgvector_embeddings_dag', label: '#5 — Generate PgVector Embeddings', description: 'Generates same embeddings, stores in PgVector extension in PostgreSQL. Runs in parallel with DAGs #3–#4. Supports local, AWS RDS, Azure, or GCP — configured via .env.', color: 'purple' },
   ];
 
