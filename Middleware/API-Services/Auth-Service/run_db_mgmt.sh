@@ -33,10 +33,17 @@ if [ "$DB_TYPE" = "postgres" ]; then
 
     # Create dedicated schema for this service
     $psql_base -c "CREATE SCHEMA IF NOT EXISTS $pg_schema;" 2>/dev/null
-    echo "Schema: $pg_schema"
+    echo "Primary schema: $pg_schema"
 
-    # All subsequent commands use the service schema
-    psql_cmd="$psql_base -c \"SET search_path TO $pg_schema, public;\""
+    # Create any additional schemas defined as POSTGRES_SCHEMA_* in .env
+    for extra_schema_var in $(env | grep '^POSTGRES_SCHEMA_' | grep -v '^POSTGRES_SCHEMA=' | cut -d= -f1); do
+        extra_schema="${!extra_schema_var}"
+        if [ -n "$extra_schema" ] && [ "$extra_schema" != "$pg_schema" ]; then
+            $psql_base -c "CREATE SCHEMA IF NOT EXISTS $extra_schema;" 2>/dev/null
+            echo "Additional schema: $extra_schema (from $extra_schema_var)"
+        fi
+    done
+
     # Helper: run SQL in schema context
     run_in_schema() {
         $psql_base -c "SET search_path TO $pg_schema, public; $1"
