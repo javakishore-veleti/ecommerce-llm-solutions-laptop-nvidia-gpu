@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Router } from '@angular/router';
 import { NgClass } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import {
@@ -67,7 +68,11 @@ export class NikeWfExecLogComponent implements OnInit {
 
   allLogs: WfExecLogRecord[] = [];
 
-  constructor(private workflowService: WorkflowService, private cdr: ChangeDetectorRef) {}
+  constructor(private workflowService: WorkflowService, private cdr: ChangeDetectorRef, private router: Router) {}
+
+  viewDetail(logId: number): void {
+    this.router.navigate(['/about-data-sources/nike-products/wf-exec-log', logId]);
+  }
 
   ngOnInit(): void {
     this.fetchLogs();

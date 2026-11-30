@@ -23,6 +23,7 @@ import { NikeProductsAboutComponent } from './pages/about-data-sources/nike-prod
 import { NikeLlmInferencesComponent } from './pages/about-data-sources/nike-products/llm-inferences/llm-inferences';
 import { NikeAirflowDagsComponent } from './pages/about-data-sources/nike-products/airflow-dags/airflow-dags';
 import { NikeWfExecLogComponent } from './pages/about-data-sources/nike-products/wf-exec-log/wf-exec-log';
+import { NikeWfExecLogDetailComponent } from './pages/about-data-sources/nike-products/wf-exec-log-detail/wf-exec-log-detail';
 import { ApacheAirflowComponent } from './pages/administration/apache-airflow/apache-airflow';
 import { SystemSettingsComponent } from './pages/administration/system-settings/system-settings';
 import { SystemSettingsDetailComponent } from './pages/administration/system-settings-detail/system-settings-detail';
@@ -53,6 +54,7 @@ export const routes: Routes = [
   { path: 'about-data-sources/nike-products/llm-inferences', component: NikeLlmInferencesComponent, canActivate: [authGuard] },
   { path: 'about-data-sources/nike-products/airflow-dags', component: NikeAirflowDagsComponent, canActivate: [authGuard] },
   { path: 'about-data-sources/nike-products/wf-exec-log', component: NikeWfExecLogComponent, canActivate: [authGuard] },
+  { path: 'about-data-sources/nike-products/wf-exec-log/:id', component: NikeWfExecLogDetailComponent, canActivate: [authGuard] },
   { path: 'about-data-sources/intelligent-search', component: IntelligentSearch, canActivate: [authGuard] },
   { path: 'administration/apache-airflow', component: ApacheAirflowComponent, canActivate: [authGuard] },
   { path: 'administration/system-settings', component: SystemSettingsComponent, canActivate: [authGuard] },

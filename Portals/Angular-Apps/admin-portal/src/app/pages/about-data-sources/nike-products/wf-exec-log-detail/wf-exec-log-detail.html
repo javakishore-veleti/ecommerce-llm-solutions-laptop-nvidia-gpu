@@ -1,0 +1,193 @@
+<div class="p-6 space-y-6">
+
+  <!-- Back + Header -->
+  <div class="flex items-center gap-4">
+    <button
+      (click)="goBack()"
+      class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 text-slate-600 text-sm font-medium hover:bg-slate-200 border border-slate-200 transition-colors cursor-pointer">
+      <lucide-icon [img]="ArrowLeft" [size]="14"></lucide-icon>
+      Back
+    </button>
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+        <lucide-icon [img]="Play" class="text-indigo-600" [size]="26"></lucide-icon>
+        Execution Log #{{ logId }}
+      </h1>
+      <p class="mt-0.5 text-slate-500 text-sm">Workflow execution detail view</p>
+    </div>
+  </div>
+
+  <!-- Loading / Error -->
+  @if (loading) {
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-8 text-center">
+      <p class="text-slate-500 text-sm">Loading execution log...</p>
+    </div>
+  }
+  @if (errorMessage) {
+    <div class="rounded-2xl border border-red-200 bg-red-50 p-4">
+      <p class="text-red-700 text-sm">{{ errorMessage }}</p>
+    </div>
+  }
+
+  @if (detail) {
+    <!-- Overview Card -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="FileText" class="text-indigo-600" [size]="18"></lucide-icon>
+        <h2 class="text-base font-semibold text-slate-800">Overview</h2>
+      </div>
+      <div class="p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">ID</p>
+            <p class="text-sm text-slate-700 font-mono">{{ detail.id }}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">DAG ID</p>
+            <p class="text-sm text-indigo-700 font-mono">{{ detail.wf_id }}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Engine</p>
+            <p class="text-sm text-slate-700">{{ detail.wf_engine }}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Dataset Category</p>
+            <p class="text-sm text-slate-700">{{ detail.dataset_category }}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Sub Category</p>
+            <p class="text-sm text-slate-700">{{ detail.dataset_sub_category }}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Purpose</p>
+            <p class="text-sm text-slate-700">{{ detail.purpose }}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Status</p>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium border" [ngClass]="statusClass(detail.status)">
+              {{ detail.status }}
+            </span>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Final Status</p>
+            @if (detail.final_status) {
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-medium border" [ngClass]="statusClass(detail.final_status)">
+                {{ detail.final_status }}
+              </span>
+            } @else {
+              <p class="text-sm text-slate-400">—</p>
+            }
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Started At</p>
+            <p class="text-sm text-slate-700 font-mono">{{ detail.started_at }}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-1">Completed At</p>
+            <p class="text-sm text-slate-700 font-mono">{{ detail.final_status_dt || '—' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Data JSON -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="Database" class="text-amber-600" [size]="18"></lucide-icon>
+        <h2 class="text-base font-semibold text-slate-800">Input Data</h2>
+        <span class="text-xs text-slate-400 ml-1">input_data_json</span>
+      </div>
+      <div class="p-6">
+        @if (getEntries(detail.input_data_json).length > 0) {
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-100">
+                  <th class="text-left px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Key</th>
+                  <th class="text-left px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (entry of getEntries(detail.input_data_json); track entry.key) {
+                  <tr class="border-b border-slate-100">
+                    <td class="px-4 py-2 font-mono text-xs text-slate-600 font-semibold">{{ entry.key }}</td>
+                    <td class="px-4 py-2 font-mono text-xs text-slate-700 break-all">{{ entry.value }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="text-sm text-slate-400">No input data recorded</p>
+        }
+      </div>
+    </div>
+
+    <!-- Runtime Data JSON -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="CheckCircle" class="text-emerald-600" [size]="18"></lucide-icon>
+        <h2 class="text-base font-semibold text-slate-800">Runtime Data</h2>
+        <span class="text-xs text-slate-400 ml-1">runtime_data_json</span>
+      </div>
+      <div class="p-6">
+        @if (getEntries(detail.runtime_data_json).length > 0) {
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-100">
+                  <th class="text-left px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Key</th>
+                  <th class="text-left px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (entry of getEntries(detail.runtime_data_json); track entry.key) {
+                  <tr class="border-b border-slate-100">
+                    <td class="px-4 py-2 font-mono text-xs text-slate-600 font-semibold">{{ entry.key }}</td>
+                    <td class="px-4 py-2 font-mono text-xs text-slate-700 break-all">{{ entry.value }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="text-sm text-slate-400">No runtime data recorded</p>
+        }
+      </div>
+    </div>
+
+    <!-- Comments JSON -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="MessageSquare" class="text-blue-600" [size]="18"></lucide-icon>
+        <h2 class="text-base font-semibold text-slate-800">Comments</h2>
+        <span class="text-xs text-slate-400 ml-1">comments_json</span>
+      </div>
+      <div class="p-6">
+        @if (getEntries(detail.comments_json).length > 0) {
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-100">
+                  <th class="text-left px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Key</th>
+                  <th class="text-left px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (entry of getEntries(detail.comments_json); track entry.key) {
+                  <tr class="border-b border-slate-100">
+                    <td class="px-4 py-2 font-mono text-xs text-slate-600 font-semibold">{{ entry.key }}</td>
+                    <td class="px-4 py-2 font-mono text-xs text-slate-700 break-all">{{ entry.value }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="text-sm text-slate-400">No comments recorded</p>
+        }
+      </div>
+    </div>
+  }
+
+</div>
