@@ -49,7 +49,7 @@ def task_log_wf_start(**context):
 @non_fatal_task
 def task_resolve_csv_path(**context):
     """Resolve the CSV path from Airflow Variables or DAG #1 output."""
-    csv_path = Variable.get("NIKE_DATASET_CSV_PATH_NIKE_PRODUCTS_66K", default_var=
+    csv_path = Variable.get("NIKE_DATASET_CSV_PATH_NIKE_PRODUCTS_66K_AIRFLOW_DOCKER_CONTAINER", default_var=
         "/opt/airflow/data/datasets/NikeProducts/nike_products_66k/nike_sample_sizes_2026-11-13.csv"
     )
     if not os.path.exists(csv_path):

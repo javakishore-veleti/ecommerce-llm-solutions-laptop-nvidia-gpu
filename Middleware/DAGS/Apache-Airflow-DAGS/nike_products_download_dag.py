@@ -53,7 +53,7 @@ def task_log_wf_start(**context):
 def task_download_dataset(**context):
     """Download dataset CSV from HuggingFace to local storage."""
     dataset_url = Variable.get("NIKE_DATASET_URL", default_var="")
-    target_dir = Variable.get("NIKE_DATASET_LOCAL_DIR_NIKE_PRODUCTS_66K", default_var=
+    target_dir = Variable.get("NIKE_DATASET_LOCAL_DIR_NIKE_PRODUCTS_66K_AIRFLOW_DOCKER_CONTAINER", default_var=
         "/opt/airflow/data/datasets/NikeProducts/nike_products_66k"
     )
     target_file = os.path.join(target_dir, "nike_sample_sizes_2026-11-13.csv")
