@@ -48,6 +48,16 @@ export class LeftNav {
       ],
     },
     {
+      title: 'Nike Products',
+      items: [
+        { label: 'About', route: '/about-data-sources/nike-products/about', icon: this.ShoppingBagIcon },
+        { label: 'Nike Datasets', route: '/about-data-sources/nike-products/nike-datasets', icon: this.HardDriveIcon },
+        { label: 'LLM Inferences', route: '/about-data-sources/nike-products/llm-inferences', icon: this.CpuIcon },
+        { label: 'Airflow DAGs', route: '/about-data-sources/nike-products/airflow-dags', icon: this.WorkflowIcon },
+        { label: 'WF Exec Log', route: '/about-data-sources/nike-products/wf-exec-log', icon: this.PlayIcon },
+      ],
+    },
+    {
       title: 'Customers',
       items: [
         { label: 'Search Customers', route: '/customers/search', icon: this.SearchIcon },
@@ -68,16 +78,6 @@ export class LeftNav {
         { label: 'Executions', route: '/data-management/workflow-executions', icon: this.PlayIcon },
         { label: 'Datasets', route: '/data-management/initial-datasets', icon: this.HardDriveIcon },
         { label: 'DB Tables', route: '/data-management/db-tables', icon: this.DatabaseIcon },
-      ],
-    },
-    {
-      title: 'Nike Products',
-      items: [
-        { label: 'About', route: '/about-data-sources/nike-products/about', icon: this.ShoppingBagIcon },
-        { label: 'Nike Datasets', route: '/about-data-sources/nike-products/nike-datasets', icon: this.HardDriveIcon },
-        { label: 'LLM Inferences', route: '/about-data-sources/nike-products/llm-inferences', icon: this.CpuIcon },
-        { label: 'Airflow DAGs', route: '/about-data-sources/nike-products/airflow-dags', icon: this.WorkflowIcon },
-        { label: 'WF Exec Log', route: '/about-data-sources/nike-products/wf-exec-log', icon: this.PlayIcon },
       ],
     },
     {
