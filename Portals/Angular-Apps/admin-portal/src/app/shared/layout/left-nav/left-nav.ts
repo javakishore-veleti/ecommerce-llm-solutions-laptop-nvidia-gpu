@@ -71,6 +71,24 @@ export class LeftNav {
       ],
     },
     {
+      title: 'Nike Products',
+      items: [
+        { label: 'About', route: '/about-data-sources/nike-products/about', icon: this.ShoppingBagIcon },
+        { label: 'Nike Datasets', route: '/about-data-sources/nike-products/nike-datasets', icon: this.HardDriveIcon },
+        { label: 'LLM Inferences', route: '/about-data-sources/nike-products/llm-inferences', icon: this.CpuIcon },
+        { label: 'Airflow DAGs', route: '/about-data-sources/nike-products/airflow-dags', icon: this.WorkflowIcon },
+        { label: 'WF Exec Log', route: '/about-data-sources/nike-products/wf-exec-log', icon: this.PlayIcon },
+      ],
+    },
+    {
+      title: 'Administration',
+      items: [
+        { label: 'Apache Airflow', route: '/administration/apache-airflow', icon: this.WorkflowIcon },
+        { label: 'App Endpoints', route: '/administration/app-endpoints', icon: this.ServerIcon },
+        { label: 'System Settings', route: '/administration/system-settings', icon: this.SettingsIcon },
+      ],
+    },
+    {
       title: 'About Data Sources',
       items: [
         { label: 'Introduction', route: '/about-data-sources/introduction', icon: this.BookOpenIcon },
@@ -83,24 +101,6 @@ export class LeftNav {
         { label: 'Reviews Agent', route: '/about-data-sources/reviews-agent', icon: this.StarIcon },
         { label: 'Fine-Tuned Agents', route: '/about-data-sources/fine-tuned-agents', icon: this.LayersIcon },
         { label: 'Intelligent Search', route: '/about-data-sources/intelligent-search', icon: this.SearchIcon },
-      ],
-    },
-    {
-      title: 'Nike Products',
-      items: [
-        { label: 'About', route: '/about-data-sources/nike-products/about', icon: this.ShoppingBagIcon },
-        { label: 'LLM Inferences', route: '/about-data-sources/nike-products/llm-inferences', icon: this.CpuIcon },
-        { label: 'Airflow DAGs', route: '/about-data-sources/nike-products/airflow-dags', icon: this.WorkflowIcon },
-        { label: 'WF Exec Log', route: '/about-data-sources/nike-products/wf-exec-log', icon: this.PlayIcon },
-        { label: 'Nike Datasets', route: '/about-data-sources/nike-products/nike-datasets', icon: this.HardDriveIcon },
-      ],
-    },
-    {
-      title: 'Administration',
-      items: [
-        { label: 'Apache Airflow', route: '/administration/apache-airflow', icon: this.WorkflowIcon },
-        { label: 'App Endpoints', route: '/administration/app-endpoints', icon: this.ServerIcon },
-        { label: 'System Settings', route: '/administration/system-settings', icon: this.SettingsIcon },
       ],
     },
   ];
