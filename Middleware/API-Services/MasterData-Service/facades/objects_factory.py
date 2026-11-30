@@ -4,6 +4,8 @@ from facades.subscription.interface import SubscriptionFacade
 from facades.subscription.impl import SubscriptionFacadeImpl
 from facades.settings.interface import SettingsFacade
 from facades.settings.impl import SettingsFacadeImpl
+from facades.app_end_point_def.interface import AppEndPointDefFacade
+from facades.app_end_point_def.impl import AppEndPointDefFacadeImpl
 
 
 class FacadeObjectsFactory:
@@ -21,6 +23,7 @@ class FacadeObjectsFactory:
             ProductFacade: ProductFacadeImpl(),
             SubscriptionFacade: SubscriptionFacadeImpl(),
             SettingsFacade: SettingsFacadeImpl(),
+            AppEndPointDefFacade: AppEndPointDefFacadeImpl(),
         }
 
     def lookup(self, interface_cls):

@@ -3,12 +3,14 @@ from typing import Optional
 from common.dtos.product_dto import ProductReq, ProductResp, ProductListResp, ProductCtx
 from common.dtos.subscription_dto import SubscriptionReq, SubscriptionResp, SubscriptionListResp, SubscriptionCtx
 from common.dtos.settings_dto import SettingsReq, SettingsResp, SettingsListResp, SettingsCtx
+from common.dtos.app_end_point_def_dto import AppEndPointDefReq, AppEndPointDefResp, AppEndPointDefListResp, AppEndPointDefCtx
 from common.constants.runtime_constants import RuntimeConstants
 from common.logger import get_logger
 from facades.objects_factory import FacadeObjectsFactory
 from facades.product.interface import ProductFacade
 from facades.subscription.interface import SubscriptionFacade
 from facades.settings.interface import SettingsFacade
+from facades.app_end_point_def.interface import AppEndPointDefFacade
 
 logger = get_logger("api.routes")
 
@@ -221,4 +223,78 @@ def create_settings(req: SettingsReq):
         raise HTTPException(status_code=400, detail=ctx.resp.error_message)
 
     logger.info("POST /settings — SUCCESS — id=%s", ctx.resp.id)
+    return ctx.resp
+
+
+# ---- App EndPoint Def Endpoints ----
+
+@router.get("/app-end-point-defs", response_model=AppEndPointDefListResp, tags=["app-end-point-defs"],
+            summary="Get recent app endpoint definitions",
+            description="Returns up to 100 most recent app endpoint definitions with optional filtering.")
+def get_recent_app_end_point_defs(
+    name: Optional[str] = Query(None),
+    category: Optional[str] = Query(None),
+    end_point_type: Optional[str] = Query(None),
+    created_at_from: Optional[str] = Query(None),
+    created_at_to: Optional[str] = Query(None),
+    updated_at_from: Optional[str] = Query(None),
+    updated_at_to: Optional[str] = Query(None),
+    limit: int = Query(100, ge=1, le=500),
+):
+    logger.info("GET /app-end-point-defs")
+    facade: AppEndPointDefFacade = _facade_factory.lookup(AppEndPointDefFacade)
+    ctx = AppEndPointDefCtx(req=AppEndPointDefReq(
+        name_filter=name,
+        category_filter=category,
+        end_point_type_filter=end_point_type,
+        created_at_from=created_at_from,
+        created_at_to=created_at_to,
+        updated_at_from=updated_at_from,
+        updated_at_to=updated_at_to,
+        limit=limit,
+    ))
+    result = facade.get_recent_app_end_point_defs(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.list_resp.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=400, detail=ctx.list_resp.error_message)
+
+    logger.info("GET /app-end-point-defs — SUCCESS — count=%d", len(ctx.list_resp.endpoints))
+    return ctx.list_resp
+
+
+@router.get("/app-end-point-defs/{endpoint_id}", response_model=AppEndPointDefResp, tags=["app-end-point-defs"],
+            summary="Get app endpoint definition by ID",
+            description="Returns the full detail for a specific app endpoint definition.")
+def get_app_end_point_def_by_id(endpoint_id: int):
+    logger.info("GET /app-end-point-defs/%s", endpoint_id)
+    facade: AppEndPointDefFacade = _facade_factory.lookup(AppEndPointDefFacade)
+    ctx = AppEndPointDefCtx(req=AppEndPointDefReq(id=endpoint_id))
+    result = facade.get_app_end_point_def_by_id(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.resp.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=404, detail=ctx.resp.error_message)
+
+    logger.info("GET /app-end-point-defs/%s — SUCCESS", endpoint_id)
+    return ctx.resp
+
+
+@router.post("/app-end-point-defs", response_model=AppEndPointDefResp, tags=["app-end-point-defs"],
+             summary="Create an app endpoint definition",
+             description="Creates a new app endpoint definition entry.")
+def create_app_end_point_def(req: AppEndPointDefReq):
+    logger.info("POST /app-end-point-defs — name=%s", req.name)
+    facade: AppEndPointDefFacade = _facade_factory.lookup(AppEndPointDefFacade)
+    ctx = AppEndPointDefCtx(req=req)
+    result = facade.create_app_end_point_def(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.resp.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=400, detail=ctx.resp.error_message)
+
+    logger.info("POST /app-end-point-defs — SUCCESS — id=%s", ctx.resp.id)
     return ctx.resp

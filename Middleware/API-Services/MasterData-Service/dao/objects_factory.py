@@ -4,6 +4,8 @@ from dao.subscription.interface import SubscriptionDao
 from dao.subscription.impl import SubscriptionDaoImpl
 from dao.settings.interface import SettingsDao
 from dao.settings.impl import SettingsDaoImpl
+from dao.app_end_point_def.interface import AppEndPointDefDao
+from dao.app_end_point_def.impl import AppEndPointDefDaoImpl
 
 
 class DaoObjectsFactory:
@@ -21,6 +23,7 @@ class DaoObjectsFactory:
             ProductDao: ProductDaoImpl(),
             SubscriptionDao: SubscriptionDaoImpl(),
             SettingsDao: SettingsDaoImpl(),
+            AppEndPointDefDao: AppEndPointDefDaoImpl(),
         }
 
     def lookup(self, interface_cls):
