@@ -20,6 +20,11 @@ class AppConfig:
         "POSTGRES_SCHEMA_NIKE_PRODUCTS_66K", "nike_products_66k"
     )
 
+    # Dataset ingest batch sizes (configurable per dataset)
+    NIKE_PRODUCTS_66K_INGEST_BATCH_SIZE = int(os.getenv(
+        "NIKE_PRODUCTS_66K_INGEST_BATCH_SIZE", "100"
+    ))
+
     @classmethod
     def get_db_url(cls) -> str:
         if cls.DB_TYPE == "postgres":

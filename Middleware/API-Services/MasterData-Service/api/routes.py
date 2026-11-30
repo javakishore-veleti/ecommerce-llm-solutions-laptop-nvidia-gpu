@@ -4,6 +4,7 @@ from common.dtos.product_dto import ProductReq, ProductResp, ProductListResp, Pr
 from common.dtos.subscription_dto import SubscriptionReq, SubscriptionResp, SubscriptionListResp, SubscriptionCtx
 from common.dtos.settings_dto import SettingsReq, SettingsResp, SettingsListResp, SettingsCtx
 from common.dtos.app_end_point_def_dto import AppEndPointDefReq, AppEndPointDefResp, AppEndPointDefListResp, AppEndPointDefCtx
+from common.dtos.nike_dataset_ingest_dto import NikeDatasetIngestBatchReq, NikeDatasetIngestBatchResp, NikeDatasetIngestStatusResp, NikeDatasetIngestCtx
 from common.constants.runtime_constants import RuntimeConstants
 from common.logger import get_logger
 from facades.objects_factory import FacadeObjectsFactory
@@ -11,6 +12,7 @@ from facades.product.interface import ProductFacade
 from facades.subscription.interface import SubscriptionFacade
 from facades.settings.interface import SettingsFacade
 from facades.app_end_point_def.interface import AppEndPointDefFacade
+from facades.nike_dataset_ingest.interface import NikeDatasetIngestFacade
 
 logger = get_logger("api.routes")
 
@@ -298,3 +300,45 @@ def create_app_end_point_def(req: AppEndPointDefReq):
 
     logger.info("POST /app-end-point-defs — SUCCESS — id=%s", ctx.resp.id)
     return ctx.resp
+
+
+# ---- Nike Products 66K Dataset Ingest Endpoints ----
+
+@router.get("/datasets/nike-products-66k/ingest-status", response_model=NikeDatasetIngestStatusResp,
+            tags=["nike-dataset-ingest"],
+            summary="Get Nike Products 66K ingest progress",
+            description="Returns the current ingest progress including rows imported, last CSV row number, and completed files.")
+def get_nike_products_66k_ingest_status():
+    logger.info("GET /datasets/nike-products-66k/ingest-status")
+    facade: NikeDatasetIngestFacade = _facade_factory.lookup(NikeDatasetIngestFacade)
+    ctx = NikeDatasetIngestCtx()
+    result = facade.get_ingest_status(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.status_resp.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=404, detail=ctx.status_resp.error_message)
+
+    logger.info("GET /datasets/nike-products-66k/ingest-status — status=%s", ctx.status_resp.status)
+    return ctx.status_resp
+
+
+@router.post("/datasets/nike-products-66k/ingest-batch", response_model=NikeDatasetIngestBatchResp,
+             tags=["nike-dataset-ingest"],
+             summary="Ingest a batch of Nike Products 66K rows",
+             description="Receives a batch of CSV rows and UPSERTs them into nike_products_66k.sizes. Updates ingest progress in app_end_point_def.")
+def ingest_nike_products_66k_batch(req: NikeDatasetIngestBatchReq):
+    logger.info("POST /datasets/nike-products-66k/ingest-batch — rows=%d offset=%d file=%s",
+                len(req.rows), req.csv_row_offset, req.file_name)
+    facade: NikeDatasetIngestFacade = _facade_factory.lookup(NikeDatasetIngestFacade)
+    ctx = NikeDatasetIngestCtx(req=req)
+    result = facade.ingest_batch(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.batch_resp.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=400, detail=ctx.batch_resp.error_message)
+
+    logger.info("POST /datasets/nike-products-66k/ingest-batch — upserted=%d total=%d",
+                ctx.batch_resp.rows_upserted, ctx.batch_resp.total_rows_imported)
+    return ctx.batch_resp

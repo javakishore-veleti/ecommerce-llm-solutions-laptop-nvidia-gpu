@@ -6,6 +6,8 @@ from dao.settings.interface import SettingsDao
 from dao.settings.impl import SettingsDaoImpl
 from dao.app_end_point_def.interface import AppEndPointDefDao
 from dao.app_end_point_def.impl import AppEndPointDefDaoImpl
+from dao.nike_dataset_ingest.interface import NikeDatasetIngestDao
+from dao.nike_dataset_ingest.impl import NikeDatasetIngestDaoImpl
 
 
 class DaoObjectsFactory:
@@ -24,6 +26,7 @@ class DaoObjectsFactory:
             SubscriptionDao: SubscriptionDaoImpl(),
             SettingsDao: SettingsDaoImpl(),
             AppEndPointDefDao: AppEndPointDefDaoImpl(),
+            NikeDatasetIngestDao: NikeDatasetIngestDaoImpl(),
         }
 
     def lookup(self, interface_cls):

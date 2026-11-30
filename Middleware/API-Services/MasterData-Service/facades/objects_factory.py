@@ -6,6 +6,8 @@ from facades.settings.interface import SettingsFacade
 from facades.settings.impl import SettingsFacadeImpl
 from facades.app_end_point_def.interface import AppEndPointDefFacade
 from facades.app_end_point_def.impl import AppEndPointDefFacadeImpl
+from facades.nike_dataset_ingest.interface import NikeDatasetIngestFacade
+from facades.nike_dataset_ingest.impl import NikeDatasetIngestFacadeImpl
 
 
 class FacadeObjectsFactory:
@@ -24,6 +26,7 @@ class FacadeObjectsFactory:
             SubscriptionFacade: SubscriptionFacadeImpl(),
             SettingsFacade: SettingsFacadeImpl(),
             AppEndPointDefFacade: AppEndPointDefFacadeImpl(),
+            NikeDatasetIngestFacade: NikeDatasetIngestFacadeImpl(),
         }
 
     def lookup(self, interface_cls):
