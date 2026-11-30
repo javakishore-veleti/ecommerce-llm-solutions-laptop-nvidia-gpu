@@ -11,3 +11,7 @@ class AirflowSyncFacade(ABC):
     @abstractmethod
     def sync_variables(self, ctx: AirflowSyncCtx) -> int:
         pass
+
+    @abstractmethod
+    def get_sync_status(self, ctx: AirflowSyncCtx) -> int:
+        pass

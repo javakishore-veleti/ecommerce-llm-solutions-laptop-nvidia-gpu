@@ -1,3 +1,17 @@
+<!-- Airflow Sync Warning -->
+@if (airflowSyncNeverRun) {
+<div class="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 flex items-center gap-3">
+  <lucide-icon [img]="AlertTriangleIcon" [size]="20" class="text-red-600 shrink-0"></lucide-icon>
+  <div class="flex-1">
+    <span class="text-sm font-semibold text-red-700">Airflow Variables have never been synced.</span>
+    <span class="text-sm text-red-600 ml-1">DAGs will not work correctly until you sync variables at least once.</span>
+  </div>
+  <a routerLink="/administration/apache-airflow" class="text-sm font-semibold text-red-700 hover:text-red-900 underline whitespace-nowrap">
+    Sync Now
+  </a>
+</div>
+}
+
 <!-- Welcome -->
 <div class="mb-8">
   <h1 class="text-2xl font-bold text-slate-800">Welcome back, Admin</h1>

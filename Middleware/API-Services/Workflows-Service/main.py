@@ -173,6 +173,16 @@ def get_airflow_variables():
     return ctx.vars_resp
 
 
+@app.get("/airflow/sync-status", tags=["airflow-sync"])
+def get_airflow_sync_status():
+    """Return the last Airflow variable sync timestamp, or null if never synced."""
+    logger.info("GET /airflow/sync-status")
+    facade: AirflowSyncFacade = _facade_factory.lookup(AirflowSyncFacade)
+    ctx = AirflowSyncCtx()
+    facade.get_sync_status(ctx)
+    return {"last_synced_at": ctx.last_synced_at}
+
+
 @app.post("/airflow/sync-variables", response_model=AirflowSyncResp, tags=["airflow-sync"])
 def sync_airflow_variables():
     """Read all AIRFLOW_VAR_* and AIRFLOW_SECRET_* from .env and push to Airflow."""
