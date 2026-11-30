@@ -258,29 +258,28 @@ LOG_LEVEL=INFO
 - Set `DB_TYPE=postgres` in `.env` to use the shared PostgreSQL container from `my-local-dev-containers`
 - `AppConfig` class in `common/config.py` reads `.env` and exposes `get_db_url()`
 
-## Database Migrations (`run_db_mgmt.sh`)
+## Database Migrations (Alembic)
 
-Each service has a `run_db_mgmt.sh` script that:
-
-1. Reads `DB_TYPE` from `.env`
-2. Runs versioned SQL migration files from `db/migrations/` in order (V001, V002, ...)
-3. Tracks applied migrations in a `schema_version` table to avoid re-running
-4. Only starts the FastAPI application (`uvicorn`) after all migrations succeed
+Each service uses **Alembic** (Python industry-standard migration tool) for all schema creation, table creation, and seed data. `run_db_mgmt.sh` runs `uv run alembic upgrade head` before starting the service.
 
 ```
 <Service-Name>/
-|-- run_db_mgmt.sh                      # Entry point: migrations + start
-|-- db/
-|   |-- migrations/
-|       |-- V001__create_xxx_table.sql   # SQLite variant
-|       |-- V001__create_xxx_table.pg.sql# PostgreSQL variant
-|       |-- V002__seed_data.sql          # SQLite variant
-|       |-- V002__seed_data.pg.sql       # PostgreSQL variant
+|-- run_db_mgmt.sh                      # Entry point: uv sync + alembic upgrade head + uvicorn
+|-- alembic.ini                         # Alembic config (points to alembic/ directory)
+|-- alembic/
+|   |-- env.py                          # Reads .env, creates schemas, runs migrations
+|   |-- script.py.mako                  # Template for new migrations
+|   |-- versions/
+|       |-- v001_create_xxx_table.py    # Migration: schema + table DDL
+|       |-- v002_seed_data.py           # Migration: seed data DML
 ```
 
-- SQLite migrations use `.sql` files; PostgreSQL migrations use `.pg.sql` files
-- Naming convention: `V<NNN>__<description>.sql` (e.g., `V001__create_users_table.sql`)
+- `alembic/env.py` reads `DB_TYPE` from `.env` — supports both SQLite and PostgreSQL
+- For PostgreSQL, `env.py` auto-creates the service schema and any `POSTGRES_SCHEMA_*` schemas from `.env`
+- Each service stores its `alembic_version` table in its own schema (e.g., `masterdata.alembic_version`)
+- Naming convention: `v<NNN>_<description>.py` (e.g., `v001_create_users_table.py`)
 - Migrations include both schema (DDL) and seed data (DML)
+- Old `db/migrations/` SQL files are kept for reference but are no longer used
 
 ## Structured Logging
 

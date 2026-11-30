@@ -66,7 +66,7 @@ export class DbTablesComponent {
         { name: 'id', type: 'UUID', description: 'Primary key' },
         { name: 'dataset_id', type: 'UUID (FK)', description: 'References dataset.id' },
         { name: 'storage_type', type: 'VARCHAR', description: 'local, aws_s3, azure_blob, gcp_storage, file_server, other' },
-        { name: 'storage_path', type: 'VARCHAR', description: 'Full path or URI (e.g., ~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/)' },
+        { name: 'storage_path', type: 'VARCHAR', description: 'Full path or URI (e.g., ~/runtime_data/datasets/NikeProducts/nike_products_66k/)' },
         { name: 'bucket_name', type: 'VARCHAR', description: 'S3 bucket / Azure container / GCS bucket (nullable for local)' },
         { name: 'file_hash', type: 'VARCHAR', description: 'SHA-256 hash of the downloaded file for integrity verification' },
         { name: 'file_size_bytes', type: 'BIGINT', description: 'File size in bytes' },

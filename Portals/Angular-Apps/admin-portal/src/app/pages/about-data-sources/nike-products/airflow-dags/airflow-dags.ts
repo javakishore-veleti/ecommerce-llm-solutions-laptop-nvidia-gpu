@@ -76,7 +76,7 @@ export class NikeAirflowDagsComponent {
       description: 'Downloads nike_sample_sizes_2026-11-13.csv from HuggingFace to local storage. Creates dataset and dataset_ingest rows in MasterData DB. Verifies file integrity with SHA-256 hash.',
       trigger: 'Manual or scheduled (on new dataset version)',
       inputs: 'HuggingFace dataset URL, target local path from .env',
-      outputs: '~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/nike_sample_sizes_2026-11-13.csv',
+      outputs: '~/runtime_data/datasets/NikeProducts/nike_products_66k/nike_sample_sizes_2026-11-13.csv',
       tags: ['nike', 'download', 'huggingface', 'dataset-ingestion'],
       color: 'amber',
     },

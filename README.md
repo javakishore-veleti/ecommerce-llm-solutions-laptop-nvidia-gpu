@@ -85,8 +85,8 @@ Middleware/API-Services/Auth-Service/
 |---------|------|---------|---------------|
 | **Auth-Service** | 8001 | JWT-based authentication, user management | `/auth/login`, `/auth/register` |
 | **Customer-Service** | 8002 | Customer profiles, subscriptions, segments | `/customers`, `/customers/{id}` |
-| **MasterData-Service** | 8003 | Products, subscriptions, country mappings (reference data) | `/products`, `/subscriptions`, `/products/bundled`, `/products/country/{code}` |
-| **Workflows-Service** | 8004 | Trigger and monitor Airflow DAGs | `/workflows/trigger`, `/workflows/status`, `/workflows/list` |
+| **MasterData-Service** | 8003 | Products, subscriptions, app endpoints, reference data | `/products`, `/subscriptions`, `/app-end-point-defs` |
+| **Workflows-Service** | 8004 | Trigger and monitor Airflow DAGs, WF execution logs | `/wf-exec-log`, `/airflow/dags`, `/airflow/sync` |
 
 ### Middleware / Agents
 
@@ -178,8 +178,9 @@ npm run local:containers:all:start
 | **API Services** | FastAPI (Python) |
 | **Workflow Orchestration** | Apache Airflow |
 | **Frontend** | Angular |
-| **Vector Database** | ChromaDB |
-| **Database** | PostgreSQL |
+| **DB Migrations** | Alembic (Python) |
+| **Vector Database** | ChromaDB, PgVector |
+| **Database** | PostgreSQL (per-service schemas) |
 | **Cache** | Redis |
 | **Observability** | Jaeger (tracing), Prometheus (metrics) |
 | **Containers** | Docker, Docker Compose |
@@ -206,9 +207,9 @@ npm run local:containers:all:start
 git clone https://github.com/javakishore-veleti/ecommerce-llm-solutions-laptop-nvidia-gpu.git
 git clone https://github.com/javakishore-veleti/my-local-dev-containers.git
 
-# 2. Start shared infrastructure
-cd my-local-dev-containers/CICD/Local
-./docker-all-up.sh
+# 2. Start shared infrastructure (creates ~/runtime_data/datasets + starts all containers)
+cd my-local-dev-containers
+bash docker-all-up.sh
 
 # 3. Install uv (if not already installed)
 curl -LsSf https://astral.sh/uv/install.sh | sh

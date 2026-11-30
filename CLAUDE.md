@@ -99,8 +99,8 @@ npm run local:containers:airflow:start
 
 - **`uv` for Python** — each service has its own isolated `.venv` and `uv.lock`. Never use pip. Run `uv sync` to install, `uv run` to execute.
 - **Python 3.11+**, Node.js 20+, Angular CLI
-- **Database migrations** — versioned SQL files in `db/migrations/` (`.sql` for SQLite, `.pg.sql` for PostgreSQL). `run_db_mgmt.sh` applies them via a `schema_version` tracking table.
-- **Service internal structure** — every service follows the same directory layout: `api/`, `facades/<aspect>/tasks/`, `dao/<aspect>/`, `common/dtos/`, `common/constants/`, `db/migrations/`. See `Design.md` for the full pattern including naming conventions.
+- **Database migrations** — Alembic (Python) manages all schema creation, table creation, and seed data. Each service has `alembic/` with `env.py` and versioned migrations in `alembic/versions/`. `run_db_mgmt.sh` runs `uv run alembic upgrade head` before starting the service. Old `db/migrations/` SQL files are kept for reference but are no longer used.
+- **Service internal structure** — every service follows the same directory layout: `api/`, `facades/<aspect>/tasks/`, `dao/<aspect>/`, `common/dtos/`, `common/constants/`, `alembic/versions/`. See `Design.md` for the full pattern including naming conventions.
 - **Adding a new aspect** — create DTO, DAO interface+impl, task interface+impls, facade interface+impl, register in both ObjectsFactory singletons, add routes.
 - **CORS** — services allow `http://localhost:4200` (Angular dev server)
 - **GPU constraint** — 12 GB VRAM, use 4-bit quantization (QLoRA) for models > 7B
