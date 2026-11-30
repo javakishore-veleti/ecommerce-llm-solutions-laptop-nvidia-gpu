@@ -58,6 +58,14 @@ export class LeftNav {
       ],
     },
     {
+      title: 'Administration',
+      items: [
+        { label: 'Apache Airflow', route: '/administration/apache-airflow', icon: this.WorkflowIcon },
+        { label: 'App Endpoints', route: '/administration/app-endpoints', icon: this.ServerIcon },
+        { label: 'System Settings', route: '/administration/system-settings', icon: this.SettingsIcon },
+      ],
+    },
+    {
       title: 'Customers',
       items: [
         { label: 'Search Customers', route: '/customers/search', icon: this.SearchIcon },
@@ -78,14 +86,6 @@ export class LeftNav {
         { label: 'Executions', route: '/data-management/workflow-executions', icon: this.PlayIcon },
         { label: 'Datasets', route: '/data-management/initial-datasets', icon: this.HardDriveIcon },
         { label: 'DB Tables', route: '/data-management/db-tables', icon: this.DatabaseIcon },
-      ],
-    },
-    {
-      title: 'Administration',
-      items: [
-        { label: 'Apache Airflow', route: '/administration/apache-airflow', icon: this.WorkflowIcon },
-        { label: 'App Endpoints', route: '/administration/app-endpoints', icon: this.ServerIcon },
-        { label: 'System Settings', route: '/administration/system-settings', icon: this.SettingsIcon },
       ],
     },
     {
