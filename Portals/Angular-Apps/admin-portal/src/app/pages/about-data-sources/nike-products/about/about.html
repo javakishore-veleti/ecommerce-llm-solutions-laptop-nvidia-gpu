@@ -180,6 +180,51 @@
     </div>
   </div>
 
+  <!-- Data Ingestion Architecture -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+      <lucide-icon [img]="Database" class="text-blue-600" [size]="18"></lucide-icon>
+      <h2 class="text-base font-semibold text-slate-800">Data Ingestion Architecture</h2>
+    </div>
+    <div class="p-6 space-y-4">
+      <div class="rounded-xl bg-blue-50 border border-blue-200 p-4 space-y-2">
+        <p class="text-sm font-semibold text-blue-800">DAG reads CSV, MasterData API persists</p>
+        <p class="text-xs text-blue-700 leading-relaxed">The Airflow DAG reads the CSV from the container volume mount, parses rows into batches, and POSTs them to the MasterData Service <span class="font-mono bg-blue-100 px-1 rounded">POST /datasets/nike-products-66k/ingest-batch</span>. MasterData performs the UPSERT — the DAG never touches the database directly. This decoupling means the same API endpoint works for batch CSV, streaming (Kafka), REST API pulls, or manual uploads.</p>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+        <h3 class="text-sm font-semibold text-slate-800 mb-2">Primary Key Consideration</h3>
+        <p class="text-xs text-slate-600 leading-relaxed mb-2">No single column is unique across the 66,431 rows:</p>
+        <table class="w-full text-xs text-slate-600 mb-2">
+          <thead>
+            <tr class="border-b border-slate-200">
+              <th class="text-left py-1 font-semibold text-slate-500">Column</th>
+              <th class="text-right py-1 font-semibold text-slate-500">Unique Values</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-slate-100"><td class="py-1 font-mono">gtin</td><td class="py-1 text-right">7,698</td></tr>
+            <tr class="border-b border-slate-100"><td class="py-1 font-mono">sku</td><td class="py-1 text-right">7,698</td></tr>
+            <tr class="border-b border-slate-100"><td class="py-1 font-mono">style_color</td><td class="py-1 text-right">987</td></tr>
+            <tr class="border-b border-slate-100"><td class="py-1 font-mono">country</td><td class="py-1 text-right">42</td></tr>
+            <tr><td class="py-1 font-mono">currency</td><td class="py-1 text-right">25</td></tr>
+          </tbody>
+        </table>
+        <p class="text-xs text-slate-600 leading-relaxed">The same GTIN repeats across countries (up to 42 times) for the same style/size with different price, stock, and currency. The smallest unique key is <span class="font-mono bg-slate-200 px-1 rounded">(gtin, country_code)</span> — this is used as the Postgres UPSERT constraint.</p>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+        <h3 class="text-sm font-semibold text-slate-800 mb-2">Resumable Batch Ingest</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Progress is tracked in the <span class="font-mono bg-slate-200 px-1 rounded">app_end_point_def.ingest_progress_json</span> JSONB field — rows imported, last CSV row number, completed files, and current file. If the DAG fails mid-ingest, the next run reads progress from the MasterData API and resumes from the last successful batch. UPSERT ensures already-inserted rows are safely updated, not duplicated.</p>
+      </div>
+
+      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
+        <h3 class="text-sm font-semibold text-amber-800 mb-2">Batch Size</h3>
+        <p class="text-xs text-amber-700 leading-relaxed">Configurable per dataset via <span class="font-mono bg-amber-100 px-1 rounded">NIKE_PRODUCTS_66K_INGEST_BATCH_SIZE</span> in <span class="font-mono bg-amber-100 px-1 rounded">.env</span> (default: 100 rows). Wider datasets need smaller batches. The DAG reads this from the ingest-status response.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- How It Runs on This Laptop -->
   <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
     <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
