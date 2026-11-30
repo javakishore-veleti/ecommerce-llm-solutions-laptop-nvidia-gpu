@@ -19,7 +19,7 @@ POSTGRES_SCHEMA = os.getenv("POSTGRES_SCHEMA", "masterdata")
 
 if DB_TYPE == "postgres":
     url = (
-        f"postgresql://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
+        f"postgresql+psycopg2://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
         f"@{POSTGRES_HOST}:{POSTGRES_PORT}/{POSTGRES_DB}"
     )
 else:
