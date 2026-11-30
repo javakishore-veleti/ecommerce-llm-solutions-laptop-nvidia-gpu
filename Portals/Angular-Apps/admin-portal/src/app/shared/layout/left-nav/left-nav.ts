@@ -92,12 +92,14 @@ export class LeftNav {
         { label: 'LLM Inferences', route: '/about-data-sources/nike-products/llm-inferences', icon: this.CpuIcon },
         { label: 'Airflow DAGs', route: '/about-data-sources/nike-products/airflow-dags', icon: this.WorkflowIcon },
         { label: 'WF Exec Log', route: '/about-data-sources/nike-products/wf-exec-log', icon: this.PlayIcon },
+        { label: 'Nike Datasets', route: '/about-data-sources/nike-products/nike-datasets', icon: this.HardDriveIcon },
       ],
     },
     {
       title: 'Administration',
       items: [
         { label: 'Apache Airflow', route: '/administration/apache-airflow', icon: this.WorkflowIcon },
+        { label: 'App Endpoints', route: '/administration/app-endpoints', icon: this.ServerIcon },
         { label: 'System Settings', route: '/administration/system-settings', icon: this.SettingsIcon },
       ],
     },

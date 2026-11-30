@@ -1,0 +1,197 @@
+<div class="p-6 space-y-6">
+
+  <!-- Page Header -->
+  <div>
+    <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+      <lucide-icon [img]="HardDrive" class="text-indigo-600" [size]="26"></lucide-icon>
+      Nike Datasets
+    </h1>
+    <p class="mt-1 text-slate-500 text-sm">App endpoint definitions filtered to category = "Nike Products". Includes dataset folders, CSV files, and partner API endpoints.</p>
+  </div>
+
+  <!-- Search Criteria Accordion -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <button
+      (click)="toggleSearch()"
+      class="w-full px-6 py-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition-colors">
+      <div class="flex items-center gap-2">
+        <lucide-icon [img]="Filter" class="text-indigo-600" [size]="18"></lucide-icon>
+        <span class="text-base font-semibold text-slate-800">Search Criteria</span>
+        <span class="text-xs text-slate-400 ml-2">Click to {{ searchExpanded ? 'collapse' : 'expand' }}</span>
+      </div>
+      <lucide-icon [img]="searchExpanded ? ChevronUp : ChevronDown" class="text-slate-400" [size]="18"></lucide-icon>
+    </button>
+    @if (searchExpanded) {
+      <div class="px-6 pb-5 border-t border-slate-100 pt-4 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Name</label>
+            <input
+              type="text"
+              [value]="searchName"
+              (input)="searchName = $any($event.target).value"
+              placeholder="e.g. Nike Products 66K"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Sub Category</label>
+            <input
+              type="text"
+              [value]="searchSubCategory"
+              (input)="searchSubCategory = $any($event.target).value"
+              placeholder="e.g. Nike Products 66K"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Endpoint Type</label>
+            <select
+              [value]="searchEndPointType"
+              (change)="searchEndPointType = $any($event.target).value"
+              class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400">
+              <option value="">All</option>
+              <option value="local_file_system">Local File System</option>
+              <option value="partner_api">Partner API</option>
+              <option value="aws_s3">AWS S3</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <button
+            (click)="applySearch()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition-colors cursor-pointer">
+            <lucide-icon [img]="Search" [size]="14"></lucide-icon>
+            Search
+          </button>
+          <button
+            (click)="clearSearch()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 text-slate-600 text-sm font-medium hover:bg-slate-200 border border-slate-200 transition-colors cursor-pointer">
+            <lucide-icon [img]="RefreshCw" [size]="14"></lucide-icon>
+            Clear
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Loading / Error -->
+  @if (loading) {
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-8 text-center">
+      <p class="text-slate-500 text-sm">Loading Nike datasets...</p>
+    </div>
+  }
+  @if (errorMessage) {
+    <div class="rounded-2xl border border-red-200 bg-red-50 p-4">
+      <p class="text-red-700 text-sm">{{ errorMessage }}</p>
+    </div>
+  }
+
+  <!-- Results Table -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <lucide-icon [img]="HardDrive" class="text-indigo-600" [size]="18"></lucide-icon>
+        <h2 class="text-base font-semibold text-slate-800">Datasets</h2>
+        <span class="text-xs text-slate-400 ml-2">{{ filteredRows.length }} records</span>
+      </div>
+      <div class="text-xs text-slate-400">
+        Page {{ currentPage }} of {{ totalPages }}
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-100">
+            <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide whitespace-nowrap"></th>
+            @for (col of columns; track col.key) {
+              <th
+                (click)="toggleSort(col.key)"
+                class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide cursor-pointer hover:text-slate-700 select-none whitespace-nowrap">
+                <span class="inline-flex items-center gap-1">
+                  {{ col.label }}
+                  @if (sortColumn === col.key) {
+                    <lucide-icon [img]="sortDir === 'asc' ? ChevronUp : ChevronDown" class="text-indigo-600" [size]="12"></lucide-icon>
+                  } @else {
+                    <lucide-icon [img]="ArrowUpDown" class="text-slate-300" [size]="12"></lucide-icon>
+                  }
+                </span>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of pagedRows; track row.id; let last = $last) {
+            <tr [class.border-b]="!last" class="border-slate-100 hover:bg-slate-50 transition-colors">
+              <td class="px-4 py-3">
+                <button
+                  (click)="viewDetail(row.id)"
+                  class="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-medium border border-indigo-200 hover:bg-indigo-100 transition-colors cursor-pointer whitespace-nowrap">
+                  View
+                </button>
+              </td>
+              <td class="px-4 py-3 text-slate-600 font-mono text-xs">{{ row.id }}</td>
+              <td class="px-4 py-3 font-medium text-slate-800 text-xs">{{ row.name }}</td>
+              <td class="px-4 py-3">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-medium border" [ngClass]="typeClass(row.end_point_type)">
+                  {{ row.end_point_type }}
+                </span>
+              </td>
+              <td class="px-4 py-3 text-slate-600 text-xs">{{ row.sub_category || '—' }}</td>
+              <td class="px-4 py-3 text-slate-500 text-xs">{{ row.primary_tag || '—' }}</td>
+              <td class="px-4 py-3 text-slate-500 text-xs font-mono truncate max-w-[200px]" [title]="row.source_location">{{ row.source_location || '—' }}</td>
+              <td class="px-4 py-3 text-slate-500 text-xs font-mono truncate max-w-[200px]" [title]="row.destination_location">{{ row.destination_location || '—' }}</td>
+              <td class="px-4 py-3 text-slate-600 text-xs whitespace-nowrap">{{ row.updated_at }}</td>
+            </tr>
+          }
+          @if (pagedRows.length === 0) {
+            <tr>
+              <td colspan="9" class="px-4 py-8 text-center text-slate-400 text-sm">No Nike datasets found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    @if (totalPages > 1) {
+      <div class="px-6 py-3 border-t border-slate-100 flex items-center justify-between">
+        <div class="text-xs text-slate-400">
+          Showing {{ (currentPage - 1) * pageSize + 1 }}–{{ currentPage * pageSize > filteredRows.length ? filteredRows.length : currentPage * pageSize }} of {{ filteredRows.length }}
+        </div>
+        <div class="flex items-center gap-1">
+          <button
+            (click)="goToPage(currentPage - 1)"
+            [disabled]="currentPage === 1"
+            class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors">
+            <lucide-icon [img]="ChevronLeft" [size]="14" class="text-slate-500"></lucide-icon>
+          </button>
+          @for (p of [].constructor(totalPages); track $index) {
+            <button
+              (click)="goToPage($index + 1)"
+              class="px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer"
+              [ngClass]="{
+                'bg-indigo-600 text-white border-indigo-600': currentPage === $index + 1,
+                'bg-white text-slate-600 border-slate-200 hover:bg-slate-100': currentPage !== $index + 1
+              }">
+              {{ $index + 1 }}
+            </button>
+          }
+          <button
+            (click)="goToPage(currentPage + 1)"
+            [disabled]="currentPage === totalPages"
+            class="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition-colors">
+            <lucide-icon [img]="ChevronRight" [size]="14" class="text-slate-500"></lucide-icon>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Info Note -->
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-5">
+    <p class="text-xs text-slate-500 leading-relaxed">
+      This page shows only <span class="font-semibold">Nike Products</span> app endpoint definitions (category = "Nike Products").
+      Click <span class="font-semibold">View</span> to see full endpoint details including source/destination locations and tags.
+    </p>
+  </div>
+
+</div>

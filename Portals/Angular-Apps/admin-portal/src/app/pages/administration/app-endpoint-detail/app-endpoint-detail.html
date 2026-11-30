@@ -1,0 +1,116 @@
+<div class="p-6 space-y-6">
+
+  <!-- Back + Header -->
+  <div>
+    <button
+      (click)="goBack()"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium hover:bg-slate-200 border border-slate-200 transition-colors cursor-pointer mb-4">
+      <lucide-icon [img]="ArrowLeft" [size]="14"></lucide-icon>
+      Back to App Endpoints
+    </button>
+    <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+      <lucide-icon [img]="Server" class="text-indigo-600" [size]="26"></lucide-icon>
+      Endpoint Detail
+    </h1>
+  </div>
+
+  <!-- Loading / Error -->
+  @if (loading) {
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-8 text-center">
+      <p class="text-slate-500 text-sm">Loading endpoint detail...</p>
+    </div>
+  }
+  @if (errorMessage) {
+    <div class="rounded-2xl border border-red-200 bg-red-50 p-4">
+      <p class="text-red-700 text-sm">{{ errorMessage }}</p>
+    </div>
+  }
+
+  @if (record) {
+    <!-- Overview Card -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="Server" class="text-indigo-600" [size]="18"></lucide-icon>
+        <h2 class="text-base font-semibold text-slate-800">{{ record.name }}</h2>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-medium border ml-2" [ngClass]="typeClass(record.end_point_type)">
+          {{ record.end_point_type }}
+        </span>
+      </div>
+      <div class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">ID</span>
+              <p class="text-sm text-slate-700 font-mono mt-0.5">{{ record.id }}</p>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Description</span>
+              <p class="text-sm text-slate-700 mt-0.5">{{ record.description || '—' }}</p>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Category</span>
+              <p class="text-sm text-slate-700 mt-0.5">{{ record.category }}</p>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Sub Category</span>
+              <p class="text-sm text-slate-700 mt-0.5">{{ record.sub_category || '—' }}</p>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Source Location</span>
+              <p class="text-sm text-slate-700 font-mono mt-0.5 break-all">{{ record.source_location || '—' }}</p>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Destination Location</span>
+              <p class="text-sm text-slate-700 font-mono mt-0.5 break-all">{{ record.destination_location || '—' }}</p>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Created At</span>
+              <p class="text-sm text-slate-700 mt-0.5">{{ record.created_at }}</p>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Updated At</span>
+              <p class="text-sm text-slate-700 mt-0.5">{{ record.updated_at }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tags Card -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="Tag" class="text-indigo-600" [size]="18"></lucide-icon>
+        <h2 class="text-base font-semibold text-slate-800">Tags</h2>
+      </div>
+      <div class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Primary Tag</span>
+            <p class="text-sm text-slate-700 mt-0.5">{{ record.primary_tag || '—' }}</p>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Secondary Tag</span>
+            <p class="text-sm text-slate-700 mt-0.5">{{ record.secondary_tag || '—' }}</p>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Third Tag</span>
+            <p class="text-sm text-slate-700 mt-0.5">{{ record.third_tag || '—' }}</p>
+          </div>
+        </div>
+        @if (record.other_tags_json_list && record.other_tags_json_list.length > 0) {
+          <div class="mt-4">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Other Tags</span>
+            <div class="flex flex-wrap gap-2 mt-1">
+              @for (tag of record.other_tags_json_list; track tag) {
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs border border-slate-200">{{ tag }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+</div>
