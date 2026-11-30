@@ -49,9 +49,9 @@ def task_log_wf_start(**context):
 @non_fatal_task
 def task_resolve_csv_path(**context):
     """Resolve the CSV path from Airflow Variables or DAG #1 output."""
-    csv_path = Variable.get("NIKE_DATASET_CSV_PATH_NIKE_PRODUCTS_66K", default_var=os.path.expanduser(
-        "~/runtime_data/datasets/NikeProducts/2026-11-13-Dataset/nike_sample_sizes_2026-11-13.csv"
-    ))
+    csv_path = Variable.get("NIKE_DATASET_CSV_PATH_NIKE_PRODUCTS_66K", default_var=
+        "/opt/airflow/data/datasets/NikeProducts/nike_products_66k/nike_sample_sizes_2026-11-13.csv"
+    )
     if not os.path.exists(csv_path):
         raise FileNotFoundError(f"Nike CSV not found at {csv_path}")
     logger.info("CSV path resolved: %s", csv_path)
@@ -60,8 +60,8 @@ def task_resolve_csv_path(**context):
 
 
 @non_fatal_task
-def task_create_schema_and_table(**context):
-    """Create the nike_products_66k schema and sizes table in PostgreSQL."""
+def task_verify_table_exists(**context):
+    """Verify the nike_products_66k.sizes table exists (created by Alembic migrations)."""
     import psycopg2
 
     pg_host = Variable.get("POSTGRES_HOST", default_var="localhost")
@@ -73,31 +73,20 @@ def task_create_schema_and_table(**context):
 
     conn = psycopg2.connect(host=pg_host, port=pg_port, dbname=pg_db, user=pg_user, password=pg_password)
     cur = conn.cursor()
-    cur.execute(f"CREATE SCHEMA IF NOT EXISTS {pg_schema};")
-    cur.execute(f"""
-        CREATE TABLE IF NOT EXISTS {pg_schema}.sizes (
-            id SERIAL PRIMARY KEY,
-            style_color VARCHAR(50),
-            product_name TEXT,
-            country_code VARCHAR(10),
-            country_name VARCHAR(100),
-            gtin VARCHAR(20),
-            nike_size VARCHAR(20),
-            stock_level VARCHAR(20),
-            price NUMERIC(10, 2),
-            currency VARCHAR(10),
-            url TEXT,
-            scraped_at TIMESTAMP,
-            inserted_at TIMESTAMP DEFAULT NOW()
-        );
-        CREATE INDEX IF NOT EXISTS idx_np66k_sizes_style_color ON {pg_schema}.sizes(style_color);
-        CREATE INDEX IF NOT EXISTS idx_np66k_sizes_country_code ON {pg_schema}.sizes(country_code);
-        CREATE INDEX IF NOT EXISTS idx_np66k_sizes_gtin ON {pg_schema}.sizes(gtin);
-    """)
-    conn.commit()
+    cur.execute(
+        "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = %s AND table_name = %s)",
+        (pg_schema, "sizes"),
+    )
+    exists = cur.fetchone()[0]
     cur.close()
     conn.close()
-    logger.info("%s.sizes table created/verified", pg_schema)
+
+    if not exists:
+        raise RuntimeError(
+            f"Table {pg_schema}.sizes does not exist. "
+            "Run MasterData-Service Alembic migrations first (npm run local:middleware:apis:start)."
+        )
+    logger.info("%s.sizes table verified — created by Alembic", pg_schema)
 
 
 @non_fatal_task
@@ -195,9 +184,9 @@ with DAG(
 
     t_log_start = PythonOperator(task_id="log_wf_start", python_callable=task_log_wf_start)
     t_resolve_csv = PythonOperator(task_id="resolve_csv_path", python_callable=task_resolve_csv_path)
-    t_create_table = PythonOperator(task_id="create_schema_and_table", python_callable=task_create_schema_and_table)
+    t_verify_table = PythonOperator(task_id="verify_table_exists", python_callable=task_verify_table_exists)
     t_ingest = PythonOperator(task_id="ingest_csv", python_callable=task_ingest_csv)
     t_log_complete = PythonOperator(task_id="log_wf_complete", python_callable=task_log_wf_complete)
 
-    wait_for_download >> t_log_start >> t_resolve_csv >> t_create_table >> t_ingest >> t_log_complete
+    wait_for_download >> t_log_start >> t_resolve_csv >> t_verify_table >> t_ingest >> t_log_complete
 

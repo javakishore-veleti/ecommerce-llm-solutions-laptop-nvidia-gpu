@@ -46,8 +46,8 @@ def task_log_wf_start(**context):
 
 
 @non_fatal_task
-def task_create_embeddings_table(**context):
-    """Create the nike_products_66k.product_embeddings table with pgvector extension."""
+def task_verify_embeddings_table(**context):
+    """Verify the nike_products_66k.product_embeddings table exists (created by Alembic migrations)."""
     import psycopg2
 
     pg_host = Variable.get("PGVECTOR_HOST", default_var=Variable.get("POSTGRES_HOST", default_var="localhost"))
@@ -57,31 +57,22 @@ def task_create_embeddings_table(**context):
     pg_password = Variable.get("PGVECTOR_PASSWORD", default_var=Variable.get("POSTGRES_PASSWORD", default_var="postgres"))
     pg_schema = Variable.get("PGVECTOR_SCHEMA", default_var="nike_products_66k")
 
-    embedding_dim = int(Variable.get("EMBEDDING_DIMENSION", default_var="768"))
-
     conn = psycopg2.connect(host=pg_host, port=pg_port, dbname=pg_db, user=pg_user, password=pg_password)
     cur = conn.cursor()
-
-    cur.execute(f"CREATE SCHEMA IF NOT EXISTS {pg_schema};")
-    cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
-    cur.execute(f"""
-        CREATE TABLE IF NOT EXISTS {pg_schema}.product_embeddings (
-            id SERIAL PRIMARY KEY,
-            style_color VARCHAR(50),
-            country_code VARCHAR(10),
-            product_name TEXT,
-            document_text TEXT,
-            embedding vector({embedding_dim}),
-            metadata JSONB,
-            created_at TIMESTAMP DEFAULT NOW()
-        );
-        CREATE INDEX IF NOT EXISTS idx_np66k_emb_style ON {pg_schema}.product_embeddings(style_color);
-        CREATE INDEX IF NOT EXISTS idx_np66k_emb_country ON {pg_schema}.product_embeddings(country_code);
-    """)
-    conn.commit()
+    cur.execute(
+        "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = %s AND table_name = %s)",
+        (pg_schema, "product_embeddings"),
+    )
+    exists = cur.fetchone()[0]
     cur.close()
     conn.close()
-    logger.info("%s.product_embeddings table created/verified (dim=%d)", pg_schema, embedding_dim)
+
+    if not exists:
+        raise RuntimeError(
+            f"Table {pg_schema}.product_embeddings does not exist. "
+            "Run MasterData-Service Alembic migrations first (npm run local:middleware:apis:start)."
+        )
+    logger.info("%s.product_embeddings table verified — created by Alembic", pg_schema)
 
 
 @non_fatal_task
@@ -227,9 +218,9 @@ with DAG(
     )
 
     t_log_start = PythonOperator(task_id="log_wf_start", python_callable=task_log_wf_start)
-    t_create_table = PythonOperator(task_id="create_embeddings_table", python_callable=task_create_embeddings_table)
+    t_verify_table = PythonOperator(task_id="verify_embeddings_table", python_callable=task_verify_embeddings_table)
     t_fetch = PythonOperator(task_id="fetch_products", python_callable=task_fetch_products)
     t_embed = PythonOperator(task_id="generate_and_store_embeddings", python_callable=task_generate_and_store_embeddings)
     t_log_complete = PythonOperator(task_id="log_wf_complete", python_callable=task_log_wf_complete)
 
-    wait_for_ingest >> t_log_start >> t_create_table >> t_fetch >> t_embed >> t_log_complete
+    wait_for_ingest >> t_log_start >> t_verify_table >> t_fetch >> t_embed >> t_log_complete
