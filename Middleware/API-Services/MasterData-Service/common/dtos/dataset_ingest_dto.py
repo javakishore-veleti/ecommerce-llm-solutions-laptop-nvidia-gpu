@@ -2,13 +2,13 @@ from pydantic import BaseModel
 from typing import Optional
 
 
-class NikeDatasetIngestRow(BaseModel):
+class DatasetIngestRow(BaseModel):
     style_color: str = ""
     product_name: str = ""
     country_code: str = ""
     country_name: str = ""
     gtin: str = ""
-    nike_size: str = ""
+    product_size: str = ""
     stock_level: str = ""
     price: Optional[float] = None
     currency: str = ""
@@ -16,14 +16,15 @@ class NikeDatasetIngestRow(BaseModel):
     scraped_at: Optional[str] = None
 
 
-class NikeDatasetIngestBatchReq(BaseModel):
-    rows: list[NikeDatasetIngestRow]
+class DatasetIngestBatchReq(BaseModel):
+    dataset_name: str
+    rows: list[DatasetIngestRow]
     file_name: str
     csv_row_offset: int
     total_rows_in_file: int
 
 
-class NikeDatasetIngestBatchResp(BaseModel):
+class DatasetIngestBatchResp(BaseModel):
     rows_upserted: int = 0
     total_rows_imported: int = 0
     file_name: str = ""
@@ -32,7 +33,7 @@ class NikeDatasetIngestBatchResp(BaseModel):
     error_message: Optional[str] = None
 
 
-class NikeDatasetIngestStatusResp(BaseModel):
+class DatasetIngestStatusResp(BaseModel):
     total_rows_in_file: int = 0
     rows_imported: int = 0
     last_csv_row_number: int = 0
@@ -43,8 +44,8 @@ class NikeDatasetIngestStatusResp(BaseModel):
     error_message: Optional[str] = None
 
 
-class NikeDatasetIngestCtx:
-    def __init__(self, req: Optional[NikeDatasetIngestBatchReq] = None):
+class DatasetIngestCtx:
+    def __init__(self, req: Optional[DatasetIngestBatchReq] = None):
         self.req = req
-        self.batch_resp = NikeDatasetIngestBatchResp()
-        self.status_resp = NikeDatasetIngestStatusResp()
+        self.batch_resp = DatasetIngestBatchResp()
+        self.status_resp = DatasetIngestStatusResp()

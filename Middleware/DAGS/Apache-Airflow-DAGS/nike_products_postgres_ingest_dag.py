@@ -1,7 +1,7 @@
 """DAG #2 — Ingest Nike Products 66K CSV into PostgreSQL via MasterData API.
 
 Reads the CSV from the container volume mount, sends batches to
-MasterData-Service POST /datasets/nike-products-66k/ingest-batch,
+MasterData-Service POST /datasets/nike_products_66k/ingest-batch,
 which UPSERTs rows using (gtin, country_code) composite key.
 Supports resume — reads progress from MasterData API to skip already-imported rows.
 """
@@ -79,7 +79,7 @@ def task_resolve_csv_path(**context):
 def task_get_ingest_status(**context):
     """Get current ingest progress from MasterData API to know where to resume."""
     url = _get_masterdata_url()
-    resp = requests.get(f"{url}/datasets/nike-products-66k/ingest-status", timeout=10)
+    resp = requests.get(f"{url}/datasets/nike_products_66k/ingest-status", timeout=10)
     if resp.status_code == 200:
         status = resp.json()
         logger.info("Ingest status: %s", json.dumps(status))
@@ -95,7 +95,7 @@ def task_get_ingest_status(**context):
 
 @non_fatal_task
 def task_ingest_via_api(**context):
-    """Read CSV and send batches to MasterData POST /datasets/nike-products-66k/ingest-batch."""
+    """Read CSV and send batches to MasterData POST /datasets/nike_products_66k/ingest-batch."""
     csv_path = context["ti"].xcom_pull(task_ids="resolve_csv_path", key="csv_path")
     if not csv_path:
         raise ValueError("CSV path not available from resolve_csv_path task")
@@ -142,7 +142,7 @@ def task_ingest_via_api(**context):
                 "country_code": row.get("country_code", ""),
                 "country_name": row.get("country_name", ""),
                 "gtin": row.get("gtin", ""),
-                "nike_size": row.get("nike_size", ""),
+                "product_size": row.get("nike_size", ""),
                 "stock_level": row.get("stock_level", ""),
                 "price": float(row["price"]) if row.get("price") else None,
                 "currency": row.get("currency", ""),
@@ -175,13 +175,14 @@ def task_ingest_via_api(**context):
 def _send_batch(url, batch, file_name, csv_row_offset, total_rows):
     """POST a batch of rows to MasterData ingest-batch endpoint."""
     payload = {
+        "dataset_name": "nike_products_66k",
         "rows": batch,
         "file_name": file_name,
         "csv_row_offset": csv_row_offset,
         "total_rows_in_file": total_rows,
     }
     resp = requests.post(
-        f"{url}/datasets/nike-products-66k/ingest-batch",
+        f"{url}/datasets/nike_products_66k/ingest-batch",
         json=payload,
         timeout=60,
     )

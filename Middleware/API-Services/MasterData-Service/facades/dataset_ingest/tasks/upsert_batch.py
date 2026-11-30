@@ -1,28 +1,27 @@
-from facades.nike_dataset_ingest.tasks.interface import NikeDatasetIngestTask
-from common.dtos.nike_dataset_ingest_dto import NikeDatasetIngestCtx
+from facades.dataset_ingest.tasks.interface import DatasetIngestTask
+from common.dtos.dataset_ingest_dto import DatasetIngestCtx
 from common.constants.runtime_constants import RuntimeConstants
 from common.logger import get_logger
 from dao.objects_factory import DaoObjectsFactory
-from dao.nike_dataset_ingest.interface import NikeDatasetIngestDao
+from dao.dataset_ingest.interface import DatasetIngestDao
 
 logger = get_logger("tasks.upsert_batch")
 
 
-class UpsertBatchTask(NikeDatasetIngestTask):
+class UpsertBatchTask(DatasetIngestTask):
 
     def __init__(self):
-        self._dao: NikeDatasetIngestDao = DaoObjectsFactory().lookup(NikeDatasetIngestDao)
+        self._dao: DatasetIngestDao = DaoObjectsFactory().lookup(DatasetIngestDao)
 
-    def execute(self, ctx: NikeDatasetIngestCtx) -> int:
-        logger.info("UpsertBatchTask — start — rows=%d offset=%d", len(ctx.req.rows), ctx.req.csv_row_offset)
+    def execute(self, ctx: DatasetIngestCtx) -> int:
+        logger.info("UpsertBatchTask — start — dataset=%s rows=%d offset=%d",
+                     ctx.req.dataset_name, len(ctx.req.rows), ctx.req.csv_row_offset)
 
-        # Step 1: UPSERT rows into nike_products_66k.sizes
         result = self._dao.upsert_batch(ctx)
         if result != RuntimeConstants.SUCCESS:
             logger.warning("UpsertBatchTask — upsert failed")
             return result
 
-        # Step 2: Update ingest progress in app_end_point_def
         result = self._dao.update_ingest_progress(ctx)
         if result != RuntimeConstants.SUCCESS:
             logger.warning("UpsertBatchTask — progress update failed")
