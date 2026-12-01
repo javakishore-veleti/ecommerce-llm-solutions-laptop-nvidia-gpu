@@ -14,10 +14,13 @@ from airflow.models import Variable
 
 from common.dag_task_utils import non_fatal_task
 from common.wf_exec_log_client import log_wf_start, log_wf_complete
+from common.dataset_phase_client import update_dataset_phase
 
 logger = logging.getLogger(__name__)
 
 DAG_ID = "nike_products_66k_01_download_dag"
+DATASET_NAME = "nike_products_66k"
+DATAZONE_TYPE = "raw_data_import"
 DATASET_CATEGORY = "Nike Products"
 DATASET_SUB_CATEGORY = "Nike Products 66K"
 
@@ -33,7 +36,8 @@ default_args = {
 
 @non_fatal_task
 def task_log_wf_start(**context):
-    """Log workflow start to Workflows-Service."""
+    """Log workflow start to Workflows-Service and update dataset phase to in_progress."""
+    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "in_progress")
     log_id = log_wf_start(
         wf_id=DAG_ID,
         wf_engine="airflow",
@@ -111,7 +115,7 @@ def task_verify_integrity(**context):
 
 @non_fatal_task
 def task_log_wf_complete(**context):
-    """Log workflow completion to Workflows-Service."""
+    """Log workflow completion to Workflows-Service and update dataset phase to completed."""
     log_id = context["ti"].xcom_pull(task_ids="log_wf_start", key="wf_exec_log_id")
     csv_path = context["ti"].xcom_pull(task_ids="download_dataset", key="csv_path")
     log_wf_complete(
@@ -119,6 +123,7 @@ def task_log_wf_complete(**context):
         final_status="completed",
         runtime_data={"csv_path": csv_path},
     )
+    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "completed")
 
 
 with DAG(

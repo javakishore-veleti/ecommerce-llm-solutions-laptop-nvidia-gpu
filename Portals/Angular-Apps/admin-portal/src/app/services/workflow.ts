@@ -75,6 +75,10 @@ export class WorkflowService {
     return this.http.get<WorkflowTriggerResponse>(`${this.baseUrl}/workflows/status/${dagId}/${dagRunId}`);
   }
 
+  listDagRuns(dagId: string): Observable<{ workflows: WorkflowTriggerResponse[] }> {
+    return this.http.get<{ workflows: WorkflowTriggerResponse[] }>(`${this.baseUrl}/workflows/list/${dagId}`);
+  }
+
   getAirflowSyncStatus(): Observable<{ last_synced_at: string | null }> {
     return this.http.get<{ last_synced_at: string | null }>(`${this.baseUrl}/airflow/sync-status`);
   }

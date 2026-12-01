@@ -60,6 +60,7 @@ export class NikeAirflowDagsComponent implements OnInit {
       next: (record) => {
         this.dataset = record;
         this.loading = false;
+        this.loadLatestRunStates(record);
         this.cdr.detectChanges();
       },
       error: (err) => {
@@ -104,6 +105,34 @@ export class NikeAirflowDagsComponent implements OnInit {
         this.cdr.detectChanges();
       },
     });
+  }
+
+  loadLatestRunStates(dataset: DatasetRecord): void {
+    for (const step of dataset.pipeline_steps) {
+      if (!step.workflow_id) continue;
+      this.workflowService.listDagRuns(step.workflow_id).subscribe({
+        next: (resp) => {
+          const runs = resp.workflows || [];
+          if (runs.length > 0) {
+            const latest = runs[0];
+            const state = latest.state || 'unknown';
+            const isRunning = state === 'running' || state === 'queued';
+            const isSuccess = state === 'success';
+            const isFailed = state === 'failed';
+            this.triggerState[step.workflow_id!] = {
+              loading: isRunning,
+              message: isRunning ? `Running — ${latest.dag_run_id}` :
+                       isSuccess ? `Completed — ${latest.dag_run_id}` :
+                       isFailed ? `Failed — ${latest.dag_run_id}` :
+                       `Last run: ${state} — ${latest.dag_run_id}`,
+              success: isSuccess ? true : isFailed ? false : null,
+            };
+            this.cdr.detectChanges();
+          }
+        },
+        error: () => {},
+      });
+    }
   }
 
   stepToDatazoneType(step: PipelineStep): string {

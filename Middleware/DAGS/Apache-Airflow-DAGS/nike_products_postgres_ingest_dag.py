@@ -19,10 +19,13 @@ from airflow.models import Variable
 
 from common.dag_task_utils import non_fatal_task
 from common.wf_exec_log_client import log_wf_start, log_wf_complete
+from common.dataset_phase_client import update_dataset_phase
 
 logger = logging.getLogger(__name__)
 
 DAG_ID = "nike_products_66k_02_postgres_ingest_dag"
+DATASET_NAME = "nike_products_66k"
+DATAZONE_TYPE = "raw_data_persist"
 DATASET_CATEGORY = "Nike Products"
 DATASET_SUB_CATEGORY = "Nike Products 66K"
 
@@ -50,7 +53,8 @@ def _get_masterdata_url():
 
 @non_fatal_task
 def task_log_wf_start(**context):
-    """Log workflow start to Workflows-Service."""
+    """Log workflow start to Workflows-Service and update dataset phase to in_progress."""
+    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "in_progress")
     log_id = log_wf_start(
         wf_id=DAG_ID,
         wf_engine="airflow",
@@ -193,7 +197,7 @@ def _send_batch(url, batch, file_name, csv_row_offset, total_rows):
 
 @non_fatal_task
 def task_log_wf_complete(**context):
-    """Log workflow completion to Workflows-Service."""
+    """Log workflow completion to Workflows-Service and update dataset phase to completed."""
     log_id = context["ti"].xcom_pull(task_ids="log_wf_start", key="wf_exec_log_id")
     rows_ingested = context["ti"].xcom_pull(task_ids="ingest_via_api", key="rows_ingested")
     batches_sent = context["ti"].xcom_pull(task_ids="ingest_via_api", key="batches_sent")
@@ -202,6 +206,7 @@ def task_log_wf_complete(**context):
         final_status="completed",
         runtime_data={"rows_ingested": rows_ingested, "batches_sent": batches_sent},
     )
+    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "completed", total_rows=rows_ingested)
 
 
 with DAG(
