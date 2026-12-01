@@ -10,4 +10,4 @@ echo "=== Setting up Python venv ==="
 uv sync
 
 echo "=== Workflows Service — Starting on port 8004 ==="
-exec uv run uvicorn main:app --host 0.0.0.0 --port 8004 --reload
+exec uv run python -m uvicorn main:app --host 0.0.0.0 --port 8004 --reload

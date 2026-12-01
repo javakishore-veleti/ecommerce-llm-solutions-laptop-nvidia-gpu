@@ -65,21 +65,7 @@ export class LeftNav {
         { label: 'System Settings', route: '/administration/system-settings', icon: this.SettingsIcon },
       ],
     },
-    {
-      title: 'Customers',
-      items: [
-        { label: 'Search Customers', route: '/customers/search', icon: this.SearchIcon },
-        { label: 'Categories', route: '/customers/categories', icon: this.LayoutGridIcon },
-      ],
-    },
-    {
-      title: 'Catalog',
-      items: [
-        { label: 'Search Products', route: '/catalog/search', icon: this.SearchIcon },
-        { label: 'Categories', route: '/catalog/categories', icon: this.LayoutGridIcon },
-      ],
-    },
-    {
+{
       title: 'Data Management',
       items: [
         { label: 'Workflows', route: '/data-management/workflow-definitions', icon: this.WorkflowIcon },

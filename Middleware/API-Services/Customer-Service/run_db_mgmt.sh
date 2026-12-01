@@ -16,8 +16,8 @@ echo "=== Setting up Python venv ==="
 uv sync
 
 echo "=== Running Alembic Migrations ==="
-uv run alembic upgrade head
+uv run python -m alembic upgrade head
 
 echo ""
 echo "=== Starting Customer-Service ==="
-exec uv run uvicorn main:app --host 0.0.0.0 --port 8002 --reload
+exec uv run python -m uvicorn main:app --host 0.0.0.0 --port 8002 --reload

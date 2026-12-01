@@ -189,7 +189,7 @@
     <div class="p-6 space-y-4">
       <div class="rounded-xl bg-blue-50 border border-blue-200 p-4 space-y-2">
         <p class="text-sm font-semibold text-blue-800">DAG reads CSV, MasterData API persists</p>
-        <p class="text-xs text-blue-700 leading-relaxed">The Airflow DAG reads the CSV from the container volume mount, parses rows into batches, and POSTs them to the MasterData Service <span class="font-mono bg-blue-100 px-1 rounded">POST /datasets/nike-products-66k/ingest-batch</span>. MasterData performs the UPSERT — the DAG never touches the database directly. This decoupling means the same API endpoint works for batch CSV, streaming (Kafka), REST API pulls, or manual uploads.</p>
+        <p class="text-xs text-blue-700 leading-relaxed">The Airflow DAG reads the CSV from the container volume mount, parses rows into batches, and POSTs them to the MasterData Service <span class="font-mono bg-blue-100 px-1 rounded">POST /datasets/nike_products_66k/ingest-batch</span>. MasterData performs the UPSERT — the DAG never touches the database directly. This decoupling means the same API endpoint works for batch CSV, streaming (Kafka), REST API pulls, or manual uploads.</p>
       </div>
 
       <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
@@ -220,7 +220,7 @@
 
       <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
         <h3 class="text-sm font-semibold text-amber-800 mb-2">Batch Size</h3>
-        <p class="text-xs text-amber-700 leading-relaxed">Configurable per dataset via <span class="font-mono bg-amber-100 px-1 rounded">NIKE_PRODUCTS_66K_INGEST_BATCH_SIZE</span> in <span class="font-mono bg-amber-100 px-1 rounded">.env</span> (default: 100 rows). Wider datasets need smaller batches. The DAG reads this from the ingest-status response.</p>
+        <p class="text-xs text-amber-700 leading-relaxed">Configurable via <span class="font-mono bg-amber-100 px-1 rounded">DATASET_INGEST_BATCH_SIZE</span> in <span class="font-mono bg-amber-100 px-1 rounded">.env</span> (default: 100 rows). Wider datasets may need smaller batches. The DAG reads this from the ingest-status response.</p>
       </div>
     </div>
   </div>

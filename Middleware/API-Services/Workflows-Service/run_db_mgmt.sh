@@ -16,9 +16,9 @@ echo "=== Setting up Python venv ==="
 uv sync
 
 echo "=== Running Alembic Migrations ==="
-uv run alembic upgrade head
+uv run python -m alembic upgrade head
 
 echo ""
 echo "=== Starting Workflows-Service ==="
 WF_PORT="${WF_PORT:-8004}"
-exec uv run uvicorn main:app --host 0.0.0.0 --port "$WF_PORT"
+exec uv run python -m uvicorn main:app --host 0.0.0.0 --port "$WF_PORT"
