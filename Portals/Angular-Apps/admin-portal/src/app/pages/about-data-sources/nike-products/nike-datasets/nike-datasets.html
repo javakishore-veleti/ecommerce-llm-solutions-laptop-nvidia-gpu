@@ -6,7 +6,7 @@
       <lucide-icon [img]="HardDrive" class="text-indigo-600" [size]="26"></lucide-icon>
       Nike Datasets
     </h1>
-    <p class="mt-1 text-slate-500 text-sm">App endpoint definitions filtered to category = "Nike Products". Includes dataset folders, CSV files, and partner API endpoints.</p>
+    <p class="mt-1 text-slate-500 text-sm">Datasets in the "Nike Products" category with their source, destination, and pipeline information.</p>
   </div>
 
   <!-- Search Criteria Accordion -->
@@ -23,7 +23,7 @@
     </button>
     @if (searchExpanded) {
       <div class="px-6 pb-5 border-t border-slate-100 pt-4 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Name</label>
             <input
@@ -34,24 +34,15 @@
               class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Sub Category</label>
-            <input
-              type="text"
-              [value]="searchSubCategory"
-              (input)="searchSubCategory = $any($event.target).value"
-              placeholder="e.g. Nike Products 66K"
-              class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Endpoint Type</label>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Status</label>
             <select
-              [value]="searchEndPointType"
-              (change)="searchEndPointType = $any($event.target).value"
+              [value]="searchStatus"
+              (change)="searchStatus = $any($event.target).value"
               class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400">
               <option value="">All</option>
-              <option value="local_file_system">Local File System</option>
-              <option value="partner_api">Partner API</option>
-              <option value="aws_s3">AWS S3</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+              <option value="processing">Processing</option>
             </select>
           </div>
         </div>
@@ -123,22 +114,22 @@
             <tr [class.border-b]="!last" class="border-slate-100 hover:bg-slate-50 transition-colors">
               <td class="px-4 py-3">
                 <button
-                  (click)="viewDetail(row.id)"
+                  (click)="viewDetail(row.name)"
                   class="inline-flex items-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-medium border border-indigo-200 hover:bg-indigo-100 transition-colors cursor-pointer whitespace-nowrap">
-                  View
+                  Pipeline
                 </button>
               </td>
               <td class="px-4 py-3 text-slate-600 font-mono text-xs">{{ row.id }}</td>
-              <td class="px-4 py-3 font-medium text-slate-800 text-xs">{{ row.name }}</td>
+              <td class="px-4 py-3 font-medium text-slate-800 text-xs">{{ row.display_name }}</td>
+              <td class="px-4 py-3 text-slate-600 text-xs">{{ row.category }}</td>
               <td class="px-4 py-3">
-                <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-medium border" [ngClass]="typeClass(row.end_point_type)">
-                  {{ row.end_point_type }}
+                <span class="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-medium border" [ngClass]="statusClass(row.status)">
+                  {{ row.status }}
                 </span>
               </td>
-              <td class="px-4 py-3 text-slate-600 text-xs">{{ row.sub_category || '—' }}</td>
-              <td class="px-4 py-3 text-slate-500 text-xs">{{ row.primary_tag || '—' }}</td>
-              <td class="px-4 py-3 text-slate-500 text-xs font-mono truncate max-w-[200px]" [title]="row.source_location">{{ row.source_location || '—' }}</td>
-              <td class="px-4 py-3 text-slate-500 text-xs font-mono truncate max-w-[200px]" [title]="row.destination_location">{{ row.destination_location || '—' }}</td>
+              <td class="px-4 py-3 text-slate-600 text-xs text-right">{{ row.total_rows | number }}</td>
+              <td class="px-4 py-3 text-slate-500 text-xs truncate max-w-[180px]" [title]="row.source_endpoint_name || ''">{{ row.source_endpoint_name || '—' }}</td>
+              <td class="px-4 py-3 text-slate-500 text-xs truncate max-w-[180px]" [title]="row.destination_endpoint_name || ''">{{ row.destination_endpoint_name || '—' }}</td>
               <td class="px-4 py-3 text-slate-600 text-xs whitespace-nowrap">{{ row.updated_at }}</td>
             </tr>
           }
@@ -189,8 +180,8 @@
   <!-- Info Note -->
   <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-5">
     <p class="text-xs text-slate-500 leading-relaxed">
-      This page shows only <span class="font-semibold">Nike Products</span> app endpoint definitions (category = "Nike Products").
-      Click <span class="font-semibold">View</span> to see full endpoint details including source/destination locations and tags.
+      Datasets are the core entity — each references source, destination, and storage endpoints from <span class="font-semibold">app_end_point_def</span>.
+      Click <span class="font-semibold">Pipeline</span> to view the dataset's workflow steps.
     </p>
   </div>
 

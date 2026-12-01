@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
-import { NgClass } from '@angular/common';
+import { NgClass, DecimalPipe } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import {
   HardDrive,
@@ -13,14 +13,14 @@ import {
   Filter,
   RefreshCw,
 } from 'lucide-angular';
-import { MasterDataService, AppEndPointDefRecord } from '../../../../services/masterdata';
+import { MasterDataService, DatasetRecord } from '../../../../services/masterdata';
 
 type SortDir = 'asc' | 'desc' | null;
 
 @Component({
   selector: 'app-ds-nike-datasets',
   standalone: true,
-  imports: [LucideAngularModule, NgClass],
+  imports: [LucideAngularModule, NgClass, DecimalPipe],
   templateUrl: './nike-datasets.html',
   styleUrl: './nike-datasets.scss',
 })
@@ -40,8 +40,7 @@ export class NikeDatasetsComponent implements OnInit {
   errorMessage = '';
 
   searchName = '';
-  searchSubCategory = '';
-  searchEndPointType = '';
+  searchStatus = '';
 
   sortColumn: string | null = 'updated_at';
   sortDir: SortDir = 'desc';
@@ -51,16 +50,16 @@ export class NikeDatasetsComponent implements OnInit {
 
   columns = [
     { key: 'id', label: 'ID' },
-    { key: 'name', label: 'Name' },
-    { key: 'end_point_type', label: 'Type' },
-    { key: 'sub_category', label: 'Sub Category' },
-    { key: 'primary_tag', label: 'Tag' },
-    { key: 'source_location', label: 'Source' },
-    { key: 'destination_location', label: 'Destination' },
+    { key: 'display_name', label: 'Name' },
+    { key: 'category', label: 'Category' },
+    { key: 'status', label: 'Status' },
+    { key: 'total_rows', label: 'Rows' },
+    { key: 'source_endpoint_name', label: 'Source' },
+    { key: 'destination_endpoint_name', label: 'Destination' },
     { key: 'updated_at', label: 'Updated At' },
   ];
 
-  allRows: AppEndPointDefRecord[] = [];
+  allRows: DatasetRecord[] = [];
 
   constructor(
     private masterDataService: MasterDataService,
@@ -72,19 +71,15 @@ export class NikeDatasetsComponent implements OnInit {
     this.fetchData();
   }
 
-  get filteredRows(): AppEndPointDefRecord[] {
+  get filteredRows(): DatasetRecord[] {
     let result = this.allRows;
 
     if (this.searchName) {
       const q = this.searchName.toLowerCase();
-      result = result.filter(r => r.name?.toLowerCase().includes(q));
+      result = result.filter(r => r.display_name?.toLowerCase().includes(q) || r.name?.toLowerCase().includes(q));
     }
-    if (this.searchSubCategory) {
-      const q = this.searchSubCategory.toLowerCase();
-      result = result.filter(r => r.sub_category?.toLowerCase().includes(q));
-    }
-    if (this.searchEndPointType) {
-      result = result.filter(r => r.end_point_type === this.searchEndPointType);
+    if (this.searchStatus) {
+      result = result.filter(r => r.status === this.searchStatus);
     }
 
     if (this.sortColumn && this.sortDir) {
@@ -101,7 +96,7 @@ export class NikeDatasetsComponent implements OnInit {
     return result;
   }
 
-  get pagedRows(): AppEndPointDefRecord[] {
+  get pagedRows(): DatasetRecord[] {
     const start = (this.currentPage - 1) * this.pageSize;
     return this.filteredRows.slice(start, start + this.pageSize);
   }
@@ -120,8 +115,7 @@ export class NikeDatasetsComponent implements OnInit {
 
   clearSearch(): void {
     this.searchName = '';
-    this.searchSubCategory = '';
-    this.searchEndPointType = '';
+    this.searchStatus = '';
     this.currentPage = 1;
   }
 
@@ -141,15 +135,15 @@ export class NikeDatasetsComponent implements OnInit {
     }
   }
 
-  viewDetail(id: number): void {
-    this.router.navigate(['/about-data-sources/nike-products/nike-datasets', id]);
+  viewDetail(datasetName: string): void {
+    this.router.navigate(['/about-data-sources/nike-products/airflow-dags'], { queryParams: { dataset: datasetName } });
   }
 
-  typeClass(type: string): string {
-    switch (type) {
-      case 'local_file_system': return 'bg-emerald-100 text-emerald-700 border-emerald-200';
-      case 'partner_api': return 'bg-blue-100 text-blue-700 border-blue-200';
-      case 'aws_s3': return 'bg-amber-100 text-amber-700 border-amber-200';
+  statusClass(status: string): string {
+    switch (status) {
+      case 'active': return 'bg-emerald-100 text-emerald-700 border-emerald-200';
+      case 'inactive': return 'bg-slate-100 text-slate-600 border-slate-200';
+      case 'processing': return 'bg-blue-100 text-blue-700 border-blue-200';
       default: return 'bg-slate-100 text-slate-600 border-slate-200';
     }
   }
@@ -157,12 +151,9 @@ export class NikeDatasetsComponent implements OnInit {
   private fetchData(): void {
     this.loading = true;
     this.errorMessage = '';
-    this.masterDataService.getRecentAppEndPointDefs({
-      category: 'Nike Products',
-      limit: 100,
-    }).subscribe({
+    this.masterDataService.getDatasets('Nike Products').subscribe({
       next: (resp) => {
-        this.allRows = resp.endpoints || [];
+        this.allRows = resp.datasets || [];
         this.loading = false;
         this.cdr.detectChanges();
       },
