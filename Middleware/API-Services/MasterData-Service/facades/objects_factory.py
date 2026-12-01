@@ -8,6 +8,8 @@ from facades.app_end_point_def.interface import AppEndPointDefFacade
 from facades.app_end_point_def.impl import AppEndPointDefFacadeImpl
 from facades.dataset_ingest.interface import DatasetIngestFacade
 from facades.dataset_ingest.impl import DatasetIngestFacadeImpl
+from facades.dataset.interface import DatasetFacade
+from facades.dataset.impl import DatasetFacadeImpl
 
 
 class FacadeObjectsFactory:
@@ -27,6 +29,7 @@ class FacadeObjectsFactory:
             SettingsFacade: SettingsFacadeImpl(),
             AppEndPointDefFacade: AppEndPointDefFacadeImpl(),
             DatasetIngestFacade: DatasetIngestFacadeImpl(),
+            DatasetFacade: DatasetFacadeImpl(),
         }
 
     def lookup(self, interface_cls):

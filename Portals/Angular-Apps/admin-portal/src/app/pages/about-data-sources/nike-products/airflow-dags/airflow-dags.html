@@ -1,135 +1,172 @@
 <div class="p-6 space-y-8">
 
-  <!-- Page Header -->
-  <div>
-    <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
-      <lucide-icon [img]="Workflow" class="text-indigo-600" [size]="26"></lucide-icon>
-      Airflow DAGs — Nike Products
-    </h1>
-    <p class="mt-1 text-slate-500 text-sm">Five Airflow DAGs that download, ingest, and embed the Nike products dataset</p>
-    <div class="rounded-lg bg-amber-50 border border-amber-200 p-2.5 mt-3 max-w-3xl">
-      <p class="text-xs text-amber-700"><span class="font-semibold">What does "66K" in DAG names mean?</span> These DAGs process the <span class="font-mono">nike_sample_sizes_2026-11-13.csv</span> file from HuggingFace — <strong>66,431 rows</strong> (one per product size per country). The "66K" label differentiates this dataset from future Nike datasets. The "2026-11-13" date is the snapshot version; future snapshots may have different dates and row counts.</p>
+  <!-- Loading / Error -->
+  @if (loading) {
+    <div class="flex items-center gap-2 text-slate-500">
+      <lucide-icon [img]="Loader2" class="animate-spin" [size]="18"></lucide-icon>
+      Loading dataset pipeline...
     </div>
-  </div>
+  }
 
-  <!-- Pipeline Overview -->
-  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
-      <lucide-icon [img]="ArrowRight" class="text-indigo-600" [size]="18"></lucide-icon>
-      <h2 class="text-base font-semibold text-slate-800">Pipeline Sequence</h2>
+  @if (errorMessage) {
+    <div class="rounded-lg bg-red-50 border border-red-200 p-4 text-sm text-red-700">{{ errorMessage }}</div>
+  }
+
+  @if (dataset) {
+    <!-- Page Header -->
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
+        <lucide-icon [img]="Workflow" class="text-indigo-600" [size]="26"></lucide-icon>
+        Pipeline — {{ dataset.display_name }}
+      </h1>
+      @if (dataset.description) {
+        <p class="mt-1 text-slate-500 text-sm">{{ dataset.description }}</p>
+      }
+      <div class="flex flex-wrap gap-4 mt-3 text-xs text-slate-500">
+        @if (dataset.source_endpoint_name) {
+          <span><span class="font-semibold">Source:</span> {{ dataset.source_endpoint_name }}</span>
+        }
+        @if (dataset.destination_endpoint_name) {
+          <span><span class="font-semibold">Destination:</span> {{ dataset.destination_endpoint_name }}</span>
+        }
+        @if (dataset.storage_endpoint_name) {
+          <span><span class="font-semibold">Storage:</span> {{ dataset.storage_endpoint_name }}</span>
+        }
+        @if (dataset.total_rows) {
+          <span><span class="font-semibold">Rows:</span> {{ dataset.total_rows | number }}</span>
+        }
+      </div>
     </div>
-    <div class="p-6 space-y-4">
-      <p class="text-sm text-slate-500">#1 Download → #2 PostgreSQL Ingest → then parallel vector store paths. ChromaDB and PgVector are independent vector store flavors that run simultaneously. More vector stores (OpenSearch, AWS Bedrock, MongoDB, etc.) can be added as additional parallel paths.</p>
 
-      <!-- Shared pipeline -->
-      <div class="flex flex-wrap items-center gap-2">
-        @for (dag of sharedPipeline; track dag.label; let last = $last) {
-          <div class="rounded-lg px-3 py-2 text-xs font-medium border" [ngClass]="{
-            'bg-amber-50 border-amber-200 text-amber-700': dag.color === 'amber',
-            'bg-blue-50 border-blue-200 text-blue-700': dag.color === 'blue'
-          }">
-            {{ dag.label }}
-          </div>
-          @if (!last) {
-            <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
+    <!-- Pipeline Sequence Overview -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+        <lucide-icon [img]="ArrowRight" class="text-indigo-600" [size]="18"></lucide-icon>
+        <h2 class="text-base font-semibold text-slate-800">Pipeline Sequence</h2>
+      </div>
+      <div class="p-6">
+        <div class="flex flex-wrap items-center gap-2">
+          @for (step of dataset.pipeline_steps; track step.seq; let i = $index; let last = $last) {
+            <div class="rounded-lg px-3 py-2 text-xs font-medium border" [ngClass]="{
+              'bg-amber-50 border-amber-200 text-amber-700': stepColor(i) === 'amber',
+              'bg-blue-50 border-blue-200 text-blue-700': stepColor(i) === 'blue',
+              'bg-teal-50 border-teal-200 text-teal-700': stepColor(i) === 'teal',
+              'bg-emerald-50 border-emerald-200 text-emerald-700': stepColor(i) === 'emerald',
+              'bg-purple-50 border-purple-200 text-purple-700': stepColor(i) === 'purple',
+              'bg-indigo-50 border-indigo-200 text-indigo-700': stepColor(i) === 'indigo',
+              'bg-cyan-50 border-cyan-200 text-cyan-700': stepColor(i) === 'cyan'
+            }">
+              #{{ step.seq }} {{ step.name }}
+            </div>
+            @if (!last) {
+              <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
+            }
           }
-        }
-        <div class="flex flex-col items-center gap-0.5 mx-1">
-          <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
-          <span class="text-[9px] text-slate-400">parallel</span>
-        </div>
-      </div>
-
-      <!-- Parallel vector store paths -->
-      <div class="ml-4 border-l-2 border-slate-200 pl-4 space-y-3">
-        @for (path of vectorStorePaths; track path.name) {
-          <div>
-            <p class="text-xs font-semibold text-slate-500 mb-1.5">{{ path.name }}</p>
-            <div class="flex flex-wrap items-center gap-2">
-              @for (dag of path.dags; track dag.label; let last = $last) {
-                <div class="rounded-lg px-3 py-2 text-xs font-medium border" [ngClass]="{
-                  'bg-teal-50 border-teal-200 text-teal-700': dag.color === 'teal',
-                  'bg-emerald-50 border-emerald-200 text-emerald-700': dag.color === 'emerald',
-                  'bg-purple-50 border-purple-200 text-purple-700': dag.color === 'purple'
-                }">
-                  {{ dag.label }}
-                </div>
-                @if (!last) {
-                  <lucide-icon [img]="ArrowRight" class="text-slate-400 shrink-0" [size]="14"></lucide-icon>
-                }
-              }
-            </div>
-          </div>
-        }
-        <!-- Future paths -->
-        <div>
-          <p class="text-xs font-semibold text-slate-400 mb-1.5">Future vector stores (planned)</p>
-          <div class="flex flex-wrap gap-2">
-            @for (vs of futureVectorStores; track vs) {
-              <span class="rounded-lg px-3 py-2 text-xs font-medium border border-dashed border-slate-300 text-slate-400 bg-slate-50">{{ vs }}</span>
-            }
-          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- DAG Details -->
-  <div class="space-y-4">
-    @for (dag of nikeDags; track dag.dagId) {
-      <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
-          <div class="rounded-xl p-2.5" [ngClass]="{
-            'bg-amber-100': dag.color === 'amber',
-            'bg-blue-100': dag.color === 'blue',
-            'bg-teal-100': dag.color === 'teal',
-            'bg-emerald-100': dag.color === 'emerald',
-            'bg-purple-100': dag.color === 'purple'
-          }">
-            <lucide-icon [img]="dag.color === 'amber' ? Download : dag.color === 'blue' ? Database : dag.color === 'teal' ? Server : Layers" [ngClass]="{
-              'text-amber-600': dag.color === 'amber',
-              'text-blue-600': dag.color === 'blue',
-              'text-teal-600': dag.color === 'teal',
-              'text-emerald-600': dag.color === 'emerald',
-              'text-purple-600': dag.color === 'purple'
-            }" [size]="18"></lucide-icon>
-          </div>
-          <div>
-            <h3 class="text-base font-semibold text-slate-800">{{ dag.name }}</h3>
-            <p class="text-xs text-slate-500 font-mono">{{ dag.dagId }}</p>
-          </div>
-        </div>
-        <div class="p-6 space-y-3">
-          <p class="text-sm text-slate-600 leading-relaxed">{{ dag.description }}</p>
-          <div class="flex flex-wrap gap-1.5">
-            @for (tag of dag.tags; track tag) {
-              <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-medium border border-slate-200">{{ tag }}</span>
+    <!-- Pipeline Step Details -->
+    <div class="space-y-4">
+      @for (step of dataset.pipeline_steps; track step.seq; let i = $index) {
+        <div class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="rounded-xl p-2.5" [ngClass]="{
+                'bg-amber-100': stepColor(i) === 'amber',
+                'bg-blue-100': stepColor(i) === 'blue',
+                'bg-teal-100': stepColor(i) === 'teal',
+                'bg-emerald-100': stepColor(i) === 'emerald',
+                'bg-purple-100': stepColor(i) === 'purple',
+                'bg-indigo-100': stepColor(i) === 'indigo',
+                'bg-cyan-100': stepColor(i) === 'cyan'
+              }">
+                <lucide-icon [img]="stepIcon(step)" [ngClass]="{
+                  'text-amber-600': stepColor(i) === 'amber',
+                  'text-blue-600': stepColor(i) === 'blue',
+                  'text-teal-600': stepColor(i) === 'teal',
+                  'text-emerald-600': stepColor(i) === 'emerald',
+                  'text-purple-600': stepColor(i) === 'purple',
+                  'text-indigo-600': stepColor(i) === 'indigo',
+                  'text-cyan-600': stepColor(i) === 'cyan'
+                }" [size]="18"></lucide-icon>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-slate-800">#{{ step.seq }} {{ step.name }}</h3>
+                @if (step.workflow_id) {
+                  <p class="text-xs text-slate-500 font-mono">{{ step.workflow_id }}</p>
+                }
+              </div>
+            </div>
+            @if (step.workflow_id) {
+              <div class="flex items-center gap-3">
+                @if (triggerState[step.workflow_id]; as ts) {
+                  @if (ts.loading) {
+                    <span class="text-xs text-blue-600 flex items-center gap-1">
+                      <lucide-icon [img]="Loader2" class="animate-spin" [size]="14"></lucide-icon>
+                      {{ ts.message }}
+                    </span>
+                  } @else if (ts.success === true) {
+                    <span class="text-xs text-emerald-600 flex items-center gap-1">
+                      <lucide-icon [img]="CheckCircle2" [size]="14"></lucide-icon>
+                      {{ ts.message }}
+                    </span>
+                  } @else if (ts.success === false) {
+                    <span class="text-xs text-red-600 flex items-center gap-1">
+                      <lucide-icon [img]="XCircle" [size]="14"></lucide-icon>
+                      {{ ts.message }}
+                    </span>
+                  }
+                }
+                <button (click)="triggerWorkflow(step.workflow_id)"
+                  [disabled]="triggerState[step.workflow_id]?.loading"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-xs font-medium transition-colors duration-150">
+                  <lucide-icon [img]="Play" [size]="12"></lucide-icon>
+                  Run
+                </button>
+              </div>
             }
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
-              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Trigger</p>
-              <p class="text-xs text-slate-600">{{ dag.trigger }}</p>
+          @if (step.description) {
+            <div class="p-6">
+              <p class="text-sm text-slate-600 leading-relaxed">{{ step.description }}</p>
             </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
-              <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Inputs</p>
-              <p class="text-xs text-slate-600">{{ dag.inputs }}</p>
-            </div>
-          </div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
-            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Outputs</p>
-            <p class="text-xs text-slate-600 font-mono">{{ dag.outputs }}</p>
-          </div>
+          }
         </div>
+      }
+    </div>
+
+    <!-- Endpoint Locations -->
+    @if (dataset.source_location || dataset.destination_location || dataset.storage_location) {
+      <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-5 space-y-3">
+        <h3 class="text-sm font-semibold text-slate-700">Endpoint Locations</h3>
+        @if (dataset.source_location) {
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Source</p>
+            <p class="text-xs text-slate-600 font-mono">{{ dataset.source_location }}</p>
+          </div>
+        }
+        @if (dataset.destination_location) {
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Destination</p>
+            <p class="text-xs text-slate-600 font-mono">{{ dataset.destination_location }}</p>
+          </div>
+        }
+        @if (dataset.storage_location) {
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">Storage</p>
+            <p class="text-xs text-slate-600 font-mono">{{ dataset.storage_location }}</p>
+          </div>
+        }
       </div>
     }
-  </div>
 
-  <!-- .env Note -->
-  <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-5">
-    <p class="text-xs text-slate-500 leading-relaxed">
-      All DAGs read configuration from .env variables synced to Airflow. Manage the sync in <span class="font-semibold">Administration > Apache Airflow</span>.
-    </p>
-  </div>
+    <!-- .env Note -->
+    <div class="rounded-2xl border border-slate-200 bg-white shadow-sm p-5">
+      <p class="text-xs text-slate-500 leading-relaxed">
+        All workflows read configuration from .env variables synced to Airflow. Manage the sync in <span class="font-semibold">Administration > Apache Airflow</span>.
+      </p>
+    </div>
+  }
 
 </div>

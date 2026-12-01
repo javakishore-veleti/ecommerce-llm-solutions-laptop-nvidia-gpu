@@ -55,6 +55,7 @@ class AppConfig:
         "EMBEDDING_DIMENSION": {"description": "Embedding vector dimension", "required": True},
         # Workflows Service
         "WORKFLOWS_SERVICE_URL": {"description": "Workflows Service URL (host.docker.internal = host from Docker)", "required": True},
+        "MASTERDATA_SERVICE_URL": {"description": "MasterData Service URL for dataset ingest API (host.docker.internal = host from Docker)", "required": True},
     }
 
     AIRFLOW_SECRET_METADATA: dict[str, dict] = {

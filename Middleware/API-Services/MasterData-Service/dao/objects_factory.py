@@ -8,6 +8,8 @@ from dao.app_end_point_def.interface import AppEndPointDefDao
 from dao.app_end_point_def.impl import AppEndPointDefDaoImpl
 from dao.dataset_ingest.interface import DatasetIngestDao
 from dao.dataset_ingest.impl import DatasetIngestDaoImpl
+from dao.dataset.interface import DatasetDao
+from dao.dataset.impl import DatasetDaoImpl
 
 
 class DaoObjectsFactory:
@@ -27,6 +29,7 @@ class DaoObjectsFactory:
             SettingsDao: SettingsDaoImpl(),
             AppEndPointDefDao: AppEndPointDefDaoImpl(),
             DatasetIngestDao: DatasetIngestDaoImpl(),
+            DatasetDao: DatasetDaoImpl(),
         }
 
     def lookup(self, interface_cls):

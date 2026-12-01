@@ -5,6 +5,7 @@ from common.dtos.subscription_dto import SubscriptionReq, SubscriptionResp, Subs
 from common.dtos.settings_dto import SettingsReq, SettingsResp, SettingsListResp, SettingsCtx
 from common.dtos.app_end_point_def_dto import AppEndPointDefReq, AppEndPointDefResp, AppEndPointDefListResp, AppEndPointDefCtx
 from common.dtos.dataset_ingest_dto import DatasetIngestBatchReq, DatasetIngestBatchResp, DatasetIngestStatusResp, DatasetIngestCtx
+from common.dtos.dataset_dto import DatasetRecord, DatasetListResp, DatasetCtx
 from common.constants.runtime_constants import RuntimeConstants
 from common.logger import get_logger
 from facades.objects_factory import FacadeObjectsFactory
@@ -13,6 +14,7 @@ from facades.subscription.interface import SubscriptionFacade
 from facades.settings.interface import SettingsFacade
 from facades.app_end_point_def.interface import AppEndPointDefFacade
 from facades.dataset_ingest.interface import DatasetIngestFacade
+from facades.dataset.interface import DatasetFacade
 
 logger = get_logger("api.routes")
 
@@ -343,3 +345,43 @@ def ingest_dataset_batch(dataset_name: str, req: DatasetIngestBatchReq):
     logger.info("POST /datasets/%s/ingest-batch — upserted=%d total=%d",
                 dataset_name, ctx.batch_resp.rows_upserted, ctx.batch_resp.total_rows_imported)
     return ctx.batch_resp
+
+
+# ---- Dataset Endpoints ----
+
+@router.get("/datasets", response_model=DatasetListResp, tags=["datasets"],
+            summary="Get datasets by category",
+            description="Returns datasets filtered by category, with resolved endpoint references.")
+def get_datasets(
+    category: Optional[str] = Query(None),
+):
+    logger.info("GET /datasets — category=%s", category)
+    facade: DatasetFacade = _facade_factory.lookup(DatasetFacade)
+    ctx = DatasetCtx(category=category)
+    result = facade.get_datasets_by_category(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.list_resp.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=400, detail=ctx.list_resp.error_message)
+
+    logger.info("GET /datasets — SUCCESS — count=%d", len(ctx.list_resp.datasets))
+    return ctx.list_resp
+
+
+@router.get("/datasets/{dataset_name}", response_model=DatasetRecord, tags=["datasets"],
+            summary="Get dataset by name",
+            description="Returns a single dataset with its pipeline steps and resolved endpoint references.")
+def get_dataset_by_name(dataset_name: str):
+    logger.info("GET /datasets/%s", dataset_name)
+    facade: DatasetFacade = _facade_factory.lookup(DatasetFacade)
+    ctx = DatasetCtx(name=dataset_name)
+    result = facade.get_dataset_by_name(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.record.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=404, detail=ctx.record.error_message)
+
+    logger.info("GET /datasets/%s — SUCCESS", dataset_name)
+    return ctx.record
