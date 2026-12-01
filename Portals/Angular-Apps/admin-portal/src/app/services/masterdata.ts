@@ -41,21 +41,37 @@ export interface DatasetRecord {
   description: string | null;
   category: string;
   sub_category: string | null;
-  status: string;
-  source_endpoint_id: number | null;
-  destination_endpoint_id: number | null;
-  storage_endpoint_id: number | null;
   db_schema: string | null;
   db_table: string | null;
   total_rows: number;
   pipeline_steps: PipelineStep[];
   config_json: Record<string, any> | null;
-  source_endpoint_name: string | null;
-  source_location: string | null;
-  destination_endpoint_name: string | null;
-  destination_location: string | null;
-  storage_endpoint_name: string | null;
-  storage_location: string | null;
+
+  // Raw data import phase
+  raw_data_import_status: string;
+  raw_data_import_endpoint_id: number | null;
+  raw_data_import_endpoint_name: string | null;
+  raw_data_import_endpoint_location: string | null;
+
+  // Raw data persist phase
+  raw_data_persist_status: string;
+  raw_data_persist_endpoint_id: number | null;
+  raw_data_persist_endpoint_name: string | null;
+  raw_data_persist_endpoint_location: string | null;
+
+  // Vector DB index phase
+  vector_db_index_status: string;
+  vector_db_index_name: string | null;
+  vector_db_endpoint_id: number | null;
+  vector_db_endpoint_name: string | null;
+  vector_db_endpoint_location: string | null;
+
+  // Datalake phase
+  datalake_status: string;
+  datalake_endpoint_id: number | null;
+  datalake_endpoint_name: string | null;
+  datalake_endpoint_location: string | null;
+
   created_at: string | null;
   updated_at: string | null;
   error_message?: string;

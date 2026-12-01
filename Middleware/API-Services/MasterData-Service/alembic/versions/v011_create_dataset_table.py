@@ -35,27 +35,23 @@ def upgrade() -> None:
     op.execute("CREATE INDEX IF NOT EXISTS idx_dataset_category ON dataset(category)")
     op.execute("CREATE INDEX IF NOT EXISTS idx_dataset_status ON dataset(status)")
 
-    # Seed Nike Products 66K dataset
+    # Seed Nike Products 66K dataset — no endpoint links yet (endpoints get linked when pipelines run)
     op.execute("""
         INSERT INTO dataset (
             name, display_name, description, category, sub_category, status,
-            source_endpoint_id, destination_endpoint_id, storage_endpoint_id,
             db_schema, db_table, total_rows,
             pipeline_steps_json
         )
-        SELECT
+        VALUES (
             'nike_products_66k',
             'Nike Products 66K',
-            'Nike product catalog with 66,431 size/country rows from HuggingFace. One row per product size per country with pricing, stock, and availability.',
+            'Nike product catalog from HuggingFace. One row per product size per country with pricing, stock, and availability.',
             'Nike Products',
             'Nike Products 66K',
-            'active',
-            src.id,
-            folder.id,
-            csv.id,
+            'pending',
             'nike_products_66k',
             'sizes',
-            66431,
+            0,
             '[
                 {"seq": 1, "name": "Download Dataset", "workflow_id": "nike_products_66k_01_download_dag", "description": "Download CSV from HuggingFace to local storage", "type": "download"},
                 {"seq": 2, "name": "Ingest to PostgreSQL", "workflow_id": "nike_products_66k_02_postgres_ingest_dag", "description": "Parse CSV and UPSERT rows into PostgreSQL via MasterData API", "type": "ingest"},
@@ -63,12 +59,7 @@ def upgrade() -> None:
                 {"seq": 4, "name": "Generate ChromaDB Embeddings", "workflow_id": "nike_products_66k_04_chromadb_embeddings_dag", "description": "Generate and store product embeddings in ChromaDB", "type": "embeddings"},
                 {"seq": 5, "name": "Generate PgVector Embeddings", "workflow_id": "nike_products_66k_05_pgvector_embeddings_dag", "description": "Generate and store product embeddings in PgVector", "type": "embeddings"}
             ]'::jsonb
-        FROM app_end_point_def src
-        CROSS JOIN app_end_point_def folder
-        CROSS JOIN app_end_point_def csv
-        WHERE src.name = 'HuggingFace Nike Products 66K'
-          AND folder.name = 'Nike Products 66K Dataset Folder'
-          AND csv.name = 'Nike Products 66K CSV File'
+        )
         ON CONFLICT (name) DO NOTHING
     """)
 

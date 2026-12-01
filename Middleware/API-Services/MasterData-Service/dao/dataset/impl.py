@@ -10,43 +10,75 @@ logger = get_logger("dao.dataset")
 DATASET_QUERY = """
     SELECT
         d.id, d.name, d.display_name, d.description,
-        d.category, d.sub_category, d.status,
-        d.source_endpoint_id, d.destination_endpoint_id, d.storage_endpoint_id,
+        d.category, d.sub_category,
         d.db_schema, d.db_table, d.total_rows,
         d.pipeline_steps_json, d.config_json,
         d.created_at, d.updated_at,
-        src.name AS source_endpoint_name, src.source_location AS source_location,
-        dest.name AS destination_endpoint_name, dest.destination_location AS destination_location,
-        stor.name AS storage_endpoint_name, stor.destination_location AS storage_location
+        d.raw_data_import_status, d.raw_data_import_endpoint_id,
+        d.raw_data_persist_status, d.raw_data_persist_endpoint_id,
+        d.vector_db_index_status, d.vector_db_index_name, d.vector_db_endpoint_id,
+        d.datalake_status, d.datalake_endpoint_id,
+        imp.name AS raw_data_import_endpoint_name,
+        imp.source_location AS raw_data_import_endpoint_location,
+        per.name AS raw_data_persist_endpoint_name,
+        per.destination_location AS raw_data_persist_endpoint_location,
+        vec.name AS vector_db_endpoint_name,
+        vec.destination_location AS vector_db_endpoint_location,
+        dl.name AS datalake_endpoint_name,
+        dl.destination_location AS datalake_endpoint_location
     FROM dataset d
-    LEFT JOIN app_end_point_def src ON d.source_endpoint_id = src.id
-    LEFT JOIN app_end_point_def dest ON d.destination_endpoint_id = dest.id
-    LEFT JOIN app_end_point_def stor ON d.storage_endpoint_id = stor.id
+    LEFT JOIN app_end_point_def imp ON d.raw_data_import_endpoint_id = imp.id
+    LEFT JOIN app_end_point_def per ON d.raw_data_persist_endpoint_id = per.id
+    LEFT JOIN app_end_point_def vec ON d.vector_db_endpoint_id = vec.id
+    LEFT JOIN app_end_point_def dl ON d.datalake_endpoint_id = dl.id
 """
 
 
 def _row_to_record(row) -> DatasetRecord:
-    pipeline_steps_raw = row[13]
+    pipeline_steps_raw = row[9]
     if isinstance(pipeline_steps_raw, str):
         pipeline_steps_raw = json.loads(pipeline_steps_raw)
     steps = [PipelineStep(**s) for s in (pipeline_steps_raw or [])]
 
-    config = row[14]
+    config = row[10]
     if isinstance(config, str):
         config = json.loads(config)
 
     return DatasetRecord(
         id=row[0], name=row[1], display_name=row[2], description=row[3],
-        category=row[4], sub_category=row[5], status=row[6],
-        source_endpoint_id=row[7], destination_endpoint_id=row[8], storage_endpoint_id=row[9],
-        db_schema=row[10], db_table=row[11], total_rows=row[12],
+        category=row[4], sub_category=row[5],
+        db_schema=row[6], db_table=row[7], total_rows=row[8],
         pipeline_steps=steps, config_json=config,
-        created_at=str(row[15]) if row[15] else None,
-        updated_at=str(row[16]) if row[16] else None,
-        source_endpoint_name=row[17], source_location=row[18],
-        destination_endpoint_name=row[19], destination_location=row[20],
-        storage_endpoint_name=row[21], storage_location=row[22],
+        created_at=str(row[11]) if row[11] else None,
+        updated_at=str(row[12]) if row[12] else None,
+        # Phase statuses and endpoint IDs
+        raw_data_import_status=row[13],
+        raw_data_import_endpoint_id=row[14],
+        raw_data_persist_status=row[15],
+        raw_data_persist_endpoint_id=row[16],
+        vector_db_index_status=row[17],
+        vector_db_index_name=row[18],
+        vector_db_endpoint_id=row[19],
+        datalake_status=row[20],
+        datalake_endpoint_id=row[21],
+        # Resolved endpoint names and locations
+        raw_data_import_endpoint_name=row[22],
+        raw_data_import_endpoint_location=row[23],
+        raw_data_persist_endpoint_name=row[24],
+        raw_data_persist_endpoint_location=row[25],
+        vector_db_endpoint_name=row[26],
+        vector_db_endpoint_location=row[27],
+        datalake_endpoint_name=row[28],
+        datalake_endpoint_location=row[29],
     )
+
+
+VALID_DATAZONE_TYPES = {
+    "raw_data_import": "raw_data_import_status",
+    "raw_data_persist": "raw_data_persist_status",
+    "vector_db_index": "vector_db_index_status",
+    "datalake": "datalake_status",
+}
 
 
 class DatasetDaoImpl(DatasetDao):
@@ -89,6 +121,46 @@ class DatasetDaoImpl(DatasetDao):
         except Exception as e:
             logger.error("DatasetDao.find_by_name — error: %s", e)
             ctx.record.error_message = str(e)
+            return RuntimeConstants.FATAL_ERROR
+        finally:
+            if conn:
+                put_connection(conn)
+
+    def update_phase_status(self, ctx: DatasetCtx) -> int:
+        req = ctx.phase_req
+        logger.info("DatasetDao.update_phase_status — name=%s datazone=%s status=%s",
+                     ctx.name, req.datazone_type, req.status)
+        column = VALID_DATAZONE_TYPES.get(req.datazone_type)
+        if not column:
+            ctx.phase_resp.error_message = f"Invalid datazone_type: {req.datazone_type}. Valid: {list(VALID_DATAZONE_TYPES.keys())}"
+            return RuntimeConstants.FAILURE
+        conn = None
+        try:
+            conn = get_connection()
+            cur = conn.cursor()
+            parts = [f"{column} = %s", "updated_at = NOW()"]
+            params = [req.status]
+            if req.total_rows is not None:
+                parts.append("total_rows = %s")
+                params.append(req.total_rows)
+            params.append(ctx.name)
+            sql = f"UPDATE dataset SET {', '.join(parts)} WHERE name = %s RETURNING name"
+            cur.execute(sql, params)
+            row = cur.fetchone()
+            conn.commit()
+            cur.close()
+            if row is None:
+                ctx.phase_resp.error_message = f"Dataset '{ctx.name}' not found"
+                return RuntimeConstants.FAILURE
+            ctx.phase_resp.dataset_name = ctx.name
+            ctx.phase_resp.datazone_type = req.datazone_type
+            ctx.phase_resp.status = req.status
+            return RuntimeConstants.SUCCESS
+        except Exception as e:
+            logger.error("DatasetDao.update_phase_status — error: %s", e)
+            if conn:
+                conn.rollback()
+            ctx.phase_resp.error_message = str(e)
             return RuntimeConstants.FATAL_ERROR
         finally:
             if conn:

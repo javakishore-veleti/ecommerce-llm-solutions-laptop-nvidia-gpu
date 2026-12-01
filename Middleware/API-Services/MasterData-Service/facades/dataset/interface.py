@@ -11,3 +11,7 @@ class DatasetFacade(ABC):
     @abstractmethod
     def get_dataset_by_name(self, ctx: DatasetCtx) -> int:
         pass
+
+    @abstractmethod
+    def update_phase_status(self, ctx: DatasetCtx) -> int:
+        pass

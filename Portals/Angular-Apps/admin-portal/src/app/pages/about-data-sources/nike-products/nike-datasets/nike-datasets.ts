@@ -1,64 +1,49 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { NgClass, DecimalPipe } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 import {
   HardDrive,
-  Search,
-  ChevronDown,
-  ChevronUp,
-  ChevronLeft,
-  ChevronRight,
-  ArrowUpDown,
-  Filter,
+  Download,
+  Database,
+  Server,
+  Layers,
   RefreshCw,
+  ArrowRight,
+  ExternalLink,
 } from 'lucide-angular';
 import { MasterDataService, DatasetRecord } from '../../../../services/masterdata';
 
-type SortDir = 'asc' | 'desc' | null;
+interface PhaseInfo {
+  label: string;
+  status: string;
+  endpointName: string | null;
+  endpointLocation: string | null;
+  icon: any;
+  colorClass: string;
+  statusLabel: string;
+  isNever: boolean;
+}
 
 @Component({
   selector: 'app-ds-nike-datasets',
   standalone: true,
-  imports: [LucideAngularModule, NgClass, DecimalPipe],
+  imports: [LucideAngularModule, NgClass, DecimalPipe, RouterLink],
   templateUrl: './nike-datasets.html',
   styleUrl: './nike-datasets.scss',
 })
 export class NikeDatasetsComponent implements OnInit {
   readonly HardDrive = HardDrive;
-  readonly Search = Search;
-  readonly ChevronDown = ChevronDown;
-  readonly ChevronUp = ChevronUp;
-  readonly ChevronLeft = ChevronLeft;
-  readonly ChevronRight = ChevronRight;
-  readonly ArrowUpDown = ArrowUpDown;
-  readonly Filter = Filter;
+  readonly Download = Download;
+  readonly Database = Database;
+  readonly Server = Server;
+  readonly Layers = Layers;
   readonly RefreshCw = RefreshCw;
+  readonly ArrowRight = ArrowRight;
+  readonly ExternalLink = ExternalLink;
 
-  searchExpanded = false;
   loading = false;
   errorMessage = '';
-
-  searchName = '';
-  searchStatus = '';
-
-  sortColumn: string | null = 'updated_at';
-  sortDir: SortDir = 'desc';
-
-  pageSize = 15;
-  currentPage = 1;
-
-  columns = [
-    { key: 'id', label: 'ID' },
-    { key: 'display_name', label: 'Name' },
-    { key: 'category', label: 'Category' },
-    { key: 'status', label: 'Status' },
-    { key: 'total_rows', label: 'Rows' },
-    { key: 'source_endpoint_name', label: 'Source' },
-    { key: 'destination_endpoint_name', label: 'Destination' },
-    { key: 'updated_at', label: 'Updated At' },
-  ];
-
   allRows: DatasetRecord[] = [];
 
   constructor(
@@ -71,81 +56,70 @@ export class NikeDatasetsComponent implements OnInit {
     this.fetchData();
   }
 
-  get filteredRows(): DatasetRecord[] {
-    let result = this.allRows;
-
-    if (this.searchName) {
-      const q = this.searchName.toLowerCase();
-      result = result.filter(r => r.display_name?.toLowerCase().includes(q) || r.name?.toLowerCase().includes(q));
-    }
-    if (this.searchStatus) {
-      result = result.filter(r => r.status === this.searchStatus);
-    }
-
-    if (this.sortColumn && this.sortDir) {
-      const col = this.sortColumn;
-      const dir = this.sortDir === 'asc' ? 1 : -1;
-      result = [...result].sort((a, b) => {
-        const aVal = (a as any)[col] ?? '';
-        const bVal = (b as any)[col] ?? '';
-        if (typeof aVal === 'number' && typeof bVal === 'number') return (aVal - bVal) * dir;
-        return String(aVal).localeCompare(String(bVal)) * dir;
-      });
-    }
-
-    return result;
+  getPhases(ds: DatasetRecord): PhaseInfo[] {
+    return [
+      {
+        label: 'Raw Data Import',
+        status: ds.raw_data_import_status,
+        endpointName: ds.raw_data_import_endpoint_name,
+        endpointLocation: ds.raw_data_import_endpoint_location,
+        icon: this.Download,
+        isNever: this.isNeverStatus(ds.raw_data_import_status),
+        ...this.phaseStyle(ds.raw_data_import_status),
+      },
+      {
+        label: 'Raw Data Persist',
+        status: ds.raw_data_persist_status,
+        endpointName: ds.raw_data_persist_endpoint_name,
+        endpointLocation: ds.raw_data_persist_endpoint_location,
+        icon: this.Database,
+        isNever: this.isNeverStatus(ds.raw_data_persist_status),
+        ...this.phaseStyle(ds.raw_data_persist_status),
+      },
+      {
+        label: 'Vector DB Index',
+        status: ds.vector_db_index_status,
+        endpointName: ds.vector_db_endpoint_name,
+        endpointLocation: ds.vector_db_endpoint_location,
+        icon: this.Server,
+        isNever: this.isNeverStatus(ds.vector_db_index_status),
+        ...this.phaseStyle(ds.vector_db_index_status),
+      },
+      {
+        label: 'Datalake',
+        status: ds.datalake_status,
+        endpointName: ds.datalake_endpoint_name,
+        endpointLocation: ds.datalake_endpoint_location,
+        icon: this.Layers,
+        isNever: this.isNeverStatus(ds.datalake_status),
+        ...this.phaseStyle(ds.datalake_status),
+      },
+    ];
   }
 
-  get pagedRows(): DatasetRecord[] {
-    const start = (this.currentPage - 1) * this.pageSize;
-    return this.filteredRows.slice(start, start + this.pageSize);
+  isNeverStatus(status: string): boolean {
+    return status.includes('never');
   }
 
-  get totalPages(): number {
-    return Math.max(1, Math.ceil(this.filteredRows.length / this.pageSize));
-  }
-
-  toggleSearch(): void {
-    this.searchExpanded = !this.searchExpanded;
-  }
-
-  applySearch(): void {
-    this.currentPage = 1;
-  }
-
-  clearSearch(): void {
-    this.searchName = '';
-    this.searchStatus = '';
-    this.currentPage = 1;
-  }
-
-  toggleSort(column: string): void {
-    if (this.sortColumn === column) {
-      this.sortDir = this.sortDir === 'asc' ? 'desc' : this.sortDir === 'desc' ? null : 'asc';
-      if (!this.sortDir) this.sortColumn = null;
-    } else {
-      this.sortColumn = column;
-      this.sortDir = 'asc';
-    }
-  }
-
-  goToPage(page: number): void {
-    if (page >= 1 && page <= this.totalPages) {
-      this.currentPage = page;
-    }
-  }
-
-  viewDetail(datasetName: string): void {
-    this.router.navigate(['/about-data-sources/nike-products/airflow-dags'], { queryParams: { dataset: datasetName } });
-  }
-
-  statusClass(status: string): string {
+  phaseStyle(status: string): { colorClass: string; statusLabel: string } {
     switch (status) {
-      case 'active': return 'bg-emerald-100 text-emerald-700 border-emerald-200';
-      case 'inactive': return 'bg-slate-100 text-slate-600 border-slate-200';
-      case 'processing': return 'bg-blue-100 text-blue-700 border-blue-200';
-      default: return 'bg-slate-100 text-slate-600 border-slate-200';
+      case 'completed':
+        return { colorClass: 'bg-emerald-100 text-emerald-700 border-emerald-200', statusLabel: 'Completed' };
+      case 'in_progress':
+        return { colorClass: 'bg-blue-100 text-blue-700 border-blue-200', statusLabel: 'In Progress' };
+      case 'failed':
+        return { colorClass: 'bg-red-100 text-red-700 border-red-200', statusLabel: 'Failed' };
+      default:
+        return { colorClass: 'bg-slate-100 text-slate-500 border-slate-200', statusLabel: this.formatStatus(status) };
     }
+  }
+
+  formatStatus(status: string): string {
+    return status.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+
+  goToPipeline(datasetName: string): void {
+    this.router.navigate(['/about-data-sources/nike-products/airflow-dags'], { queryParams: { dataset: datasetName } });
   }
 
   private fetchData(): void {

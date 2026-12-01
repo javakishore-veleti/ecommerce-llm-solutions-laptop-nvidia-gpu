@@ -83,9 +83,13 @@ export class NikeAirflowDagsComponent implements OnInit {
     return this.Layers;
   }
 
-  triggerWorkflow(workflowId: string): void {
+  triggerWorkflow(workflowId: string, step: PipelineStep): void {
     this.triggerState[workflowId] = { loading: true, message: 'Triggering...', success: null };
-    this.workflowService.triggerDag(workflowId).subscribe({
+    const conf: Record<string, any> = {
+      dataset_name: this.dataset?.name,
+      datazone_type: this.stepToDatazoneType(step),
+    };
+    this.workflowService.triggerDag(workflowId, conf).subscribe({
       next: (resp) => {
         this.triggerState[workflowId] = {
           loading: false,
@@ -100,5 +104,14 @@ export class NikeAirflowDagsComponent implements OnInit {
         this.cdr.detectChanges();
       },
     });
+  }
+
+  stepToDatazoneType(step: PipelineStep): string {
+    const t = (step.type || '').toLowerCase();
+    if (t === 'download' || t === 'import') return 'raw_data_import';
+    if (t === 'ingest' || t === 'persist') return 'raw_data_persist';
+    if (t === 'vector_store' || t === 'embeddings') return 'vector_db_index';
+    if (t === 'datalake' || t === 'export') return 'datalake';
+    return t;
   }
 }

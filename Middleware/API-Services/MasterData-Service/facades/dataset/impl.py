@@ -24,3 +24,9 @@ class DatasetFacadeImpl(DatasetFacade):
         result = self._dao.find_by_name(ctx)
         logger.info("DatasetFacade.get_dataset_by_name — end — result=%d", result)
         return result
+
+    def update_phase_status(self, ctx: DatasetCtx) -> int:
+        logger.info("DatasetFacade.update_phase_status — name=%s", ctx.name)
+        result = self._dao.update_phase_status(ctx)
+        logger.info("DatasetFacade.update_phase_status — end — result=%d", result)
+        return result

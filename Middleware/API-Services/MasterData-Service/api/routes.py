@@ -5,7 +5,7 @@ from common.dtos.subscription_dto import SubscriptionReq, SubscriptionResp, Subs
 from common.dtos.settings_dto import SettingsReq, SettingsResp, SettingsListResp, SettingsCtx
 from common.dtos.app_end_point_def_dto import AppEndPointDefReq, AppEndPointDefResp, AppEndPointDefListResp, AppEndPointDefCtx
 from common.dtos.dataset_ingest_dto import DatasetIngestBatchReq, DatasetIngestBatchResp, DatasetIngestStatusResp, DatasetIngestCtx
-from common.dtos.dataset_dto import DatasetRecord, DatasetListResp, DatasetCtx
+from common.dtos.dataset_dto import DatasetRecord, DatasetListResp, DatasetCtx, DatasetPhaseStatusReq, DatasetPhaseStatusResp
 from common.constants.runtime_constants import RuntimeConstants
 from common.logger import get_logger
 from facades.objects_factory import FacadeObjectsFactory
@@ -385,3 +385,24 @@ def get_dataset_by_name(dataset_name: str):
 
     logger.info("GET /datasets/%s — SUCCESS", dataset_name)
     return ctx.record
+
+
+@router.patch("/datasets/{dataset_name}/phase-status", response_model=DatasetPhaseStatusResp,
+              tags=["datasets"],
+              summary="Update dataset phase status",
+              description="Updates a specific datazone phase status (raw_data_import, raw_data_persist, vector_db_index, datalake). Called by ETL workflows at start/completion.")
+def update_dataset_phase_status(dataset_name: str, req: DatasetPhaseStatusReq):
+    logger.info("PATCH /datasets/%s/phase-status — datazone=%s status=%s",
+                dataset_name, req.datazone_type, req.status)
+    facade: DatasetFacade = _facade_factory.lookup(DatasetFacade)
+    ctx = DatasetCtx(name=dataset_name)
+    ctx.phase_req = req
+    result = facade.update_phase_status(ctx)
+
+    if result == RuntimeConstants.FATAL_ERROR:
+        raise HTTPException(status_code=500, detail=ctx.phase_resp.error_message)
+    if result == RuntimeConstants.FAILURE:
+        raise HTTPException(status_code=400, detail=ctx.phase_resp.error_message)
+
+    logger.info("PATCH /datasets/%s/phase-status — SUCCESS", dataset_name)
+    return ctx.phase_resp
