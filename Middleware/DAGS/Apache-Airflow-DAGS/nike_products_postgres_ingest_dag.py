@@ -14,7 +14,6 @@ from datetime import datetime, timedelta
 import requests
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-from airflow.sensors.external_task import ExternalTaskSensor
 from airflow.models import Variable
 
 from common.dag_task_utils import non_fatal_task
@@ -222,19 +221,10 @@ with DAG(
     catchup=False,
     tags=["nike", "postgresql", "ingest", "structured-data", "nike-products-66k"],
 ) as dag:
-    wait_for_download = ExternalTaskSensor(
-        task_id="wait_for_download",
-        external_dag_id="nike_products_66k_01_download_dag",
-        external_task_id="log_wf_complete",
-        mode="poke",
-        timeout=600,
-        poke_interval=30,
-    )
-
     t_log_start = PythonOperator(task_id="log_wf_start", python_callable=task_log_wf_start)
     t_resolve_csv = PythonOperator(task_id="resolve_csv_path", python_callable=task_resolve_csv_path)
     t_get_status = PythonOperator(task_id="get_ingest_status", python_callable=task_get_ingest_status)
     t_ingest = PythonOperator(task_id="ingest_via_api", python_callable=task_ingest_via_api)
     t_log_complete = PythonOperator(task_id="log_wf_complete", python_callable=task_log_wf_complete)
 
-    wait_for_download >> t_log_start >> t_resolve_csv >> t_get_status >> t_ingest >> t_log_complete
+    t_log_start >> t_resolve_csv >> t_get_status >> t_ingest >> t_log_complete
