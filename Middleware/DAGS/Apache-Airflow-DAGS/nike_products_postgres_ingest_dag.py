@@ -54,7 +54,9 @@ def _get_masterdata_url():
 @non_fatal_task
 def task_log_wf_start(**context):
     """Log workflow start to Workflows-Service and update dataset phase to in_progress."""
-    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "in_progress")
+    conf = context.get("dag_run", {}).conf or {} if hasattr(context.get("dag_run", {}), "conf") else {}
+    endpoint_id = conf.get("endpoint_id")
+    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "in_progress", endpoint_id=endpoint_id)
     log_id = log_wf_start(
         wf_id=DAG_ID,
         wf_engine="airflow",
@@ -206,7 +208,9 @@ def task_log_wf_complete(**context):
         final_status="completed",
         runtime_data={"rows_ingested": rows_ingested, "batches_sent": batches_sent},
     )
-    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "completed", total_rows=rows_ingested)
+    conf = context.get("dag_run", {}).conf or {} if hasattr(context.get("dag_run", {}), "conf") else {}
+    endpoint_id = conf.get("endpoint_id")
+    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "completed", total_rows=rows_ingested, endpoint_id=endpoint_id)
 
 
 with DAG(

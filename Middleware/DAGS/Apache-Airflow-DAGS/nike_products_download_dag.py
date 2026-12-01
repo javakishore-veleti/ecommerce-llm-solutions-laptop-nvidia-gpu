@@ -37,7 +37,9 @@ default_args = {
 @non_fatal_task
 def task_log_wf_start(**context):
     """Log workflow start to Workflows-Service and update dataset phase to in_progress."""
-    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "in_progress")
+    conf = context.get("dag_run", {}).conf or {} if hasattr(context.get("dag_run", {}), "conf") else {}
+    endpoint_id = conf.get("endpoint_id")
+    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "in_progress", endpoint_id=endpoint_id)
     log_id = log_wf_start(
         wf_id=DAG_ID,
         wf_engine="airflow",
@@ -123,7 +125,9 @@ def task_log_wf_complete(**context):
         final_status="completed",
         runtime_data={"csv_path": csv_path},
     )
-    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "completed")
+    conf = context.get("dag_run", {}).conf or {} if hasattr(context.get("dag_run", {}), "conf") else {}
+    endpoint_id = conf.get("endpoint_id")
+    update_dataset_phase(DATASET_NAME, DATAZONE_TYPE, "completed", endpoint_id=endpoint_id)
 
 
 with DAG(

@@ -32,6 +32,7 @@ export interface PipelineStep {
   workflow_id: string | null;
   description: string | null;
   type: string | null;
+  endpoint_id: number | null;
 }
 
 export interface DatasetRecord {

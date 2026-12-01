@@ -90,6 +90,9 @@ export class NikeAirflowDagsComponent implements OnInit {
       dataset_name: this.dataset?.name,
       datazone_type: this.stepToDatazoneType(step),
     };
+    if (step.endpoint_id) {
+      conf['endpoint_id'] = step.endpoint_id;
+    }
     this.workflowService.triggerDag(workflowId, conf).subscribe({
       next: (resp) => {
         this.triggerState[workflowId] = {

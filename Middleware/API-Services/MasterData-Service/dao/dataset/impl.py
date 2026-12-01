@@ -80,6 +80,13 @@ VALID_DATAZONE_TYPES = {
     "datalake": "datalake_status",
 }
 
+DATAZONE_ENDPOINT_COLUMNS = {
+    "raw_data_import": "raw_data_import_endpoint_id",
+    "raw_data_persist": "raw_data_persist_endpoint_id",
+    "vector_db_index": "vector_db_endpoint_id",
+    "datalake": "datalake_endpoint_id",
+}
+
 
 class DatasetDaoImpl(DatasetDao):
 
@@ -143,6 +150,11 @@ class DatasetDaoImpl(DatasetDao):
             if req.total_rows is not None:
                 parts.append("total_rows = %s")
                 params.append(req.total_rows)
+            if req.endpoint_id is not None:
+                ep_col = DATAZONE_ENDPOINT_COLUMNS.get(req.datazone_type)
+                if ep_col:
+                    parts.append(f"{ep_col} = %s")
+                    params.append(req.endpoint_id)
             params.append(ctx.name)
             sql = f"UPDATE dataset SET {', '.join(parts)} WHERE name = %s RETURNING name"
             cur.execute(sql, params)

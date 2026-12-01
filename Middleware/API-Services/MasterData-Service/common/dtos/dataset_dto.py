@@ -8,6 +8,7 @@ class PipelineStep(BaseModel):
     workflow_id: Optional[str] = None
     description: Optional[str] = None
     type: Optional[str] = None
+    endpoint_id: Optional[int] = None
 
 
 class DatasetRecord(BaseModel):
@@ -62,6 +63,7 @@ class DatasetPhaseStatusReq(BaseModel):
     datazone_type: str
     status: str
     total_rows: Optional[int] = None
+    endpoint_id: Optional[int] = None
 
 
 class DatasetPhaseStatusResp(BaseModel):

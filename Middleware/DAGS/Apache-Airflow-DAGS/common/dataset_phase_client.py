@@ -19,6 +19,7 @@ def update_dataset_phase(
     datazone_type: str,
     status: str,
     total_rows: Optional[int] = None,
+    endpoint_id: Optional[int] = None,
 ) -> None:
     """Call PATCH /datasets/{dataset_name}/phase-status to update a phase status.
 
@@ -28,6 +29,8 @@ def update_dataset_phase(
         payload = {"datazone_type": datazone_type, "status": status}
         if total_rows is not None:
             payload["total_rows"] = total_rows
+        if endpoint_id is not None:
+            payload["endpoint_id"] = endpoint_id
         url = f"{MASTERDATA_SERVICE_URL}/datasets/{dataset_name}/phase-status"
         resp = requests.patch(url, json=payload, timeout=10)
         if resp.status_code == 200:

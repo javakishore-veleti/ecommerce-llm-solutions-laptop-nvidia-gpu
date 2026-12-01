@@ -1,6 +1,7 @@
 from facades.workflow.interface import WorkflowFacade
 from facades.workflow.tasks.trigger_dag import TriggerDagTask
 from facades.workflow.tasks.get_dag_status import GetDagStatusTask
+from facades.workflow.tasks.list_dag_runs import ListDagRunsTask
 from common.dtos.workflow_dto import WorkflowCtx
 from common.constants.runtime_constants import RuntimeConstants
 from common.logger import get_logger
@@ -18,6 +19,7 @@ class WorkflowFacadeImpl(WorkflowFacade):
     def __init__(self):
         self._trigger_dag_task = TriggerDagTask()
         self._get_dag_status_task = GetDagStatusTask()
+        self._list_dag_runs_task = ListDagRunsTask()
         self._otel = OtelFactory().lookup()
 
     def trigger_workflow(self, ctx: WorkflowCtx) -> int:
@@ -116,8 +118,7 @@ class WorkflowFacadeImpl(WorkflowFacade):
         span_ctx.attributes = {}
         self._otel.start_span(span_ctx)
 
-        # TODO: implement list DAG runs task
-        result = RuntimeConstants.SUCCESS
+        result = self._list_dag_runs_task.execute(ctx)
 
         span_ctx.result_code = result
         self._otel.end_span(span_ctx)
